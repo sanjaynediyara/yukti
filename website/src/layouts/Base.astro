@@ -6,7 +6,7 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const links = [
   ["/pi-series", "π series"], ["/sine-series", "Sine series"], ["/corrections", "Corrections"],
   ["/sine-table", "Sine table"], ["/pi-in-verse", "π in verse"], ["/paramesvara", "Parameśvara"], ["/arcsin", "Arcsine"],
-  ["/decoder", "Decoder"], ["/library", "Library"], ["/about", "About"],
+  ["/decoder", "Decoder"], ["/library", "Library"], ["/about", "About"], ["/ml", "മലയാളം"],
 ];
 const full = title === "Yukti" ? "Yukti: the Kerala school of mathematics in Lean" : `${title} · Yukti`;
 ---
@@ -23,7 +23,7 @@ const full = title === "Yukti" ? "Yukti: the Kerala school of mathematics in Lea
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Noto+Sans:wght@400;600;700&family=Noto+Serif+Malayalam:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Noto+Sans:wght@400;600;700&family=Noto+Serif+Malayalam:wght@500;700&family=Noto+Sans+Malayalam:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   </head>
   <body>
     <nav class="top" aria-label="Site"><div class="wrap">

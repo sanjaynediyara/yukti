@@ -17,9 +17,9 @@ against the true value, and proves Mādhava's series by Jyeṣṭhadeva's own ar
 
 | | |
 |---|---|
-| Lean | 4,589 lines in 20 files; 286 theorems and lemmas (including the restatements in `Findings.lean`); 0 `sorry`; standard axioms only |
-| Verses read by machine | 24 sine-table lines × 3 scripts, 11 coefficient words, 3 values of π, 1 chronogram, 14 rāga names |
-| Second engine | the website's JavaScript decoder agrees with Lean on 4,860 readings, including 3,901 deliberately spoiled ones that both refuse |
+| Lean | 5,807 lines in 22 files; 401 theorems and lemmas (including the restatements in `Findings.lean` and one theorem per verse line); 0 `sorry`; standard axioms only (534 checked) |
+| Verses read by machine | Mādhava's sine table (24 lines × 3 scripts), 11 coefficient words, the *Laghuvivṛti*'s arcsine table (24 entries), 3 values of π, 1 chronogram, 14 rāga names |
+| Second engine | the website's JavaScript decoder agrees with Lean on 7,460 readings, including 5,982 deliberately spoiled ones that both refuse |
 
 Every claim below is restated and proved in [`Yukti/Findings.lean`](Yukti/Findings.lean).
 
@@ -213,7 +213,7 @@ bracket each sine between partial sums of its series and use Mathlib's bounds
 **Two engines.** The website reads verses with a JavaScript decoder ([`website/src/lib/decoder.js`](website/src/lib/decoder.js)).
 [`tools/agree.mjs`](tools/agree.mjs) runs it and the Lean decoder on every verse and on three
 spoiled copies of each, in five scripts and both conjunct rules, and requires the same answer:
-4,860 readings, 0 disagreements.
+7,460 readings, 0 disagreements.
 
 ## Use the Lean
 

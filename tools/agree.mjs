@@ -65,4 +65,5 @@ for (const s of cases) for (const sc of scripts) for (const r of ["last", "first
 }
 console.log(`${cases.length} strings x ${scripts.length} scripts x 2 rules = ${ok + bad} readings`);
 console.log(`agree: ${ok} (of which both refuse: ${failsBoth}); disagree: ${bad}`);
+if (!bad) writeFileSync("website/src/data/agree.json", JSON.stringify({ readings: ok, refused: failsBoth, strings: cases.length }, null, 1) + "\n");
 process.exit(bad ? 1 : 0);

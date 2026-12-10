@@ -3,13 +3,14 @@ import Base from "../layouts/Base.astro";
 import Nm from "../components/Nm.astro";
 import Theorems from "../components/Theorems.astro";
 import Verse from "../components/Verse.astro";
+import agree from "../data/agree.json";
 const grid = [["1", "ka", "ṭa", "pa", "ya"], ["2", "kha", "ṭha", "pha", "ra"], ["3", "ga", "ḍa", "ba", "la"], ["4", "gha", "ḍha", "bha", "va"], ["5", "ṅa", "ṇa", "ma", "śa"], ["6", "ca", "ta", "", "ṣa"], ["7", "cha", "tha", "", "sa"], ["8", "ja", "da", "", "ha"], ["9", "jha", "dha", "", "ḷa"], ["0", "ña", "na", "", ""]];
 ---
 <Base title="Kaṭapayādi decoder" description="Read kaṭapayādi number-verses in Malayalam, Devanagari, Kannada, Telugu or romanised Sanskrit, with the same reader as the Lean proofs.">
   <header class="band"><div class="wrap">
     <span class="kicker"><span class="ml">കടപയാദി</span> · kaṭapayādi</span>
     <h1>Read a verse yourself</h1>
-    <p class="lede">Type or paste a verse in Malayalam, Devanagari, Kannada, Telugu or romanised Sanskrit. This is the same reader as the Lean, written again in JavaScript; the two agree on all 4 860 test readings, including thousands of spoiled ones both refuse.</p>
+    <p class="lede">Type or paste a verse in Malayalam, Devanagari, Kannada, Telugu or romanised Sanskrit. This is the same reader as the Lean, written again in JavaScript; the two agree on all {agree.readings.toLocaleString("en")} test readings, including {agree.refused.toLocaleString("en")} spoiled ones both refuse.</p>
   </div></header>
   <section class="band leafband"><div class="wrap">
     <div class="panel" style="display:grid;gap:14px">
