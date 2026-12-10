@@ -42,7 +42,7 @@ Each extra correction buys two more powers of `n`. With fifty terms and `F₃`, 
 within `1.35 × 10⁻¹²` (`Yukti.Madhava.fifty_terms`).
 
 Finally, a reconstruction that needs no `π` at all: forty terms of the series with the third
-correction, scaled to a circle of diameter `9 × 10¹¹` and with the fraction dropped, give
+correction, scaled to a circle of diameter `9 × 10¹¹` and with the final fraction dropped, give
 **exactly** Mādhava's circumference `2 827 433 388 233` (`Yukti.Madhava.forty_terms_floor`).
 This was observed by V. N. Krishnachandran (arXiv:2405.11144, 2024, Table 3); here it is
 checked exactly.

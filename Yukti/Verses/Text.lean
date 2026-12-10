@@ -68,27 +68,27 @@ def sineRowsDevanagari : List String :=
 /-- The same 24 quarter-lines in Malayalam script. -/
 def sineRowsMalayalam : List String :=
   ["ശ്രേഷ്ഠം നാമ വരിഷ്ഠാനാം",
-   "ഹിമാദ്രിര്വേദഭാവനഃ",
+   "ഹിമാദ്രിർവേദഭാവനഃ",
    "തപനോ ഭാനുസൂക്തജ്ഞോ",
-   "മധ്യമം വിദ്ധി ദോഹനമ്",
+   "മധ്യമം വിദ്ധി ദോഹനം",
    "ധിഗാജ്യോ നാശനം കഷ്ടം",
-   "ഛന്നഭോഗാശയാമ്ബികാ",
+   "ഛന്നഭോഗാശയാംബികാ",
    "മൃഗാഹാരോ നരേശോയം",
    "വീരോ രണജയോത്സുകഃ",
    "മൂലം വിശുദ്ധം നാളസ്യ",
    "ഗാനേഷു വിരളാ നരാഃ",
    "അശുദ്ധിഗുപ്താ ചോരശ്രീഃ",
-   "ശങ്കുകര്ണോ നഗേശ്വരഃ",
-   "തനുജോ ഗര്ഭജോ മിത്രം",
+   "ശങ്കുകർണോ നഗേശ്വരഃ",
+   "തനുജോ ഗർഭജോ മിത്രം",
    "ശ്രീമാനത്ര സുഖീ സഖേ",
-   "ശശീ രാത്രൌ ഹിമാഹാരൌ",
+   "ശശീ രാത്രൗ ഹിമാഹാരൗ",
    "വേഗജ്ഞഃ പഥി സിന്ധുരഃ",
    "ഛായാ ലയോ ഗജോ നീലോ",
-   "നിര്മലോ നാസ്തി സത്കുലേ",
-   "രാത്രൌ ദര്പണമഭ്രാങ്ഗം",
-   "നാഗസ്തുങ്ഗനഖോ ബലീ",
+   "നിർമലോ നാസ്തി സത്കുലേ",
+   "രാത്രൗ ദർപണമഭ്രാംഗം",
+   "നാഗസ്തുംഗനഖോ ബലീ",
    "ധീരോ യുവാ കഥാലോലഃ",
-   "പൂജ്യോ നാരീജനൈര്ഭഗഃ",
+   "പൂജ്യോ നാരീജനൈർഭഗഃ",
    "കന്യാഗാരേ നാഗവല്ലീ",
    "ദേവോ വിശ്വസ്ഥലീ ഭൃഗുഃ"]
 
@@ -105,6 +105,23 @@ def sineCoeffWords : List String :=
    "kavīśanicaya",
    "sarvārthaśīlasthiro",
    "nirviddhāṅganarendraruṅ"]
+
+/-- The sine coefficient words in Malayalam script. -/
+def sineCoeffWordsMalayalam : List String :=
+  ["വിദ്വാൻ",
+   "തുന്നബല",
+   "കവീശനിചയ",
+   "സർവാർഥശീലസ്ഥിരോ",
+   "നിർവിദ്ധാംഗനരേന്ദ്രരുങ്"]
+
+/-- The cosine coefficient words in Malayalam script. -/
+def cosineCoeffWordsMalayalam : List String :=
+  ["സ്തേന",
+   "സ്ത്രീപിശുന",
+   "സുഗന്ധിനഗനുദ്",
+   "ഭദ്രാംഗഭവ്യാസന",
+   "മീനാംഗോനരസിംഹ",
+   "ഉനധനകൃദ്ഭുരേവ"]
 
 /-- *stena strīpiśuna sugandhinaganud bhadrāṅgabhavyāsana mīnāṅgonarasiṃha unadhanakṛdbhureva*:
 the six numbers of the rule for the cosine, smallest first. -/
@@ -140,6 +157,11 @@ def madhavaPiWords : List String :=
 /-- *Karaṇapaddhati*: the diameter, in kaṭapayādi. -/
 def karanaDiameter : String := "anūnanūnnānananunnanityai"
 
+/-- The *Karaṇapaddhati*'s two words in Malayalam script. -/
+def karanaMalayalam : List String :=
+  ["അനൂനനൂന്നാനനനുന്നനിത്യൈ",
+   "ചണ്ഡാംശുചന്ദ്രാധമകുംഭിപാലൈർ"]
+
 /-- *Karaṇapaddhati*: the circumference for that diameter, in kaṭapayādi. -/
 def karanaCircumference : String := "caṇḍāṃśucandrādhamakuṃbhipālair"
 
@@ -151,7 +173,7 @@ def sadratnaIAST : String := "bhadrāmbudhisiddhajanmagaṇitaśraddhā sma yad 
 def sadratnaDevanagari : String := "भद्राम्बुधिसिद्धजन्मगणितश्रद्धा स्म यद् भूपगीः"
 
 /-- The same line in Malayalam script. -/
-def sadratnaMalayalam : String := "ഭദ്രാമ്ബുധിസിദ്ധജന്മഗണിതശ്രദ്ധാ സ്മ യദ് ഭൂപഗീഃ"
+def sadratnaMalayalam : String := "ഭദ്രാംബുധിസിദ്ധജന്മഗണിതശ്രദ്ധാ സ്മ യദ് ഭൂപഗീഃ"
 
 /-- The last words of Mēlpattūr Nārāyaṇa Bhaṭṭatiri's *Nārāyaṇīyam*, "long life and health",
 which also give the day it was finished. -/
@@ -161,6 +183,75 @@ def narayaniyamIAST : String := "āyurārogyasaukhyam"
 def narayaniyamDevanagari : String := "आयुरारोग्यसौख्यम्"
 
 /-- The same words in Malayalam script. -/
-def narayaniyamMalayalam : String := "ആയുരാരോഗ്യസൌഖ്യമ്"
+def narayaniyamMalayalam : String := "ആയുരാരോഗ്യസൗഖ്യം"
+
+/-- The *Laghuvivṛti*'s lookup table for small arcs (Śaṅkara Vāriyar, on *Tantrasaṅgraha* 2), as
+quoted in V. N. Krishnachandran, arXiv:2411.08296, §6.2: six lines of kaṭapayādi. -/
+def arcsinVerse : List String :=
+  ["lavaṇaṃ nindyaṃ kapilā gopī cararāśayastavārthitayā",
+   "laghunoddiṣṭo rājñaḥ praḷayo dhāmnāṃ trinetra narakapuram",
+   "savadhūṭīndro jalasūradrīhimavān gurustriśaṅkuvaraḥ",
+   "varado vajrī tilabhūrmeruḥ kālena tatra nṛpaticaraḥ",
+   "tilakaṃ sāndraṃ dhāvatisarit na me kuñjaro nivṛttajaraḥ",
+   "śreṣṭhakaḷatramamāśādhātrī dhūpo'gnīnāmbutilavanagaḥ"]
+
+/-- The same verse split into its 24 numbers: for `k = 1, …, 24`, the *jyā* (`mmm ss`, arcminutes
+and seconds) of the arc that exceeds its *jyā* by `k` seconds. -/
+def arcsinRows : List String :=
+  ["lavaṇaṃ nindyaṃ",
+   "kapilā gopī",
+   "cararāśaya",
+   "stavārthitayā",
+   "laghunoddiṣṭo",
+   "rājñaḥ praḷayo",
+   "dhāmnāṃ trinetra",
+   "narakapuram",
+   "savadhūṭīndro",
+   "jalasūradrī",
+   "himavān guru",
+   "striśaṅkuvaraḥ",
+   "varado vajrī",
+   "tilabhūrmeruḥ",
+   "kālena tatra",
+   "nṛpaticaraḥ",
+   "tilakaṃ sāndraṃ",
+   "dhāvatisarit",
+   "na me kuñjaro",
+   "nivṛttajaraḥ",
+   "śreṣṭhakaḷatra",
+   "mamāśādhātrī",
+   "dhūpo'gnīnāmbu",
+   "tilavanagaḥ"]
+
+/-- The same 24 numbers in Malayalam script. -/
+def arcsinRowsMalayalam : List String :=
+  ["ലവണം നിന്ദ്യം",
+   "കപിലാ ഗോപീ",
+   "ചരരാശയ",
+   "സ്തവാർഥിതയാ",
+   "ലഘുനോദ്ദിഷ്ടോ",
+   "രാജ്ഞഃ പ്രളയോ",
+   "ധാമ്നാം ത്രിനേത്ര",
+   "നരകപുരം",
+   "സവധൂടീന്ദ്രോ",
+   "ജലസൂരദ്രീ",
+   "ഹിമവാൻ ഗുരു",
+   "സ്ത്രിശങ്കുവരഃ",
+   "വരദോ വജ്രീ",
+   "തിലഭൂർമേരുഃ",
+   "കാലേന തത്ര",
+   "നൃപതിചരഃ",
+   "തിലകം സാന്ദ്രം",
+   "ധാവതിസരിത്",
+   "ന മേ കുഞ്ജരോ",
+   "നിവൃത്തജരഃ",
+   "ശ്രേഷ്ഠകളത്ര",
+   "മമാശാധാത്രീ",
+   "ധൂപോഽഗ്നീനാംബു",
+   "തിലവനഗഃ"]
+
+/-- The values printed in Krishnachandran's Table 1, for comparison with the machine reading. -/
+def arcsinPrinted : List Nat :=
+  [10543, 13311, 15226, 16746, 18043, 19202, 20208, 21120, 21947, 22738, 23458, 24152, 24824, 25436, 26031, 26610, 27136, 27648, 28150, 28640, 29122, 29555, 30018, 30436]
 
 end Yukti.Verses

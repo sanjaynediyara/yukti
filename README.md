@@ -37,6 +37,12 @@ expanding `1/(1+x²)`, and summing powers (*saṅkalita*). Lean follows it step 
 and does not use Mathlib's own proof of the series: a scan of all 28,552 declarations the proof
 depends on finds neither `Real.tendsto_sum_pi_div_four` nor `Real.hasSum_arctan`.
 
+Where the text simplifies, Lean measures the simplification. In §6.3.2 Jyeṣṭhadeva replaces the
+product of two neighbouring hypotenuses by half the sum of their squares, and that by "divide by
+each square, add and halve". Lean shows that the true sum of the Rsines lies between these two
+versions, that they differ by at most `1/n²`, and that the second is exactly the average of the
+two endpoint sums: the trapezoid rule (`yb632_bracket`, `yb632_close`, `avgQuotSum_eq`).
+
 Where the 1530 text says "when `n` is very large the difference does not matter", Lean bounds
 the difference exactly (`π/4` lies between `L n` and `U n + 1/(6n²)`). The one real gap: at the
 corner of the square, `x = 1`, the expansion `1 − x² + x⁴ − ⋯` does not converge, so the proof
@@ -84,9 +90,10 @@ into fast ones, as the Kerala texts did: the *Yuktidīpikā*'s fifth-power serie
 `π/4 = 4/(1⁵+4·1) − 4/(3⁵+4·3) + 4/(5⁵+4·5) − ⋯` (ch. II, vv. 287–288), verse 292's
 `π/4 = 1/2 + 1/(2²−1) − 1/(4²−1) + ⋯`, and the two series for `π/8` the *Yuktibhāṣā* quotes are
 all proved. And
-forty terms with the third correction, fractions dropped, give Mādhava's circumference
-`2 827 433 388 233` for a diameter of `9 × 10¹¹` exactly (`forty_terms_floor`), as V. N.
-Krishnachandran's table found (arXiv:2405.11144); rounding instead gives `…234`.
+forty terms with the third correction reproduce the circumference in Mādhava's verse,
+`2 827 433 388 233` for a diameter of `9 × 10¹¹`, when the final fraction is dropped
+(`forty_terms_floor`), as V. N. Krishnachandran's table found (arXiv:2405.11144). Rounding the
+total instead gives `…234`, and so does dropping the fraction from each term before adding.
 
 ### Three values of π: one off by two, one exact to eighteen digits
 
@@ -143,7 +150,7 @@ terms give `3.14159265359`, which is presumably where the claim comes from.
 
 ### Parameśvara's radius, 350 years before L'Huilier
 
-Vaṭaśśēri Parameśvaran of Ālattūr on the Nila, Mādhava's student, gave the radius of the circle
+Vaṭaśśēri Parameśvaran (വടശ്ശേരി പരമേശ്വരൻ) of Ālattiyūr (ആലത്തിയൂർ) on the Nila, Mādhava's student, gave the radius of the circle
 through a quadrilateral from its four sides alone:
 
 `R = ¼ √( (ab+cd)(ac+bd)(ad+bc) / ((s−a)(s−b)(s−c)(s−d)) )`, `s` the half-perimeter.
@@ -265,6 +272,16 @@ It was itself tested by planting a `sorry`, which it caught.
 See [`docs/sources.md`](docs/sources.md). The essential modern work is the edition and
 translation of the *Yuktibhāṣā* by K. V. Sarma, with explanatory notes by K. Ramasubramanian,
 M. D. Srinivas and M. S. Sriram (Springer and Hindustan Book Agency, 2008).
+
+## About me
+
+I'm **Sanjay Nediyara** ([@sanjaynediyara](https://github.com/sanjaynediyara)). Yukti began as a
+question: could the verses and proofs of the Kerala school be checked by a computer, the way
+Leanvidhan checks India's Constitution? Like Leanvidhan, it was built largely with AI (Claude, by
+Anthropic) under my direction, which is why nothing here asks to be taken on trust: every claim is
+a theorem Lean checks, the audit shows no proof was skipped, and CI rebuilds all of it on every
+push. Corrections, manuscript readings and ideas are welcome as
+[issues](https://github.com/sanjaynediyara/yukti/issues).
 
 ## Credits
 

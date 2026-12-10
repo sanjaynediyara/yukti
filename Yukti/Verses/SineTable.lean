@@ -95,4 +95,12 @@ theorem cosine_coeff_verse :
       cosineCoeffs.reverse.map some := by
   decide +kernel
 
+/-- The coefficient verses written in Malayalam script give the same numbers. -/
+theorem coeff_verses_malayalam :
+    sineCoeffWordsMalayalam.map (fun s => (ofMalayalam s).map sexagesimal) =
+        sineCoeffs.reverse.map some ∧
+      cosineCoeffWordsMalayalam.map (fun s => (ofMalayalam s).map sexagesimal) =
+        cosineCoeffs.reverse.map some := by
+  decide +kernel
+
 end Yukti.Verses

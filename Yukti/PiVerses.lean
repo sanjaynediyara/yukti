@@ -78,6 +78,11 @@ theorem karana_words :
       Katapayadi.ofIAST karanaCircumference = some 31415926536 := by
   decide +kernel
 
+/-- The same two words written in Malayalam script give the same numbers. -/
+theorem karana_words_malayalam :
+    karanaMalayalam.map Katapayadi.ofMalayalam = [some (10 ^ 10), some 31415926536] := by
+  decide +kernel
+
 /-- The *Karaṇapaddhati*'s circumference is the nearest whole number to `10¹⁰ π`. -/
 theorem karana_nearest : round ((10 : ℝ) ^ 10 * π) = 31415926536 := by
   have h1 := pi_gt_d20

@@ -29,3 +29,14 @@ export function renderDoc(md: string): string {
 
 export const shortName = (n: string) => n.replace(/^Yukti\./, "");
 export const filePath = (m: string) => m.replace(/\./g, "/") + ".lean";
+
+import meta from "../data/meta.json";
+import cfg from "../../site.config.json";
+
+/** A link to the theorem's lines on GitHub at the commit the site was built from, or null while
+ * the repository is private (`repoPublic` in site.config.json). */
+export function sourceUrl(t: Thm): string | null {
+  if (!cfg.repoPublic) return null;
+  const ref = meta.leanDirty ? "main" : meta.commit;
+  return `${cfg.repo}/blob/${ref}/${filePath(t.module)}#L${t.line}`;
+}

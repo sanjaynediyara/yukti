@@ -55,4 +55,12 @@ stats = {
     "modules": len(lean_files),
 }
 (OUT / "stats.json").write_text(json.dumps(stats, indent=1))
+
+# The commit the Lean files come from, so each theorem can link to the exact lines it was built
+# from. If the Lean sources have uncommitted changes the line numbers may not match any commit,
+# so the link falls back to the main branch.
+git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+commit = git("rev-parse", "HEAD")
+dirty = bool(git("status", "--porcelain", "--untracked-files=no", "--", "Yukti", "Yukti.lean"))
+(OUT / "meta.json").write_text(json.dumps({"commit": commit, "leanDirty": dirty}, indent=1))
 print("exported:", stats)

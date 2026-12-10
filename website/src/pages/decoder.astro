@@ -1,11 +1,12 @@
 ---
 import Base from "../layouts/Base.astro";
+import Nm from "../components/Nm.astro";
 import Theorems from "../components/Theorems.astro";
 const grid = [["1", "ka", "ṭa", "pa", "ya"], ["2", "kha", "ṭha", "pha", "ra"], ["3", "ga", "ḍa", "ba", "la"], ["4", "gha", "ḍha", "bha", "va"], ["5", "ṅa", "ṇa", "ma", "śa"], ["6", "ca", "ta", "", "ṣa"], ["7", "cha", "tha", "", "sa"], ["8", "ja", "da", "", "ha"], ["9", "jha", "dha", "", "ḷa"], ["0", "ña", "na", "", ""]];
 ---
 <Base title="Kaṭapayādi decoder" description="Read kaṭapayādi number-verses in Malayalam, Devanagari, Kannada, Telugu or romanised Sanskrit, with the same reader as the Lean proofs.">
   <header class="band"><div class="wrap">
-    <span class="kicker">kaṭapayādi</span>
+    <span class="kicker"><span class="ml">കടപയാദി</span> · kaṭapayādi</span>
     <h1>Read a verse yourself</h1>
     <p class="lede">Type or paste a verse in Malayalam, Devanagari, Kannada, Telugu or romanised Sanskrit. This is the same reader as the Lean, written again in JavaScript; the two agree on all 4 860 test readings, including thousands of spoiled ones both refuse.</p>
   </div></header>
@@ -22,8 +23,8 @@ const grid = [["1", "ka", "ṭa", "pa", "ya"], ["2", "kha", "ṭha", "pha", "ra"
   <section class="band"><div class="wrap two">
     <div>
       <h2>The rule</h2>
-      <p>As Śaṅkaravarman put it in 1823: <i>na</i>, <i>ña</i> and the vowels are zero; the consonants count from <i>ka</i>, <i>ṭa</i>, <i>pa</i> and <i>ya</i>; in a conjunct only the last consonant counts; a consonant without a vowel counts for nothing. And the digits are read leftward (<i>aṅkānāṃ vāmato gatiḥ</i>): the first syllable is the units.</p>
-      <p>The rule is not quite universal. The names of the Carnatic <i>melakarta</i> rāgas carry their number in the first two syllables, but <i>Cakravākam</i> (16), <i>Divyamaṇi</i> (48), <i>Viśvambharī</i> (54) and <i>Citrāmbarī</i> (66) take the <i>first</i> consonant of a conjunct, and <i>Siṃhendramadhyamam</i> (57) reads 87 either way. The <i>Nārāyaṇīyam</i>'s last words, <i>āyurārogyasaukhyam</i>, are the day it was finished: Kali day 1 712 210, 28 November 1586 (Julian).</p>
+      <p>As <Nm k="sankaravarman" /> put it in 1823: <i>na</i>, <i>ña</i> and the vowels are zero; the consonants count from <i>ka</i>, <i>ṭa</i>, <i>pa</i> and <i>ya</i>; in a conjunct only the last consonant counts; a consonant without a vowel counts for nothing. And the digits are read leftward (<i>aṅkānāṃ vāmato gatiḥ</i>): the first syllable is the units.</p>
+      <p>The rule is not quite universal. The names of the Carnatic <i>melakarta</i> rāgas carry their number in the first two syllables, but <i>Cakravākam</i> (16), <i>Divyamaṇi</i> (48), <i>Viśvambharī</i> (54) and <i>Citrāmbarī</i> (66) take the <i>first</i> consonant of a conjunct, and <i>Siṃhendramadhyamam</i> (57) reads 87 either way. The <Nm k="narayaniyam" />'s last words, <span class="ml">ആയുരാരോഗ്യസൗഖ്യം</span> (āyurārogyasaukhyam), are the day it was finished: Kali day 1 712 210, 28 November 1586 (Julian).</p>
     </div>
     <div class="scroll"><table>
       <thead><tr><th class="n">digit</th><th>ka-row</th><th>ṭa-row</th><th>pa-row</th><th>ya-row</th></tr></thead>

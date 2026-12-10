@@ -119,6 +119,128 @@ theorem karna_bracket {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) :
   · apply one_div_le_one_div_of_le h1
     nlinarith
 
+/-! ### §6.3.2: replacing the product of two hypotenuses
+
+The *Yuktibhāṣā*, §6.3.2 (Sarma et al., 2008, p. 53): the divisor of each Rsine is the product of
+two neighbouring hypotenuses, so all the divisors differ. "It is possible to take the product of
+the two hypotenuse-lines as half the sum of their squares, since they are practically the same.
+… divide the dividend separately by the squares of the two hypotenuse-lines, add the results
+obtained and halve them. The result of dividing by half the sum of the squares would be equal to
+this."
+
+So the text makes two replacements: `kᵢ kᵢ₊₁ ↦ (kᵢ² + kᵢ₊₁²)/2`, and then "divide by the half-sum"
+`↦` "divide by each square and average". Neither is exact. Lean shows how they sit: the true sum
+of Rsines lies **between** the two versions (`yb632_bracket`), the two versions differ by at most
+`1/n²` (`yb632_close`), and the second version is exactly the average of the two endpoint sums,
+`(L n + U n)/2`: the trapezoid rule (`avgQuotSum_eq`). -/
+
+/-- The sum of the Rsines of the small arcs, exactly: `∑ (1/n) / (kᵢ kᵢ₊₁)`. -/
+def jyardhaSum (n : ℕ) : ℝ :=
+  ∑ i ∈ range n, (1 / (n : ℝ)) / (karna ((i : ℝ) / n) * karna (((i : ℝ) + 1) / n))
+
+/-- §6.3.2, first replacement: divide by half the sum of the two squares. -/
+def halfSumSqSum (n : ℕ) : ℝ :=
+  ∑ i ∈ range n, (1 / (n : ℝ)) / ((karna ((i : ℝ) / n) ^ 2 + karna (((i : ℝ) + 1) / n) ^ 2) / 2)
+
+/-- §6.3.2, second form: divide by each square separately, add, and halve. -/
+def avgQuotSum (n : ℕ) : ℝ :=
+  ∑ i ∈ range n, ((1 / (n : ℝ)) / karna ((i : ℝ) / n) ^ 2 +
+    (1 / (n : ℝ)) / karna (((i : ℝ) + 1) / n) ^ 2) / 2
+
+lemma karna_sq (x : ℝ) : karna x ^ 2 = 1 + x ^ 2 := Real.sq_sqrt (by positivity)
+
+lemma karna_pos (x : ℝ) : 0 < karna x := Real.sqrt_pos.mpr (by positivity)
+
+/-- The product of two hypotenuses is at most half the sum of their squares. -/
+theorem karna_mul_le_half_sum_sq (x y : ℝ) :
+    karna x * karna y ≤ (karna x ^ 2 + karna y ^ 2) / 2 := by
+  nlinarith [sq_nonneg (karna x - karna y)]
+
+/-- "Divide separately and halve" against "divide by the half-sum", exactly: the difference is
+`d (a − b)² / (2ab(a + b))`, never negative. -/
+theorem avg_quot_sub_quot_avg (d : ℝ) {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
+    (d / a + d / b) / 2 - d / ((a + b) / 2) = d * (a - b) ^ 2 / (2 * a * b * (a + b)) := by
+  field_simp; ring
+
+/-- **"Divide separately and halve" is the trapezoid rule:** it is exactly the average of the
+two endpoint sums of Step 4. -/
+theorem avgQuotSum_eq (n : ℕ) : avgQuotSum n = (lowerSum n + upperSum n) / 2 := by
+  simp only [avgQuotSum, lowerSum, upperSum, karna_sq, ← Finset.sum_add_distrib, Finset.sum_div]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  ring
+
+/-- **The text's two replacements bracket the true sum.** Dividing by half the sum of the squares
+gives too little, dividing separately and halving too much, and the true sum of the Rsines lies
+between. -/
+theorem yb632_bracket (n : ℕ) :
+    halfSumSqSum n ≤ jyardhaSum n ∧ jyardhaSum n ≤ avgQuotSum n := by
+  have hn : (0 : ℝ) ≤ 1 / (n : ℝ) := by positivity
+  constructor
+  · apply Finset.sum_le_sum; intro i _
+    apply div_le_div_of_nonneg_left hn (mul_pos (karna_pos _) (karna_pos _))
+    exact karna_mul_le_half_sum_sq _ _
+  · apply Finset.sum_le_sum; intro i _
+    set p := karna ((i : ℝ) / n); set q := karna (((i : ℝ) + 1) / n)
+    have hp : 0 < p := karna_pos _
+    have hq : 0 < q := karna_pos _
+    -- 1/(pq) ≤ (1/p² + 1/q²)/2, because (1/p − 1/q)² ≥ 0; then multiply by 1/n ≥ 0
+    have key : 1 / (p * q) ≤ (1 / p ^ 2 + 1 / q ^ 2) / 2 := by
+      have hsq := sq_nonneg (1 / p - 1 / q)
+      have e : (1 / p - 1 / q) ^ 2 = 1 / p ^ 2 + 1 / q ^ 2 - 2 * (1 / (p * q)) := by
+        field_simp; ring
+      linarith
+    have h1 : 1 / (n : ℝ) / (p * q) = 1 / (n : ℝ) * (1 / (p * q)) := by ring
+    have h2 : (1 / (n : ℝ) / p ^ 2 + 1 / (n : ℝ) / q ^ 2) / 2 =
+        1 / (n : ℝ) * ((1 / p ^ 2 + 1 / q ^ 2) / 2) := by ring
+    rw [h1, h2]
+    exact mul_le_mul_of_nonneg_left key hn
+
+/-- **The two replacements differ by at most `1/n²`**, so either may stand for the true sum as
+`n` grows, as the text says. -/
+theorem yb632_close {n : ℕ} (hn : 1 ≤ n) :
+    0 ≤ avgQuotSum n - halfSumSqSum n ∧ avgQuotSum n - halfSumSqSum n ≤ 1 / (n : ℝ) ^ 2 := by
+  have hn0 : (0 : ℝ) < n := by exact_mod_cast hn
+  have hterm : ∀ i ∈ range n,
+      (((1 / (n : ℝ)) / karna ((i : ℝ) / n) ^ 2 + (1 / (n : ℝ)) / karna (((i : ℝ) + 1) / n) ^ 2) / 2
+        - (1 / (n : ℝ)) / ((karna ((i : ℝ) / n) ^ 2 + karna (((i : ℝ) + 1) / n) ^ 2) / 2))
+      ∈ Set.Icc 0 (1 / (n : ℝ) ^ 3) := by
+    intro i hi
+    have hi' : (i : ℝ) + 1 ≤ n := by
+      have := Finset.mem_range.mp hi; exact_mod_cast this
+    rw [karna_sq, karna_sq]
+    set a := 1 + ((i : ℝ) / n) ^ 2; set b := 1 + (((i : ℝ) + 1) / n) ^ 2
+    have ha : 1 ≤ a := by simp only [a]; nlinarith [sq_nonneg ((i : ℝ) / n)]
+    have hb : 1 ≤ b := by simp only [b]; nlinarith [sq_nonneg (((i : ℝ) + 1) / n)]
+    rw [avg_quot_sub_quot_avg _ (by linarith) (by linarith)]
+    have hab : b - a = (2 * (i : ℝ) + 1) / (n : ℝ) ^ 2 := by
+      simp only [a, b]; field_simp; ring
+    have hi0 : (0 : ℝ) ≤ i := Nat.cast_nonneg i
+    have hdiff : (a - b) ^ 2 ≤ 4 / (n : ℝ) ^ 2 := by
+      have : (a - b) ^ 2 = ((2 * (i : ℝ) + 1) / (n : ℝ) ^ 2) ^ 2 := by rw [← hab]; ring
+      rw [this, div_pow, div_le_div_iff₀ (by positivity) (by positivity)]
+      have h2 : (2 * (i : ℝ) + 1) ≤ 2 * n := by linarith
+      have h3 : (2 * (i : ℝ) + 1) ^ 2 ≤ (2 * n) ^ 2 := pow_le_pow_left₀ (by positivity) h2 2
+      nlinarith [h3]
+    have hden : 4 ≤ 2 * a * b * (a + b) := by nlinarith [mul_le_mul ha hb zero_le_one (by linarith)]
+    constructor
+    · positivity
+    · rw [div_le_div_iff₀ (by positivity) (by positivity)]
+      have hsq : 0 ≤ (a - b) ^ 2 := sq_nonneg _
+      calc 1 / (n : ℝ) * (a - b) ^ 2 * (n : ℝ) ^ 3 = (a - b) ^ 2 * (n : ℝ) ^ 2 := by
+            field_simp
+        _ ≤ 4 / (n : ℝ) ^ 2 * (n : ℝ) ^ 2 := by gcongr
+        _ = 4 := by field_simp
+        _ ≤ 1 * (2 * a * b * (a + b)) := by linarith
+  have hsub : avgQuotSum n - halfSumSqSum n = ∑ i ∈ range n,
+      (((1 / (n : ℝ)) / karna ((i : ℝ) / n) ^ 2 + (1 / (n : ℝ)) / karna (((i : ℝ) + 1) / n) ^ 2) / 2
+        - (1 / (n : ℝ)) / ((karna ((i : ℝ) / n) ^ 2 + karna (((i : ℝ) + 1) / n) ^ 2) / 2)) := by
+    simp only [avgQuotSum, halfSumSqSum, Finset.sum_sub_distrib]
+  rw [hsub]
+  constructor
+  · exact Finset.sum_nonneg fun i hi => (hterm i hi).1
+  · calc _ ≤ ∑ _i ∈ range n, 1 / (n : ℝ) ^ 3 := Finset.sum_le_sum fun i hi => (hterm i hi).2
+      _ = 1 / (n : ℝ) ^ 2 := by rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]; field_simp
+
 /-- **Step 3 (arc against half-chord).** For `0 ≤ x ≤ y`, the small arc `Δ = arctan y − arctan x`
 satisfies `(y − x)/(1 + y²) ≤ Δ ≤ (y − x)/(1 + x²) + (y − x)³/6`. -/
 theorem arc_piece_bounds {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) :

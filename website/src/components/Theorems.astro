@@ -1,5 +1,5 @@
 ---
-import { thm, renderDoc, shortName, filePath } from "../lib/theorems";
+import { thm, renderDoc, shortName, filePath, sourceUrl } from "../lib/theorems";
 interface Props { names: string[]; title?: string }
 const { names, title = "In Lean" } = Astro.props;
 const list = names.map(thm);
@@ -11,6 +11,7 @@ const list = names.map(thm);
       <span class="nm">{shortName(t.name)}</span><span class="where">{filePath(t.module)}:{t.line}</span>
       <div class="doc" set:html={renderDoc(t.doc)} />
       <details><summary>Statement, as Lean prints it</summary><pre>{t.type}</pre></details>
+      {sourceUrl(t) && <a class="src" href={sourceUrl(t)}>View this proof on GitHub →</a>}
     </div>
   ))}
 </div>

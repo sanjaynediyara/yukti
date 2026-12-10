@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { allTheorems, renderDoc, shortName, filePath } from "../lib/theorems";
+import { allTheorems, renderDoc, shortName, filePath, sourceUrl } from "../lib/theorems";
 const all = allTheorems();
 const groups = [...new Set(all.map((t) => t.module))].map((m) => ({ m, list: all.filter((t) => t.module === m) }));
 ---
@@ -21,6 +21,7 @@ const groups = [...new Set(all.map((t) => t.module))].map((m) => ({ m, list: all
               <span class="nm">{shortName(t.name)}</span><span class="where">line {t.line}</span>
               <div class="doc" set:html={renderDoc(t.doc)} />
               <details><summary>Statement, as Lean prints it</summary><pre>{t.type}</pre></details>
+      {sourceUrl(t) && <a class="src" href={sourceUrl(t)}>View this proof on GitHub →</a>}
             </div>
           ))}
         </div>

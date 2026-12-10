@@ -1,0 +1,9 @@
+---
+// A name in its own script, with the romanisation after it: <Nm k="yuktibhasa" />
+import { N } from "../lib/names";
+interface Props { k: string; only?: boolean }
+const { k, only = false } = Astro.props;
+const n = N[k];
+if (!n) throw new Error(`unknown name: ${k}`);
+---
+<span class="nm"><span class="ml" lang="ml">{n.ml}</span>{!only && <span class="tr"> ({n.iast})</span>}</span>

@@ -41,6 +41,15 @@ theorem jyesthadeva_remainder (m : ℕ) :
       (-1 : ℝ) ^ m * (π / 4 - madhavaSum m) ≤ 1 / (2 * (m : ℝ) + 1) :=
   madhava_remainder m
 
+/-- *Yuktibhāṣā* §6.3.2: the text replaces the product of two neighbouring hypotenuses by half the
+sum of their squares, and that by "divide by each square and halve". The true sum of the Rsines
+lies between the two versions, which differ by at most `1/n²`; the second is the trapezoid rule. -/
+theorem yuktibhasa_632 (n : ℕ) (hn : 1 ≤ n) :
+    halfSumSqSum n ≤ jyardhaSum n ∧ jyardhaSum n ≤ avgQuotSum n ∧
+      avgQuotSum n - halfSumSqSum n ≤ 1 / (n : ℝ) ^ 2 ∧
+      avgQuotSum n = (lowerSum n + upperSum n) / 2 :=
+  ⟨(yb632_bracket n).1, (yb632_bracket n).2, (yb632_close hn).2, avgQuotSum_eq n⟩
+
 /-- The *saṅkalita* behind it: `(1ᵏ + 2ᵏ + ⋯ + nᵏ) / nᵏ⁺¹ → 1/(k+1)`. -/
 theorem sankalita_limit (k : ℕ) :
     Tendsto (fun n : ℕ => sankalita k n / (n : ℝ) ^ (k + 1)) atTop (𝓝 (1 / ((k : ℝ) + 1))) :=
@@ -80,9 +89,9 @@ theorem third_correction (n : ℕ) (hn : 1 ≤ n) :
 /-- Fifty terms and the third correction pin π to within `1.35 × 10⁻¹²`. -/
 theorem fifty_terms_pi : |π - 4 * (S 50 + F3 50)| < 135 / 10 ^ 14 := fifty_terms
 
-/-- Forty terms and the third correction, with the fraction dropped, give Mādhava's
-circumference `2827433388233` for diameter `9 × 10¹¹` exactly (as V. N. Krishnachandran's
-table shows; arXiv:2405.11144). -/
+/-- Forty terms and the third correction reproduce the circumference in Mādhava's verse,
+`2827433388233` for diameter `9 × 10¹¹`, when the final fraction is dropped (as
+V. N. Krishnachandran's table shows; arXiv:2405.11144). -/
 theorem forty_terms_give_madhavas_number : ⌊circumference40⌋ = 2827433388233 :=
   forty_terms_floor
 

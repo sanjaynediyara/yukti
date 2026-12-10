@@ -1,10 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
+import Nm from "../components/Nm.astro";
 import Theorems from "../components/Theorems.astro";
 ---
 <Base title="Parameśvara's rule" description="Parameśvara's 15th-century formula for the radius of a circle through four points, from the sides alone, proved in Lean 4 for any cyclic quadrilateral, with Ptolemy's theorem and Brahmagupta's area formula.">
   <header class="band"><div class="wrap">
-    <span class="kicker">Vaṭaśśēri Parameśvaran of Ālattūr, c. 1430</span>
+    <span class="kicker"><span class="ml">വടശ്ശേരി പരമേശ്വരൻ</span> · Vaṭaśśēri Parameśvaran of <span class="ml">ആലത്തിയൂർ</span> (Ālattiyūr), c. 1430</span>
     <h1>The circumradius, 350 years before L'Huilier</h1>
     <p class="lede">Given only the four sides of a quadrilateral drawn in a circle, Parameśvara gave the circle's radius: <b>R = ¼ √((ab+cd)(ac+bd)(ad+bc) / ((s−a)(s−b)(s−c)(s−d)))</b>, with s half the perimeter. Europe credits the rule to Simon L'Huilier, in 1782.</p>
   </div></header>
@@ -13,7 +14,7 @@ import Theorems from "../components/Theorems.astro";
       <h2>Drag the corners</h2>
       <p>The sides change, and the radius computed from them alone does not: it is always the radius of the circle.</p>
       <p>Lean proves the rule for any four points on a circle, taken in order, with the sides measured as distances and the area by the shoelace formula. It proves on the way what the rule is built from: <b>Ptolemy's theorem</b> pq = ac + bd for the diagonals, the rule for each diagonal from the four sides, p²(ab + cd) = (ac + bd)(ad + bc), and <b>Brahmagupta's formula</b> for the area, K² = (s−a)(s−b)(s−c)(s−d).</p>
-      <p>Parameśvara was Mādhava's student, lived at Ālattūr on the Nila, and kept records of eclipses for half a century; his son Dāmodara taught Nīlakaṇṭha. His priority for the rule was shown by R. C. Gupta in 1977.</p>
+      <p>Parameśvara (<span class="ml">പരമേശ്വരൻ</span>) was <Nm k="madhava" only />'s student and lived at <Nm k="alattiyur" /> on the north bank of the Nila (<span class="ml">നിള</span>); he kept records of eclipses for half a century, and his son <Nm k="damodara" /> taught <Nm k="nilakantha" />. His priority for the rule was shown by R. C. Gupta in 1977.</p>
     </div>
     <div>
       <div class="fig" id="quad" style="min-height:340px;touch-action:none" role="img" aria-label="A quadrilateral inscribed in a circle; its corners can be dragged around the circle"></div>
