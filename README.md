@@ -23,6 +23,9 @@ against the true value, and proves Mādhava's series by Jyeṣṭhadeva's own ar
 
 Every claim below is restated and proved in [`Yukti/Findings.lean`](Yukti/Findings.lean).
 
+Yukti is inspired by, and modelled on, [Leanvidhan](https://github.com/Kuberwastaken/leanvidhan)
+by Kuber Mehta, which does the same for India's Constitution. See [Credits](#credits).
+
 ## What we found
 
 ### Jyeṣṭhadeva's proof holds, with one gap filled
@@ -262,6 +265,22 @@ It was itself tested by planting a `sorry`, which it caught.
 See [`docs/sources.md`](docs/sources.md). The essential modern work is the edition and
 translation of the *Yuktibhāṣā* by K. V. Sarma, with explanatory notes by K. Ramasubramanian,
 M. D. Srinivas and M. S. Sriram (Springer and Hindustan Book Agency, 2008).
+
+## Credits
+
+- **[Leanvidhan](https://github.com/Kuberwastaken/leanvidhan)** by Kuber Mehta showed that a
+  body of Indian text can be put in Lean and asked questions. Several of this project's
+  practices are borrowed from it directly: the two-engine check (`tools/agree.mjs`, a second
+  implementation for the website that must agree with Lean), the axiom audit (`tools/audit.sh`),
+  restating every claim as a theorem in one `Findings.lean`, and testing the checker by
+  spoiling its input on purpose.
+- **V. N. Krishnachandran**'s papers (arXiv:2405.11144, 2405.11134, 2408.12096) supplied the
+  *sthaulya*, the higher corrections, the Kerala series and how Śaṅkaravarman's value was
+  computed.
+- **K. V. Sarma, K. Ramasubramanian, M. D. Srinivas and M. S. Sriram**'s edition of the
+  *Yuktibhāṣā*, and **R. C. Gupta**'s work on Parameśvara, are what make the old arguments
+  readable today.
+- Built with [Lean 4](https://lean-lang.org) and [Mathlib](https://github.com/leanprover-community/mathlib4).
 
 ## Licence
 
