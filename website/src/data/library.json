@@ -1,245 +1,273 @@
 [
  {
   "doc": "Following the *Yuktibhāṣā* (c. 1530) step by step (dividing the side of the square,\nthe hypotenuses, the small arcs, the sums of powers), `1 − 1/3 + 1/5 − ⋯` tends to `π/4`.\nProved without Mathlib's own proof of this series.",
-  "line": 30,
+  "line": 31,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.jyesthadeva_series",
   "type": "Filter.Tendsto (fun m => ∑ k ∈ Finset.range m, (-1) ^ k / (2 * ↑k + 1)) Filter.atTop (nhds (Real.pi / 4))"
  },
  {
   "doc": "And it gives more than convergence: after `m` terms the error has the sign of the next\nterm and is no larger than it.",
-  "line": 37,
+  "line": 38,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.jyesthadeva_remainder",
   "type": "∀ (m : ℕ),\n  0 ≤ (-1) ^ m * (Real.pi / 4 - Yukti.Yuktibhasa.madhavaSum m) ∧\n    (-1) ^ m * (Real.pi / 4 - Yukti.Yuktibhasa.madhavaSum m) ≤ 1 / (2 * ↑m + 1)"
  },
  {
   "doc": "*Yuktibhāṣā* §6.3.2: the text replaces the product of two neighbouring hypotenuses by half the\nsum of their squares, and that by \"divide by each square and halve\". The true sum of the Rsines\nlies between the two versions, which differ by at most `1/n²`; the second is the trapezoid rule.",
-  "line": 44,
+  "line": 45,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.yuktibhasa_632",
   "type": "∀ (n : ℕ),\n  1 ≤ n →\n    Yukti.Yuktibhasa.halfSumSqSum n ≤ Yukti.Yuktibhasa.jyardhaSum n ∧\n      Yukti.Yuktibhasa.jyardhaSum n ≤ Yukti.Yuktibhasa.avgQuotSum n ∧\n        Yukti.Yuktibhasa.avgQuotSum n - Yukti.Yuktibhasa.halfSumSqSum n ≤ 1 / ↑n ^ 2 ∧\n          Yukti.Yuktibhasa.avgQuotSum n = (Yukti.Yuktibhasa.lowerSum n + Yukti.Yuktibhasa.upperSum n) / 2"
  },
  {
   "doc": "The *saṅkalita* behind it: `(1ᵏ + 2ᵏ + ⋯ + nᵏ) / nᵏ⁺¹ → 1/(k+1)`.",
-  "line": 53,
+  "line": 54,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.sankalita_limit",
   "type": "∀ (k : ℕ), Filter.Tendsto (fun n => Yukti.Yuktibhasa.sankalita k n / ↑n ^ (k + 1)) Filter.atTop (nhds (1 / (↑k + 1)))"
  },
  {
   "doc": "The *Yuktibhāṣā*'s route to the sine series, chapter 7: the second differences of the sines\nare proportional to the sines…",
-  "line": 58,
+  "line": 59,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.sine_second_difference",
   "type": "∀ (x h : ℝ), Real.sin (x + h) - 2 * Real.sin x + Real.sin (x - h) = -Yukti.Yuktibhasa.chordSq h * Real.sin x"
  },
  {
   "doc": "…so summing twice (*vāra-saṅkalita*) gives the sine of `N` pieces through the sines of\nthe smaller ones, exactly…",
-  "line": 64,
+  "line": 65,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.sine_repeated_summation",
   "type": "∀ (h : ℝ) (N : ℕ),\n  Real.sin (↑N * h) = ↑N * Real.sin h - Yukti.Yuktibhasa.chordSq h * ∑ k ∈ Finset.range N, (↑N - ↑k) * Real.sin (↑k * h)"
  },
  {
   "doc": "…and feeding the approximations back in, again and again, gives Mādhava's series\n`sin s = s − s³/3! + s⁵/5! − ⋯`, proved without Mathlib's own proof of it.",
-  "line": 70,
+  "line": 71,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.sine_series_yuktibhasa",
   "type": "∀ (s : ℝ), HasSum (fun n => (-1) ^ n * s ^ (2 * n + 1) / ↑(2 * n + 1).factorial) (Real.sin s)"
  },
  {
   "doc": "After `m` terms the error is at most the next term: `|sin u − Tₘ(u)| ≤ u²ᵐ⁺¹/(2m+1)!`.",
-  "line": 76,
+  "line": 77,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.sine_series_error",
   "type": "∀ (m : ℕ),\n  1 ≤ m → ∀ {u : ℝ}, 0 ≤ u → |Real.sin u - Yukti.Yuktibhasa.sinePartial m u| ≤ u ^ (2 * m + 1) / ↑(2 * m + 1).factorial"
  },
  {
   "doc": "With `n` terms and the third correction `(n² + 1)/(4n³ + 5n)`, the error in `π/4` is at\nmost `9/(n(n+1)(2n+1)(4n²+5)(4n²+8n+9))`, which shrinks like `1/n⁷`.",
-  "line": 83,
+  "line": 84,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.third_correction",
   "type": "∀ (n : ℕ), 1 ≤ n → |Real.pi / 4 - (Yukti.Madhava.S n + (-1) ^ n * Yukti.Madhava.F3 n)| ≤ |Yukti.Madhava.δ3 n|"
  },
  {
   "doc": "Fifty terms and the third correction pin π to within `1.35 × 10⁻¹²`.",
-  "line": 89,
+  "line": 90,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.fifty_terms_pi",
   "type": "|Real.pi - 4 * (Yukti.Madhava.S 50 + Yukti.Madhava.F3 50)| < 135 / 10 ^ 14"
  },
  {
   "doc": "Forty terms and the third correction reproduce the circumference in Mādhava's verse,\n`2827433388233` for diameter `9 × 10¹¹`, when the final fraction is dropped (as\nV. N. Krishnachandran's table shows; arXiv:2405.11144).",
-  "line": 92,
+  "line": 93,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.forty_terms_give_madhavas_number",
   "type": "⌊Yukti.Madhava.circumference40⌋ = 2827433388233"
  },
  {
   "doc": "Krishnachandran's sharper bound (arXiv:2405.11134, §7.1): the error after the third\ncorrection is more than half the defect, and at the next step less than half of it.",
-  "line": 98,
+  "line": 99,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.third_correction_half",
   "type": "∀ (n : ℕ),\n  1 ≤ n →\n    |Yukti.Madhava.δ3 n| / 2 < |Real.pi / 4 - (Yukti.Madhava.S n + (-1) ^ n * Yukti.Madhava.F3 n)| ∧\n      |Real.pi / 4 - (Yukti.Madhava.S (n + 1) + (-1) ^ (n + 1) * Yukti.Madhava.F3 (n + 1))| < |Yukti.Madhava.δ3 n| / 2"
  },
  {
   "doc": "Mādhava's corrections are the convergents of the continued fraction\n`1/(4n + 2²/(4n + 4²/(4n + ⋯)))` (Krishnachandran §7.2).",
-  "line": 105,
+  "line": 106,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.corrections_are_convergents",
   "type": "∀ (n : ℕ),\n  1 ≤ n →\n    Yukti.Madhava.F1 n = Yukti.Madhava.K 1 (4 * ↑n) ∧\n      Yukti.Madhava.F2 n = Yukti.Madhava.K 2 (4 * ↑n) ∧ Yukti.Madhava.F3 n = Yukti.Madhava.K 3 (4 * ↑n)"
  },
  {
   "doc": "Taking the fifth convergent (Krishnachandran's own extension), twenty terms pin π to within\n`1.02 × 10⁻¹³`.",
-  "line": 111,
+  "line": 112,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.fifth_correction_twenty_terms",
   "type": "|Real.pi - 4 * (Yukti.Madhava.S 20 + Yukti.Madhava.F5 20)| < 102 / 10 ^ 15"
  },
  {
   "doc": "The fifth-power series of the *Yuktidīpikā* (ch. II, vv. 287–288):\n`π/4 = 4/(1⁵+4·1) − 4/(3⁵+4·3) + 4/(5⁵+4·5) − ⋯`.",
-  "line": 116,
+  "line": 117,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.fifth_power_series",
   "type": "HasSum (fun k => (-1) ^ k * (4 / ((2 * ↑k + 1) ^ 5 + 4 * (2 * ↑k + 1)))) (Real.pi / 4)"
  },
  {
   "doc": "Mādhava's verse (*vibudha-netra-gaja-ahi-…*) reads `2827433388233`.",
-  "line": 124,
+  "line": 125,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.madhava_verse_reads",
   "type": "Yukti.Bhutasankhya.read Yukti.Verses.madhavaPiWords = some 2827433388233"
  },
  {
   "doc": "His ratio is π to eleven decimal places…",
-  "line": 128,
+  "line": 129,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.madhava_ratio",
   "type": "|2827433388233 / (9 * 10 ^ 11) - Real.pi| < 3 / 10 ^ 12"
  },
  {
   "doc": "…but his circumference is not the nearest whole number: that is `…231`; his `…233` is\nover two units high.",
-  "line": 132,
+  "line": 133,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.madhava_circumference",
   "type": "2827433388230.8 < 9 * 10 ^ 11 * Real.pi ∧\n  9 * 10 ^ 11 * Real.pi < 2827433388230.9 ∧ round (9 * 10 ^ 11 * Real.pi) = 2827433388231"
  },
  {
   "doc": "Śaṅkaravarman's *Sadratnamālā* (1823) gives the circumference for diameter `10¹⁷` as\n`314159265358979324`, the nearest whole number: correct to the unit, eighteen digits.",
-  "line": 139,
+  "line": 140,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.sankaravarman_exact",
   "type": "Yukti.Katapayadi.ofIAST Yukti.Verses.sadratnaIAST = some 314159265358979324 ∧\n  round (10 ^ 17 * Real.pi) = 314159265358979324"
  },
  {
   "doc": "And Śaṅkaravarman's number is exactly what Mādhava's `√12` series gives when every fraction\nis dropped as it goes (as Krishnachandran found): `354623317218212158 − 40464051859232834`.",
-  "line": 146,
+  "line": 147,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.sankaravarman_by_truncation",
   "type": "Yukti.PiVerses.sankaraAdded = 354623317218212158 ∧\n  Yukti.PiVerses.sankaraSubtracted = 40464051859232834 ∧\n    Yukti.PiVerses.sankaraAdded - Yukti.PiVerses.sankaraSubtracted = 314159265358979324"
  },
  {
   "doc": "The 24 quarter-lines of *śreṣṭhaṃ nāma variṣṭhānāṃ …*, read by machine, are the table.",
-  "line": 155,
+  "line": 156,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.sine_verse_is_table",
   "type": "List.map (fun s => Option.map Yukti.Katapayadi.sexagesimal (Yukti.Katapayadi.ofIAST s)) Yukti.Verses.sineRowsIAST =\n  List.map some Yukti.Madhava.sineTable"
  },
  {
   "doc": "Twenty-three of the 24 R-sines are the true value to the nearest third of arc…",
-  "line": 160,
+  "line": 161,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.sine_table_23_exact",
   "type": "∀ k < 24, k ≠ 3 → |↑(Yukti.Madhava.sineTable.getD k 0) - Yukti.Madhava.Rth * Real.sin ((↑k + 1) * Real.pi / 48)| < 1 / 2"
  },
  {
   "doc": "…and the 24th, R sin 15°, is one third low: the true value exceeds it by more than ½ and\nless than 1.",
-  "line": 165,
+  "line": 166,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.sine_table_fifteen",
   "type": "1 / 2 < Yukti.Madhava.Rth * Real.sin (Real.pi / 12) - ↑(Yukti.Madhava.sineTable.getD 3 0) ∧\n  Yukti.Madhava.Rth * Real.sin (Real.pi / 12) - ↑(Yukti.Madhava.sineTable.getD 3 0) < 1"
  },
  {
   "doc": "The verses fix the code: `ḷa` (ള) must be 9.",
-  "line": 172,
+  "line": 173,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.lla_nine",
   "type": "∀ (d : Fin 10),\n  Yukti.Katapayadi.ofIASTWithLla (↑d) \"mūlaṁ viśuddhaṁ nāḷasya\" = some 19095435 ∧\n      Yukti.Katapayadi.ofIASTWithLla (↑d) \"gānēṣu viraḷā narāḥ\" = some 20924603 ↔\n    ↑d = 9"
  },
  {
   "doc": "The sine verse's last coefficient is `44‴`, but `R(π/2)¹¹/11!` is between `44½‴` and\n`45‴`…",
-  "line": 180,
+  "line": 181,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.vidvan_is_low",
   "type": "Yukti.Madhava.sineCoeffs.getD 4 0 = 44 ∧ 1 / 2 < Yukti.Madhava.coef 11 - 44 ∧ Yukti.Madhava.coef 11 - 44 < 1"
  },
  {
   "doc": "…and the cosine verse's `872′3″5‴` is likewise one third below `R(π/2)⁴/4!`.",
-  "line": 185,
+  "line": 186,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.cosine_four_is_low",
   "type": "Yukti.Madhava.cosineCoeffs.getD 1 0 = 3139385 ∧\n  1 / 2 < Yukti.Madhava.coef 4 - 3139385 ∧ Yukti.Madhava.coef 4 - 3139385 < 1"
  },
  {
   "doc": "Yet with exactly these coefficients the rules return `R` and `0` at 90°, while with the\nnearest thirds each would miss by one third.",
-  "line": 190,
+  "line": 191,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.quadrant_exact",
   "type": "Yukti.Madhava.sineRule 5400 = ↑Yukti.Madhava.radius / 3600 ∧\n  Yukti.Madhava.cosineRule 5400 = 0 ∧\n    Yukti.Madhava.sineRuleWith Yukti.Madhava.sineCoeffsNearest 5400 = ↑Yukti.Madhava.radius / 3600 - 1 / 3600 ∧\n      Yukti.Madhava.cosineRuleWith Yukti.Madhava.cosineCoeffsNearest 5400 = 1 / 3600"
  },
  {
   "doc": "Mādhava's sine rule is within three thirds of the true sine for every arc in the\nquadrant.",
-  "line": 199,
+  "line": 200,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.sine_rule_accurate",
   "type": "∀ (s : ℚ),\n  0 ≤ s → s ≤ 5400 → |↑(Yukti.Madhava.sineRule s) - 10800 / Real.pi * Real.sin (↑s * Real.pi / 10800)| < 3 / 3600"
  },
  {
   "doc": "Twenty-one terms of the `√12` series miss π by between `5.8` and `5.9 × 10⁻¹²`, just over\nhalf a unit in the eleventh decimal, so they round to `3.14159265360`; twenty-two round to\nπ's `3.14159265359`.",
-  "line": 207,
+  "line": 208,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.sqrt12_twentyone",
   "type": "58 / 10 ^ 13 < Yukti.Madhava.sqrt12Sum 21 - Real.pi ∧\n  Yukti.Madhava.sqrt12Sum 21 - Real.pi < 59 / 10 ^ 13 ∧\n    round (Yukti.Madhava.sqrt12Sum 21 * 10 ^ 11) = 314159265360 ∧\n      round (Yukti.Madhava.sqrt12Sum 22 * 10 ^ 11) = 314159265359"
  },
  {
   "doc": "Nīlakaṇṭha's series: `π = 3 + 4/(2·3·4) − 4/(4·5·6) + 4/(6·7·8) − ⋯`.",
-  "line": 216,
+  "line": 217,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.nilakantha_series",
   "type": "Real.pi = 3 + ∑' (k : ℕ), Yukti.Madhava.nilakanthaTerm k"
  },
  {
   "doc": "For any four points on a circle of radius `R`, taken in order, with sides `a, b, c, d` and\nhalf-perimeter `s`: `16 R² (s−a)(s−b)(s−c)(s−d) = (ab+cd)(ac+bd)(ad+bc)`.",
-  "line": 221,
+  "line": 222,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.paramesvara_rule",
   "type": "∀ (Q : Yukti.Paramesvara.CyclicQuad),\n  16 * Q.R ^ 2 * ((Q.s - Q.a) * (Q.s - Q.b) * (Q.s - Q.c) * (Q.s - Q.d)) =\n    (Q.a * Q.b + Q.c * Q.d) * (Q.a * Q.c + Q.b * Q.d) * (Q.a * Q.d + Q.b * Q.c)"
  },
  {
   "doc": "So the radius is `¼ √((ab+cd)(ac+bd)(ad+bc) / ((s−a)(s−b)(s−c)(s−d)))`.",
-  "line": 228,
+  "line": 229,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.paramesvara_radius_formula",
   "type": "∀ (Q : Yukti.Paramesvara.CyclicQuad),\n  Q.R =\n    1 / 4 *\n      √((Q.a * Q.b + Q.c * Q.d) * (Q.a * Q.c + Q.b * Q.d) * (Q.a * Q.d + Q.b * Q.c) /\n          ((Q.s - Q.a) * (Q.s - Q.b) * (Q.s - Q.c) * (Q.s - Q.d)))"
  },
  {
   "doc": "What it rests on: Brahmagupta's area (shoelace area squared is `(s−a)(s−b)(s−c)(s−d)`),\nPtolemy's theorem, and the rule for a diagonal from the four sides.",
-  "line": 234,
+  "line": 235,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.paramesvara_foundations",
   "type": "∀ (Q : Yukti.Paramesvara.CyclicQuad),\n  Q.K ^ 2 = (Q.s - Q.a) * (Q.s - Q.b) * (Q.s - Q.c) * (Q.s - Q.d) ∧\n    Q.p * Q.q = Q.a * Q.c + Q.b * Q.d ∧\n      Q.p ^ 2 * (Q.a * Q.b + Q.c * Q.d) = (Q.a * Q.c + Q.b * Q.d) * (Q.a * Q.d + Q.b * Q.c)"
  },
  {
+  "doc": "Read by machine, the *Laghuvivṛti*'s lookup-table verse differs from Krishnachandran's\nprinted table in exactly three entries (k = 7, 18, 23), each one second higher; all three words\nbegin with *dh*, which kaṭapayādi counts as 9.",
+  "line": 245,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.arcsin_table_three_readings",
+  "type": "List.filter (fun i => Yukti.Arcsin.verseValues.getD i 0 != Yukti.Verses.arcsinPrinted.getD i 0) (List.range 24) =\n    [6, 17, 22] ∧\n  ∀ i ∈ [6, 17, 22], Yukti.Arcsin.verseValues.getD i 0 = Yukti.Verses.arcsinPrinted.getD i 0 + 1"
+ },
+ {
+  "doc": "For 21 of the 24 entries, the verse gives, to the nearest second, the sine of the arc that\nexceeds its sine by `k` seconds (stated for that arc `s`).",
+  "line": 254,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.arcsin_table_nearest",
+  "type": "∀ i ∈ Yukti.Arcsin.goodIdx,\n  ∀ {s : ℝ},\n    0 ≤ s →\n      s ≤ 6000 →\n        Yukti.Arcsin.h s = ↑(i + 1) / 60 →\n          |s - ↑(i + 1) / 60 - ↑(Yukti.Arcsin.mins (Yukti.Arcsin.verseValues.getD i 0))| < 1 / 120"
+ },
+ {
+  "doc": "Śaṅkara Vāriyar's iteration for the arc produces the ternary-tree numbers\n1, 1, 3, 12, 55, 273, 1428, 7752 (OEIS A001764) as its stable coefficients.",
+  "line": 261,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.variyar_iteration_coefficients",
+  "type": "(∀ i ≤ 8, List.take (i + 1) (Yukti.Arcsin.g i) = List.take (i + 1) Yukti.Arcsin.a001764List) ∧\n  Yukti.Arcsin.g 7 = Yukti.Arcsin.a001764List ∧ Yukti.Arcsin.g 8 = Yukti.Arcsin.a001764List"
+ },
+ {
+  "doc": "Nīlakaṇṭha's rule for large sines, on Krishnachandran's worked example: the computed arc\n3646′11″14‴ has a sine within one third of 3000′.",
+  "line": 268,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.large_arc_rule_example",
+  "type": "|Yukti.Madhava.Rth * Real.sin (13126274 * Real.pi / 38880000) - 10800000| < 1"
+ },
+ {
   "doc": "Old and new Malayalam spellings of a line read the same.",
-  "line": 244,
+  "line": 276,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.malayalam_spellings",
   "type": "Yukti.Katapayadi.ofMalayalam \"ഹിമാദ്രിര്വേദഭാവനഃ\" = some 4484258 ∧\n  Yukti.Katapayadi.ofMalayalam \"ഹിമാദ്രിര്‍വേദഭാവനഃ\" = some 4484258 ∧\n    Yukti.Katapayadi.ofMalayalam \"ഹിമാദ്രിർവേദഭാവനഃ\" = some 4484258"
  },
  {
   "doc": "*āyurārogyasaukhyam*, the last words of the *Nārāyaṇīyam*, is Kali day 1 712 210:\n28 November 1586 in the Julian calendar.",
-  "line": 251,
+  "line": 283,
   "module": "Yukti.Findings",
   "name": "Yukti.Findings.narayaniyam",
   "type": "Yukti.Katapayadi.ofIAST Yukti.Verses.narayaniyamIAST = some 1712210 ∧ Yukti.Verses.kaliToJulian 1712210 = (1586, 11, 28)"
@@ -1181,6 +1209,202 @@
   "module": "Yukti.PiVerses",
   "name": "Yukti.PiVerses.sadratna_by_truncation",
   "type": "Yukti.PiVerses.sankaraAdded = 354623317218212158 ∧\n  Yukti.PiVerses.sankaraSubtracted = 40464051859232834 ∧\n    Yukti.PiVerses.sankaraAdded - Yukti.PiVerses.sankaraSubtracted = 314159265358979324"
+ },
+ {
+  "doc": "**The table, read from the verse.** The 24 parts of *lavaṇaṃ nindyaṃ kapilā gopī …*, read by\nkaṭapayādi in romanisation, are the values `verseValues`.",
+  "line": 69,
+  "module": "Yukti.Tantrasangraha.Arcsin",
+  "name": "Yukti.Arcsin.table_verse_iast",
+  "type": "List.map Yukti.Katapayadi.ofIAST Yukti.Verses.arcsinRows = List.map some Yukti.Arcsin.verseValues"
+ },
+ {
+  "doc": "The same verse written in Malayalam script gives the same 24 numbers.",
+  "line": 74,
+  "module": "Yukti.Tantrasangraha.Arcsin",
+  "name": "Yukti.Arcsin.table_verse_malayalam",
+  "type": "List.map Yukti.Katapayadi.ofMalayalam Yukti.Verses.arcsinRowsMalayalam = List.map some Yukti.Arcsin.verseValues"
+ },
+ {
+  "doc": "The 24 parts are the verse: the six lines, with spaces removed, are the 24 parts joined.",
+  "line": 78,
+  "module": "Yukti.Tantrasangraha.Arcsin",
+  "name": "Yukti.Arcsin.rows_are_verse",
+  "type": "List.filter (fun x => x != ' ') (List.flatMap String.toList Yukti.Verses.arcsinVerse) =\n  List.filter (fun x => x != ' ') (List.flatMap String.toList Yukti.Verses.arcsinRows)"
+ },
+ {
+  "doc": "**Three entries differ from the printed table.** The machine reading differs from\nKrishnachandran's printed Table 1 at exactly three places, `k = 7, 18, 23`, and there the verse\nis one second higher.",
+  "line": 84,
+  "module": "Yukti.Tantrasangraha.Arcsin",
+  "name": "Yukti.Arcsin.printed_differs",
+  "type": "List.filter (fun i => Yukti.Arcsin.verseValues.getD i 0 != Yukti.Verses.arcsinPrinted.getD i 0) (List.range 24) =\n    [6, 17, 22] ∧\n  ∀ i ∈ [6, 17, 22], Yukti.Arcsin.verseValues.getD i 0 = Yukti.Verses.arcsinPrinted.getD i 0 + 1"
+ },
+ {
+  "doc": "Each of the three words where the readings differ (*dhāmnāṃ*, *dhāvatisarit*, *dhūpo'gnīnāmbu*)\nbegins with *dh*, which kaṭapayādi counts as 9; reading it as 8 gives the printed values.",
+  "line": 93,
+  "module": "Yukti.Tantrasangraha.Arcsin",
+  "name": "Yukti.Arcsin.dh_words",
+  "type": "∀ i ∈ [6, 17, 22],\n  (Yukti.Script.iast (Yukti.Verses.arcsinRows.getD i \"\")).bind List.head? = some (Yukti.Tok.cons Yukti.Consonant.dh)"
+ },
+ {
+  "doc": "**The sine of a small arc** (*Tantrasaṅgraha* 2.17): `jyā s = s − s³/(6R²)` within\n`s⁵/(120R⁴)`, for every radius `R > 0` and arc `s ≥ 0`.",
+  "line": 101,
+  "module": "Yukti.Tantrasangraha.Arcsin",
+  "name": "Yukti.Arcsin.small_arc_rule",
+  "type": "∀ {R s : ℝ}, 0 < R → 0 ≤ s → |R * Real.sin (s / R) - (s - s ^ 3 / (6 * R ^ 2))| ≤ s ^ 5 / (120 * R ^ 4)"
+ },
+ {
+  "doc": "**Vāriyar's first example** (Krishnachandran §5.2.1): from `m = 224′50″22‴` (Mādhava's first\nsine), the corrections are `577‴, 578‴, 578‴`, and the arc is `810000‴ = 225′` exactly.",
+  "line": 135,
+  "module": "Yukti.Tantrasangraha.Arcsin",
+  "name": "Yukti.Arcsin.variyar_example_one",
+  "type": "[Yukti.Arcsin.variyar 809422 1, Yukti.Arcsin.variyar 809422 2, Yukti.Arcsin.variyar 809422 3] = [577, 578, 578] ∧\n  809422 + Yukti.Arcsin.variyar 809422 3 = 225 * 3600"
+ },
+ {
+  "doc": "**Vāriyar's second example** (§5.2.2): from `m = 448′42″58‴`, the corrections are\n`4587‴, 4626‴, 4626‴`, and the arc comes out `450′0″4‴`, four thirds above the true `450′`.",
+  "line": 142,
+  "module": "Yukti.Tantrasangraha.Arcsin",
+  "name": "Yukti.Arcsin.variyar_example_two",
+  "type": "[Yukti.Arcsin.variyar 1615378 1, Yukti.Arcsin.variyar 1615378 2, Yukti.Arcsin.variyar 1615378 3] = [4587, 4626, 4626] ∧\n  1615378 + Yukti.Arcsin.variyar 1615378 3 = 450 * 3600 + 4"
+ },
+ {
+  "doc": "They are `(3j)!/(j!(2j+1)!)`.",
+  "line": 162,
+  "module": "Yukti.Tantrasangraha.Arcsin",
+  "name": "Yukti.Arcsin.a001764",
+  "type": "∀ j < 8, Yukti.Arcsin.a001764List.getD j 0 = (3 * j).factorial / (j.factorial * (2 * j + 1).factorial)"
+ },
+ {
+  "doc": "**The iteration's coefficients settle to A001764** (Krishnachandran §5.3): the `i`-th iterate\nalready has the first `i + 1` coefficients right, and from the 7th on all eight are\n`1, 1, 3, 12, 55, 273, 1428, 7752`.",
+  "line": 167,
+  "module": "Yukti.Tantrasangraha.Arcsin",
+  "name": "Yukti.Arcsin.variyar_coefficients",
+  "type": "(∀ i ≤ 8, List.take (i + 1) (Yukti.Arcsin.g i) = List.take (i + 1) Yukti.Arcsin.a001764List) ∧\n  Yukti.Arcsin.g 7 = Yukti.Arcsin.a001764List ∧ Yukti.Arcsin.g 8 = Yukti.Arcsin.a001764List"
+ },
+ {
+  "doc": "Every coefficient Krishnachandran lists for the iterates is right: `s₂` is exactly\n`x + t x³ + 3t²x⁵ + 3t³x⁷ + t⁴x⁹`, and `s₃, …, s₆` begin as he prints them.",
+  "line": 175,
+  "module": "Yukti.Tantrasangraha.Arcsin",
+  "name": "Yukti.Arcsin.variyar_paper_coefficients",
+  "type": "Yukti.Arcsin.g 2 = [1, 1, 3, 3, 1, 0, 0, 0] ∧\n  List.take 7 (Yukti.Arcsin.g 3) = [1, 1, 3, 12, 28, 57, 96] ∧\n    List.take 7 (Yukti.Arcsin.g 4) = [1, 1, 3, 12, 55, 192, 618] ∧\n      List.take 7 (Yukti.Arcsin.g 5) = [1, 1, 3, 12, 55, 273, 1185] ∧\n        List.take 7 (Yukti.Arcsin.g 6) = [1, 1, 3, 12, 55, 273, 1428]"
+ },
+ {
+  "doc": "**The closed form** (Krishnachandran §5.3): `s = (2/√(3t)) · sin(⅓ · arcsin(3√(3t) x/2))`\nsolves `s = x + t s³`, the equation Vāriyar's iteration is iterating.",
+  "line": 183,
+  "module": "Yukti.Tantrasangraha.Arcsin",
+  "name": "Yukti.Arcsin.variyar_closed_form",
+  "type": "∀ {t x : ℝ},\n  0 < t →\n    |3 * √(3 * t) * x / 2| ≤ 1 →\n      2 / √(3 * t) * Real.sin (Real.arcsin (3 * √(3 * t) * x / 2) / 3) =\n        x + t * (2 / √(3 * t) * Real.sin (Real.arcsin (3 * √(3 * t) * x / 2) / 3)) ^ 3"
+ },
+ {
+  "doc": "**The rule is a tangent.** *Tantrasaṅgraha* 2.14: divide the sum of the cosines (*kojyā*) by\nthe difference of the sines to get the *cheda*, and twice the radius over the *cheda* is the\ndifference of the arcs. Exactly, that quantity is `2R tan((θ₂ − θ₁)/2)`, so it approximates the\narc difference `R(θ₂ − θ₁)` because `tan x ≈ x` for small `x`.",
+  "line": 207,
+  "module": "Yukti.Tantrasangraha.Arcsin",
+  "name": "Yukti.Arcsin.large_arc_identity",
+  "type": "∀ (R θ₁ θ₂ : ℝ),\n  Real.cos θ₂ + Real.cos θ₁ ≠ 0 →\n    2 * R / ((Real.cos θ₂ + Real.cos θ₁) / (Real.sin θ₂ - Real.sin θ₁)) = 2 * R * Real.tan ((θ₂ - θ₁) / 2)"
+ },
+ {
+  "doc": "**The rule's error for a step of `225′`.** With Mādhava's radius `r = 3437′44″48‴` and a step of\n`225′` (one step of his sine table), the excess `2r tan(225′/2r) − 225′` is between `4″48‴` and\n`4″50‴` (288 and 290 thirds); Krishnachandran gives `4″49‴`.",
+  "line": 221,
+  "module": "Yukti.Tantrasangraha.Arcsin",
+  "name": "Yukti.Arcsin.large_arc_error",
+  "type": "288 < 24751776 * Real.tan ↑(810000 / 24751776) - 810000 ∧ 24751776 * Real.tan ↑(810000 / 24751776) - 810000 < 290"
+ },
+ {
+  "doc": "**Krishnachandran's worked example** (§7.4): the arc whose sine is `3000′`. The cosine\n`√(r² − m²)` rounds to `6043393‴`; Mādhava's table gives the sine of `3600′` as `10717834‴` and its\ncosine (the sine of `1800′`) as `6187944‴`; the rule gives the extra arc `166274‴`, so the arc is\n`3646′11″14‴`.",
+  "line": 269,
+  "module": "Yukti.Tantrasangraha.Arcsin",
+  "name": "Yukti.Arcsin.large_arc_example",
+  "type": "(2 * 6043393 - 1) ^ 2 ≤ 4 * (Yukti.Arcsin.rr ^ 2 - 10800000 ^ 2) ∧\n  4 * (Yukti.Arcsin.rr ^ 2 - 10800000 ^ 2) < (2 * 6043393 + 1) ^ 2 ∧\n    Yukti.Madhava.sineTable.getD 15 0 = 10717834 ∧\n      Yukti.Madhava.sineTable.getD 7 0 = 6187944 ∧\n        Yukti.Arcsin.rnd (2 * Yukti.Arcsin.rr * (10800000 - 10717834)) (6043393 + 6187944) = 166274 ∧\n          3600 * 3600 + 166274 = 3646 * 3600 + 11 * 60 + 14"
+ },
+ {
+  "doc": "**And it is accurate.** The true sine of `3646′11″14‴` (on the circle of radius `10800/π`) is\nwithin one third of arc of `3000′`.",
+  "line": 281,
+  "module": "Yukti.Tantrasangraha.Arcsin",
+  "name": "Yukti.Arcsin.large_arc_example_accurate",
+  "type": "|Yukti.Madhava.Rth * Real.sin (13126274 * Real.pi / 38880000) - 10800000| < 1"
+ },
+ {
+  "doc": "`h` is strictly increasing (on the range of the table and well beyond): the bigger the arc,\nthe more it exceeds its sine.",
+  "line": 341,
+  "module": "Yukti.Tantrasangraha.Arcsin",
+  "name": "Yukti.Arcsin.h_strictMono",
+  "type": "∀ {s₁ s₂ : ℝ}, 0 ≤ s₁ → s₁ < s₂ → s₂ ≤ 6000 → Yukti.Arcsin.h s₁ < Yukti.Arcsin.h s₂"
+ },
+ {
+  "doc": "`k/60` in `ℚ`, cast to `ℝ`.",
+  "line": 492,
+  "module": "Yukti.Tantrasangraha.Arcsin",
+  "name": "Yukti.Arcsin.kcast",
+  "type": "∀ (k : ℕ), ↑(↑k / 60) = ↑k / 60"
+ },
+ {
+  "doc": "The exact-arithmetic comparisons for the 21 good entries: the arc half a second below\n\"sine + `k″`\" exceeds its sine by less than `k″`, and the arc half a second above by more.",
+  "line": 499,
+  "module": "Yukti.Tantrasangraha.Arcsin",
+  "name": "Yukti.Arcsin.nearest_checks",
+  "type": "∀ i ∈ Yukti.Arcsin.goodIdx,\n  0 < Yukti.Arcsin.mins (Yukti.Arcsin.verseValues.getD i 0) + ↑(i + 1) / 60 - 1 / 120 ∧\n    Yukti.Arcsin.mins (Yukti.Arcsin.verseValues.getD i 0) + ↑(i + 1) / 60 + 1 / 120 < 6000 ∧\n      Yukti.Arcsin.hUpQ (Yukti.Arcsin.mins (Yukti.Arcsin.verseValues.getD i 0) + ↑(i + 1) / 60 - 1 / 120) <\n          ↑(i + 1) / 60 ∧\n        ↑(i + 1) / 60 <\n          Yukti.Arcsin.hLowQ (Yukti.Arcsin.mins (Yukti.Arcsin.verseValues.getD i 0) + ↑(i + 1) / 60 + 1 / 120)"
+ },
+ {
+  "doc": "**21 of the 24 are exact to the second.** For every `k` except `20, 21, 23`: if `s` is the arc\nthat exceeds its sine by exactly `k` seconds, its sine `s − k″` is within half a second of the\nverse's value. (Entry `i` is `k = i + 1`.)",
+  "line": 510,
+  "module": "Yukti.Tantrasangraha.Arcsin",
+  "name": "Yukti.Arcsin.table_nearest",
+  "type": "∀ i ∈ Yukti.Arcsin.goodIdx,\n  ∀ {s : ℝ},\n    0 ≤ s →\n      s ≤ 6000 →\n        Yukti.Arcsin.h s = ↑(i + 1) / 60 →\n          |s - ↑(i + 1) / 60 - ↑(Yukti.Arcsin.mins (Yukti.Arcsin.verseValues.getD i 0))| < 1 / 120"
+ },
+ {
+  "doc": "The comparisons for the three low entries (`k = 20, 21, 23`).",
+  "line": 531,
+  "module": "Yukti.Tantrasangraha.Arcsin",
+  "name": "Yukti.Arcsin.low_checks",
+  "type": "∀ i ∈ [19, 20, 22],\n  0 < Yukti.Arcsin.mins (Yukti.Arcsin.verseValues.getD i 0) + ↑(i + 1) / 60 + 1 / 120 ∧\n    Yukti.Arcsin.mins (Yukti.Arcsin.verseValues.getD i 0) + ↑(i + 1) / 60 + 1 / 50 < 6000 ∧\n      Yukti.Arcsin.hUpQ (Yukti.Arcsin.mins (Yukti.Arcsin.verseValues.getD i 0) + ↑(i + 1) / 60 + 1 / 120) <\n          ↑(i + 1) / 60 ∧\n        ↑(i + 1) / 60 <\n          Yukti.Arcsin.hLowQ (Yukti.Arcsin.mins (Yukti.Arcsin.verseValues.getD i 0) + ↑(i + 1) / 60 + 1 / 50)"
+ },
+ {
+  "doc": "**The other three are low, but by less than 1.2″.** At `k = 20, 21, 23` the exact sine is\nat least half a second above the verse's value, and less than `1.2″` above it.",
+  "line": 541,
+  "module": "Yukti.Tantrasangraha.Arcsin",
+  "name": "Yukti.Arcsin.table_low",
+  "type": "∀ i ∈ [19, 20, 22],\n  ∀ {s : ℝ},\n    0 ≤ s →\n      s ≤ 6000 →\n        Yukti.Arcsin.h s = ↑(i + 1) / 60 →\n          1 / 120 ≤ s - ↑(i + 1) / 60 - ↑(Yukti.Arcsin.mins (Yukti.Arcsin.verseValues.getD i 0)) ∧\n            s - ↑(i + 1) / 60 - ↑(Yukti.Arcsin.mins (Yukti.Arcsin.verseValues.getD i 0)) < 1 / 50"
+ },
+ {
+  "doc": "The comparisons for Krishnachandran's printed values at `k = 7, 18`.",
+  "line": 562,
+  "module": "Yukti.Tantrasangraha.Arcsin",
+  "name": "Yukti.Arcsin.printed_checks",
+  "type": "∀ i ∈ [6, 17],\n  0 < Yukti.Arcsin.mins (Yukti.Verses.arcsinPrinted.getD i 0) + ↑(i + 1) / 60 + 1 / 120 ∧\n    Yukti.Arcsin.mins (Yukti.Verses.arcsinPrinted.getD i 0) + ↑(i + 1) / 60 + 1 / 120 < 6000 ∧\n      Yukti.Arcsin.hUpQ (Yukti.Arcsin.mins (Yukti.Verses.arcsinPrinted.getD i 0) + ↑(i + 1) / 60 + 1 / 120) <\n        ↑(i + 1) / 60"
+ },
+ {
+  "doc": "**Where the readings differ, the verse is right.** At `k = 7` and `k = 18` the printed values\nare at least half a second below the exact sine, while the verse's values are the nearest second\n(`table_nearest`).",
+  "line": 570,
+  "module": "Yukti.Tantrasangraha.Arcsin",
+  "name": "Yukti.Arcsin.printed_low",
+  "type": "∀ i ∈ [6, 17],\n  ∀ {s : ℝ},\n    0 ≤ s →\n      Yukti.Arcsin.h s = ↑(i + 1) / 60 →\n        1 / 120 ≤ s - ↑(i + 1) / 60 - ↑(Yukti.Arcsin.mins (Yukti.Verses.arcsinPrinted.getD i 0))"
+ },
+ {
+  "doc": "The comparison behind `cubic_rule_off`.",
+  "line": 586,
+  "module": "Yukti.Tantrasangraha.Arcsin",
+  "name": "Yukti.Arcsin.cubic_check",
+  "type": "(Yukti.Arcsin.mins 30436 + 1 / 120 + 1 / 3) ^ 3 < 24 * 10800 ^ 2 / (10 * Yukti.Madhava.piHi ^ 2)"
+ },
+ {
+  "doc": "**The cubic rationale is 20″ out.** Krishnachandran explains the table by the cubic rule\n`m = (kR²/10)^{1/3}`, from `arc − sine ≈ arc³/(6R²)`. At `k = 24` that value is more than `20″`\nabove the exact sine (which the verse gives to the second): the table is far better than the\nrule offered for it.",
+  "line": 591,
+  "module": "Yukti.Tantrasangraha.Arcsin",
+  "name": "Yukti.Arcsin.cubic_rule_off",
+  "type": "∀ {mc s : ℝ},\n  0 ≤ mc →\n    mc ^ 3 = 24 * Yukti.Arcsin.R ^ 2 / 10 → 0 ≤ s → s ≤ 6000 → Yukti.Arcsin.h s = 24 / 60 → s - 24 / 60 + 1 / 3 < mc"
+ },
+ {
+  "doc": "**Tampurān's example** (Krishnachandran §8.2). For a diameter of `1400′` the true\ncircumference `1400π` is `4398′13″47‴` to the nearest third; the hand computation he reports gives\n`4398′14″24‴`, 37 thirds high.",
+  "line": 627,
+  "module": "Yukti.Tantrasangraha.Arcsin",
+  "name": "Yukti.Arcsin.tampuran_example",
+  "type": "round (1400 * 3600 * Real.pi) = 15833627 ∧\n  15833627 = 4398 * 3600 + 13 * 60 + 47 ∧ 4398 * 3600 + 14 * 60 + 24 = 15833627 + 37"
+ },
+ {
+  "doc": "**The arc of a small sine** (*Tantrasaṅgraha* 2.37, as Śaṅkara Vāriyar explains it):\n`arc ≈ jyā + jyā³/(6R²)`. On the unit circle, for `0 ≤ x ≤ ½`, `arcsin x` is `x + x³/6` within\n`x⁵/9`.",
+  "line": 641,
+  "module": "Yukti.Tantrasangraha.Arcsin",
+  "name": "Yukti.Arcsin.inverse_small_arc",
+  "type": "∀ {x : ℝ}, 0 ≤ x → x ≤ 1 / 2 → |Real.arcsin x - (x + x ^ 3 / 6)| ≤ x ^ 5 / 9"
  },
  {
   "doc": "The last words of the *Nārāyaṇīyam*, in romanisation, Devanagari and Malayalam script,\ngive the day count 1 712 210.",
