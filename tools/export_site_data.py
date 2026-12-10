@@ -36,6 +36,8 @@ verses = {
     "sadratna": {"iast": one_str("sadratnaIAST"), "dev": one_str("sadratnaDevanagari"), "mal": one_str("sadratnaMalayalam")},
     "narayaniyam": {"iast": one_str("narayaniyamIAST"), "dev": one_str("narayaniyamDevanagari"), "mal": one_str("narayaniyamMalayalam")},
     "karana": {"diameter": one_str("karanaDiameter"), "circumference": one_str("karanaCircumference")},
+    "arcsin": {"verse": str_list("arcsinVerse"), "rows": str_list("arcsinRows"),
+               "mal": str_list("arcsinRowsMalayalam"), "printed": nat_list(text, "arcsinPrinted")},
 }
 assert len(verses["table"]) == 24 and len(verses["mal"]) == 24
 (OUT / "verses.json").write_text(json.dumps(verses, ensure_ascii=False, indent=1))

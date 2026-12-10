@@ -148,6 +148,27 @@ unit in the eleventh place, so it rounds to `3.14159265360`; 22 terms round to �
 `3.14159265359` ([`Series.lean`](Yukti/Madhava/Series.lean)). Truncated rather than rounded, 21
 terms give `3.14159265359`, which is presumably where the claim comes from.
 
+### Arcsine in the *Tantrasaṅgraha*: a verse corrects a printed table
+
+V. N. Krishnachandran (arXiv:2411.08296) collects four ways the Kerala school computed the arc
+from its sine. Lean checks them ([`Arcsin.lean`](Yukti/Tantrasangraha/Arcsin.lean)):
+
+- **The lookup table** of Śaṅkara Vāriyar's *Laghuvivṛti* (ലഘുവിവൃതി): 24 sines, in kaṭapayādi
+  verse, of the arcs that exceed their sine by 1, 2, …, 24 seconds. Read by machine, in IAST and
+  Malayalam, the verse differs from Krishnachandran's printed table in three entries, each one
+  second higher, and all three begin with *dh*, which is 9 (the table seems to have read 8). The
+  verse readings are the better ones: for 21 of the 24 entries the verse gives the exact value to
+  the nearest second, a good deal better than the cubic rule `s − m = m³/(6r²)` that explains it
+  (off by more than 20″ at k = 24). (Stated for the exact arc, which the theorems take as given.)
+- **Śaṅkara Vāriyar's iteration** reproduces both of Krishnachandran's worked examples to the
+  third, and its stable coefficients are the ternary-tree numbers 1, 1, 3, 12, 55, 273, 1428,
+  7752 (OEIS A001764), with his closed form `(2/√(3t)) sin(⅓ arcsin(3√(3t) x/2))` a root of
+  `s = x + t s³`.
+- **Nīlakaṇṭha's rule for large sines** is exactly `2r tan(Δθ/2)`, off by 4″48‴–4″50‴ for a
+  225′ step; his worked example gives an arc whose sine is within one third of 3000′.
+- **Somayājī's small-arc rules**: `|R sin(s/R) − (s − s³/6R²)| ≤ s⁵/120R⁴`, and
+  `|arcsin x − (x + x³/6)| ≤ x⁵/9` for `0 ≤ x ≤ ½`.
+
 ### Parameśvara's radius, 350 years before L'Huilier
 
 Vaṭaśśēri Parameśvaran (വടശ്ശേരി പരമേശ്വരൻ) of Ālattiyūr (ആലത്തിയൂർ) on the Nila, Mādhava's student, gave the radius of the circle

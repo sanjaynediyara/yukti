@@ -9,6 +9,7 @@ import Yukti.Yuktibhasa.Circle
 import Yukti.Paramesvara
 import Yukti.Yuktibhasa.Sine
 import Yukti.Madhava.Sthaulya
+import Yukti.Tantrasangraha.Arcsin
 
 /-!
 # What we found, as theorems
@@ -239,7 +240,38 @@ theorem paramesvara_foundations (Q : Paramesvara.CyclicQuad) :
       Q.p ^ 2 * (Q.a * Q.b + Q.c * Q.d) = (Q.a * Q.c + Q.b * Q.d) * (Q.a * Q.d + Q.b * Q.c) :=
   ⟨Q.brahmagupta, Q.ptolemy, Q.diagonal_p⟩
 
-/-! ## 8. Script and calendar -/
+/-! ## 8. Arcsine in the *Tantrasaṅgraha* (Krishnachandran, arXiv:2411.08296) -/
+
+/-- Read by machine, the *Laghuvivṛti*'s lookup-table verse differs from Krishnachandran's
+printed table in exactly three entries (k = 7, 18, 23), each one second higher; all three words
+begin with *dh*, which kaṭapayādi counts as 9. -/
+theorem arcsin_table_three_readings :
+    (List.range 24).filter (fun i => Arcsin.verseValues.getD i 0 != arcsinPrinted.getD i 0) =
+        [6, 17, 22] ∧
+      ∀ i ∈ [6, 17, 22], Arcsin.verseValues.getD i 0 = arcsinPrinted.getD i 0 + 1 :=
+  Arcsin.printed_differs
+
+/-- For 21 of the 24 entries, the verse gives, to the nearest second, the sine of the arc that
+exceeds its sine by `k` seconds (stated for that arc `s`). -/
+theorem arcsin_table_nearest (i : ℕ) (hi : i ∈ Arcsin.goodIdx) {s : ℝ} (hs0 : 0 ≤ s)
+    (hs1 : s ≤ 6000) (hs : Arcsin.h s = ((i + 1 : ℕ) : ℝ) / 60) :
+    |(s - ((i + 1 : ℕ) : ℝ) / 60) - (Arcsin.mins (Arcsin.verseValues.getD i 0) : ℝ)| < 1 / 120 :=
+  Arcsin.table_nearest i hi hs0 hs1 hs
+
+/-- Śaṅkara Vāriyar's iteration for the arc produces the ternary-tree numbers
+1, 1, 3, 12, 55, 273, 1428, 7752 (OEIS A001764) as its stable coefficients. -/
+theorem variyar_iteration_coefficients :
+    (∀ i ≤ 8, (Arcsin.g i).take (i + 1) = Arcsin.a001764List.take (i + 1)) ∧
+      Arcsin.g 7 = Arcsin.a001764List ∧ Arcsin.g 8 = Arcsin.a001764List :=
+  Arcsin.variyar_coefficients
+
+/-- Nīlakaṇṭha's rule for large sines, on Krishnachandran's worked example: the computed arc
+3646′11″14‴ has a sine within one third of 3000′. -/
+theorem large_arc_rule_example :
+    |Rth * sin (13126274 * π / 38880000) - 10800000| < 1 :=
+  Arcsin.large_arc_example_accurate
+
+/-! ## 9. Script and calendar -/
 
 /-- Old and new Malayalam spellings of a line read the same. -/
 theorem malayalam_spellings :

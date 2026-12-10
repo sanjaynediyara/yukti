@@ -5,7 +5,7 @@ const { title, description } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const links = [
   ["/pi-series", "π series"], ["/sine-series", "Sine series"], ["/corrections", "Corrections"],
-  ["/sine-table", "Sine table"], ["/pi-in-verse", "π in verse"], ["/paramesvara", "Parameśvara"],
+  ["/sine-table", "Sine table"], ["/pi-in-verse", "π in verse"], ["/paramesvara", "Parameśvara"], ["/arcsin", "Arcsine"],
   ["/decoder", "Decoder"], ["/library", "Library"], ["/about", "About"],
 ];
 const full = title === "Yukti" ? "Yukti: the Kerala school of mathematics in Lean" : `${title} · Yukti`;
