@@ -1,0 +1,33 @@
+name: Lean Action CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+      # Installs elan, fetches the Mathlib cache and runs `lake build`.
+      - uses: leanprover/lean-action@v1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # No sorry / native_decide / new axioms; every theorem uses only Lean's standard axioms.
+      - name: Audit
+        run: sh tools/audit.sh
+      # The website's JavaScript decoder must give Lean's answer on every test reading.
+      - name: Two engines agree
+        run: node tools/agree.mjs
+      # The website is built from data exported from Lean, so it is checked too.
+      - name: Export site data from Lean
+        run: python3 tools/export_site_data.py
+      - name: Build the website
+        working-directory: website
+        run: npm ci && npm run build

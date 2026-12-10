@@ -1,0 +1,41 @@
+---
+import Base from "../layouts/Base.astro";
+import Theorems from "../components/Theorems.astro";
+---
+<Base title="The π series" description="Jyeṣṭhadeva's proof of Mādhava's series π/4 = 1 − 1/3 + 1/5 − ⋯ from the Yuktibhāṣā (c. 1530), checked step by step in Lean 4.">
+  <header class="band"><div class="wrap">
+    <span class="kicker">Yuktibhāṣā, chapter 6 · paridhi-vyāsa</span>
+    <h1>Jyeṣṭhadeva's proof of the π series holds</h1>
+    <p class="lede">Around 1530, in Malayalam, Jyeṣṭhadeva proved Mādhava's series <b>π/4 = 1 − 1/3 + 1/5 − ⋯</b> with nothing but a square, a circle and sums of powers. Lean follows him step by step, and does not use Mathlib's own proof of the series: a walk of all 28 552 declarations the proof rests on finds neither.</p>
+  </div></header>
+  <section class="band" style="padding-top:0"><div class="wrap two">
+    <div>
+      <h2>The argument</h2>
+      <p><b>1. Hypotenuses.</b> On the side of the square that touches the circle, mark n equal pieces and join each mark to the centre. The lines (<i>karṇa</i>, of length √(1+x²)) cut the eighth of the circle into n small arcs.</p>
+      <p><b>2. Each small arc, by similar triangles.</b> The half-chord of the arc between two hypotenuses is exactly (1/n) / (kᵢ kᵢ₊₁).</p>
+      <p><b>3. Arc and half-chord.</b> A small arc is a little longer than its half-chord, by at most its cube over six; and 1/(kᵢkᵢ₊₁) lies between 1/kᵢ₊₁² and 1/kᵢ².</p>
+      <p><b>4. Adding up.</b> So π/4 lies between two sums of (1/n)/(1+x²), and Lean bounds the gap exactly where the text says "when n is very large, the difference does not matter".</p>
+      <p><b>5. Expanding.</b> 1/(1+x²) = 1 − x² + x⁴ − ⋯. At the corner, x = 1, this does not converge: the one real gap in the 1530 argument. Lean stops after m terms and keeps the exact remainder.</p>
+      <p><b>6. Sums of powers (<i>saṅkalita</i>).</b> (1ᵏ + 2ᵏ + ⋯ + nᵏ)/nᵏ⁺¹ tends to 1/(k+1), and lies within 1/n of it.</p>
+      <p><b>7. The series, and more.</b> After m terms, the error has the sign of the next term and is smaller than it; so the series converges to π/4.</p>
+    </div>
+    <div>
+      <div class="fig" id="octant" style="min-height:360px" role="img" aria-label="An eighth of a circle with the tangent side divided into n parts and hypotenuses drawn to the centre"></div>
+      <div class="ctl"><label for="n">Divide the side into <b id="nval">8</b> parts</label><input type="range" id="n" min="1" max="40" value="8" /></div>
+      <div class="nums" id="octnums"></div>
+    </div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <Theorems names={["sin_arc_piece", "arc_piece_bounds", "quarter_circle_bounds", "inv_one_add_sq_expand", "sankalita_div_bounds", "tendsto_sankalita", "varaSankalita_eq_choose", "jyesthadeva_effective", "madhava_remainder", "madhava_leibniz_jyesthadeva"]} />
+  </div></section>
+</Base>
+<script>
+  import { $, mount, octant } from "../lib/figures.js";
+  const draw = mount("octant", (box, W, H) => {
+    const n = +($("n") as HTMLInputElement).value;
+    $("nval")!.textContent = String(n);
+    const r = octant(box, W, H, n);
+    $("octnums")!.innerHTML = `<span>lower sum L(n)</span><span>${r.L.toFixed(9)}</span><span>π/4</span><span>${(Math.PI / 4).toFixed(9)}</span><span>U(n) + 1/(6n²)</span><span>${r.up.toFixed(9)}</span><span>gap, proved ≤ 1/(2n) + 1/(6n²)</span><span>${(r.up - r.L).toExponential(2)}</span>`;
+  });
+  $("n")!.addEventListener("input", draw);
+</script>

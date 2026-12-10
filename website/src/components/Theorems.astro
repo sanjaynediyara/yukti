@@ -1,0 +1,16 @@
+---
+import { thm, renderDoc, shortName, filePath } from "../lib/theorems";
+interface Props { names: string[]; title?: string }
+const { names, title = "In Lean" } = Astro.props;
+const list = names.map(thm);
+---
+<div class="thms">
+  <h3>{title}</h3>
+  {list.map((t) => (
+    <div class="thm" id={t.name}>
+      <span class="nm">{shortName(t.name)}</span><span class="where">{filePath(t.module)}:{t.line}</span>
+      <div class="doc" set:html={renderDoc(t.doc)} />
+      <details><summary>Statement, as Lean prints it</summary><pre>{t.type}</pre></details>
+    </div>
+  ))}
+</div>

@@ -1,0 +1,38 @@
+---
+import Base from "../layouts/Base.astro";
+import Theorems from "../components/Theorems.astro";
+---
+<Base title="The sine series" description="Mādhava's sine series sin s = s − s³/3! + s⁵/5! − ⋯ proved in Lean 4 by the Yuktibhāṣā's method of second differences and repeated summation.">
+  <header class="band"><div class="wrap">
+    <span class="kicker">Yuktibhāṣā, chapter 7 · jyānayana</span>
+    <h1>The sine series, by second differences</h1>
+    <p class="lede">Mādhava's <b>sin s = s − s³/3! + s⁵/5! − ⋯</b>, three centuries before Newton, derived in the <i>Yuktibhāṣā</i> without derivatives or integrals: only differences of sines, summed twice. Lean proves each step, and the series, without Mathlib's own proof of it.</p>
+  </div></header>
+  <section class="band" style="padding-top:0"><div class="wrap two">
+    <div>
+      <h2>The argument</h2>
+      <p><b>1. Cut the arc.</b> Divide the arc s into n equal pieces h = s/n, and look at the sines of kh.</p>
+      <p><b>2. Second differences.</b> The second difference of the sines is proportional to the sine itself: sin((k+1)h) − 2 sin(kh) + sin((k−1)h) = −(2 sin(h/2))² · sin(kh). This is exact.</p>
+      <p><b>3. Repeated summation (<i>vāra-saṅkalita</i>).</b> Summing twice gives, exactly for every N: sin(Nh) = N sin h − (2 sin(h/2))² · Σ (N−k) sin(kh).</p>
+      <p><b>4. Feed the answer back in.</b> First take "the sine is about the arc", sin(kh) ≈ kh: the sum becomes a sum of powers, and in the limit gives s³/3!. Put s − s³/3! back in and get s⁵/5!, and so on.</p>
+      <p><b>5. The limit, with bounds.</b> Each substitution flips the side: partial sums with an odd number of terms lie above sin s, those with an even number below, as the figure shows. Carrying these inequalities through the limit is modern rigour, not the text's, and is marked so in the Lean.</p>
+    </div>
+    <div>
+      <div class="fig" id="bracket" style="min-height:380px" role="img" aria-label="The sine curve with Mādhava's partial sums alternating above and below it"></div>
+      <div class="ctl"><label for="t">Terms of the series: <b id="tval">4</b></label><input type="range" id="t" min="1" max="9" value="4" /></div>
+      <p class="mute" style="font-size:15px">After m terms the error is at most the next term, u²ᵐ⁺¹/(2m+1)!.</p>
+    </div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <Theorems names={["second_difference", "first_summation", "repeated_summation", "tendsto_repeated_sum_pow", "madhava_sine_bracket", "sine_error", "madhava_sine_yuktibhasa", "madhava_jya"]} />
+  </div></section>
+</Base>
+<script>
+  import { $, mount, sineBracket } from "../lib/figures.js";
+  const draw = mount("bracket", (box, W, H) => {
+    const t = +($("t") as HTMLInputElement).value;
+    $("tval")!.textContent = String(t);
+    sineBracket(box, W, H, t);
+  });
+  $("t")!.addEventListener("input", draw);
+</script>

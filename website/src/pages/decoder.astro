@@ -1,0 +1,71 @@
+---
+import Base from "../layouts/Base.astro";
+import Theorems from "../components/Theorems.astro";
+const grid = [["1", "ka", "ṭa", "pa", "ya"], ["2", "kha", "ṭha", "pha", "ra"], ["3", "ga", "ḍa", "ba", "la"], ["4", "gha", "ḍha", "bha", "va"], ["5", "ṅa", "ṇa", "ma", "śa"], ["6", "ca", "ta", "", "ṣa"], ["7", "cha", "tha", "", "sa"], ["8", "ja", "da", "", "ha"], ["9", "jha", "dha", "", "ḷa"], ["0", "ña", "na", "", ""]];
+---
+<Base title="Kaṭapayādi decoder" description="Read kaṭapayādi number-verses in Malayalam, Devanagari, Kannada, Telugu or romanised Sanskrit, with the same reader as the Lean proofs.">
+  <header class="band"><div class="wrap">
+    <span class="kicker">kaṭapayādi</span>
+    <h1>Read a verse yourself</h1>
+    <p class="lede">Type or paste a verse in Malayalam, Devanagari, Kannada, Telugu or romanised Sanskrit. This is the same reader as the Lean, written again in JavaScript; the two agree on all 4 860 test readings, including thousands of spoiled ones both refuse.</p>
+  </div></header>
+  <section class="band leafband"><div class="wrap">
+    <div class="panel" style="display:grid;gap:14px">
+      <input type="text" id="kin" value="śrēṣṭhaṁ nāma variṣṭhānāṁ" aria-label="Text to read" autocomplete="off" spellcheck="false" />
+      <div class="ctl"><span>A conjunct counts by its</span><button id="rl" aria-pressed="true">last consonant</button><button id="rf" aria-pressed="false">first consonant</button><span id="kscript" class="mute"></span></div>
+      <div class="chips" id="presets"></div>
+      <div class="syl" id="ksyl" aria-live="polite"></div>
+      <div><div class="mute">Read right to left</div><div class="big" id="kval"></div><div id="ksexa" class="mute"></div></div>
+      <div class="ctl"><code id="klean"></code><button id="kcopy">Copy as Lean</button></div>
+    </div>
+  </div></section>
+  <section class="band"><div class="wrap two">
+    <div>
+      <h2>The rule</h2>
+      <p>As Śaṅkaravarman put it in 1823: <i>na</i>, <i>ña</i> and the vowels are zero; the consonants count from <i>ka</i>, <i>ṭa</i>, <i>pa</i> and <i>ya</i>; in a conjunct only the last consonant counts; a consonant without a vowel counts for nothing. And the digits are read leftward (<i>aṅkānāṃ vāmato gatiḥ</i>): the first syllable is the units.</p>
+      <p>The rule is not quite universal. The names of the Carnatic <i>melakarta</i> rāgas carry their number in the first two syllables, but <i>Cakravākam</i> (16), <i>Divyamaṇi</i> (48), <i>Viśvambharī</i> (54) and <i>Citrāmbarī</i> (66) take the <i>first</i> consonant of a conjunct, and <i>Siṃhendramadhyamam</i> (57) reads 87 either way. The <i>Nārāyaṇīyam</i>'s last words, <i>āyurārogyasaukhyam</i>, are the day it was finished: Kali day 1 712 210, 28 November 1586 (Julian).</p>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th class="n">digit</th><th>ka-row</th><th>ṭa-row</th><th>pa-row</th><th>ya-row</th></tr></thead>
+      <tbody>{grid.map((r) => <tr>{r.map((c, i) => (i === 0 ? <td class="n"><b>{c}</b></td> : <td><i>{c}</i></td>))}</tr>)}</tbody>
+    </table></div>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <Theorems names={["sine_rows_iast", "malayalam_chillu_spellings", "lla_is_nine", "narayaniyam_day", "narayaniyam_date", "melakarta_by_rule", "melakarta_first_consonant", "simhendramadhyamam"]} />
+  </div></section>
+</Base>
+<style>
+  .syl{display:flex;flex-wrap:wrap;gap:6px}
+  .syl :global(div){border:1px solid var(--rule);border-radius:8px;padding:6px 8px 4px;text-align:center;min-width:46px;background:var(--bg)}
+  .syl :global(.t){font:17px/1.3 "Noto Sans","Noto Serif Malayalam",sans-serif;display:block}
+  .syl :global(.k){font-size:12.5px;color:var(--mute);display:block}
+  .syl :global(.d){font:700 20px "JetBrains Mono",monospace;display:block}
+  .big{font:600 clamp(26px,4vw,40px)/1.2 "JetBrains Mono",monospace;overflow-wrap:anywhere}
+</style>
+<script>
+  import * as D from "../lib/decoder.js";
+  import V from "../data/verses.json";
+  const $ = (id: string) => document.getElementById(id)!;
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+  let rule = "last";
+  const presets: [string, string][] = [["7½° (IAST)", V.iast[1]], ["7½° (Malayalam)", V.mal[1]], ["15°, one third low", V.mal[3]], ["33¾°, with ḷa", V.iast[8]], ["Sadratnamālā π", V.sadratna.iast], ["Karaṇapaddhati π", V.karana.circumference], ["Nārāyaṇīyam", "ആയുരാരോഗ്യസൗഖ്യം"], ["vidvān", "vidvān"], ["cakra·vākam, rāga 16: try both rules", "cakra"], ["Devanagari", V.dev[0]]];
+  $("presets").innerHTML = presets.map(([l], i) => `<button class="chip" data-p="${i}">${esc(l)}</button>`).join("");
+  $("presets").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>(".chip"); if (b) { ($("kin") as HTMLInputElement).value = presets[+b.dataset.p!][1]; read(); } });
+  function read() {
+    const s = ($("kin") as HTMLInputElement).value, r: any = D.read(s, "auto", rule);
+    $("kscript").textContent = "script: " + r.script;
+    $("ksyl").innerHTML = (r.syllables || []).map((x: any) => `<div><span class="t">${esc(x.text || "·")}</span><span class="k">${esc(x.key || "vowel")}</span><span class="d">${x.digit === null ? "?" : x.digit}</span></div>`).join("");
+    if (!r.ok) { $("kval").textContent = s.trim() ? "cannot read" : ""; $("ksexa").textContent = r.error || ""; $("klean").textContent = ""; return; }
+    const v = r.value.toString(), n = Number(r.value);
+    $("kval").textContent = v;
+    $("ksexa").textContent = r.digits.length >= 7 && r.digits.length <= 8 ? `as arcminutes, seconds, thirds: ${Math.floor(n / 1e4)}′ ${String(Math.floor(n / 100) % 100).padStart(2, "0")}″ ${String(n % 100).padStart(2, "0")}‴` : `${r.digits.length} syllables`;
+    const fn = r.script === "iast" ? "ofIAST" : r.script === "malayalam" ? "ofMalayalam" : r.script === "devanagari" ? "ofDevanagari" : `ofScript .${r.script}`;
+    $("klean").textContent = rule === "last" ? `example : ${fn} "${s}" = some ${v} := by decide +kernel` : "-- first-consonant rule: see melakarta .first";
+  }
+  $("kin").addEventListener("input", read);
+  const setRule = (r: string) => { rule = r; $("rl").setAttribute("aria-pressed", String(r === "last")); $("rf").setAttribute("aria-pressed", String(r === "first")); read(); };
+  $("rl").addEventListener("click", () => setRule("last"));
+  $("rf").addEventListener("click", () => setRule("first"));
+  $("kcopy").addEventListener("click", (e) => { const b = e.currentTarget as HTMLElement; navigator.clipboard.writeText($("klean").textContent || "").then(() => { b.textContent = "Copied"; setTimeout(() => (b.textContent = "Copy as Lean"), 1200); }).catch(() => { b.textContent = "Select and copy"; }); });
+  read();
+</script>

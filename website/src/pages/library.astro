@@ -1,0 +1,43 @@
+---
+import Base from "../layouts/Base.astro";
+import { allTheorems, renderDoc, shortName, filePath } from "../lib/theorems";
+const all = allTheorems();
+const groups = [...new Set(all.map((t) => t.module))].map((m) => ({ m, list: all.filter((t) => t.module === m) }));
+---
+<Base title="The library" description="Every documented theorem of the Yukti Lean 4 library, with its statement as Lean prints it.">
+  <header class="band"><div class="wrap">
+    <h1>The library</h1>
+    <p class="lede">All {all.length} documented theorems, exported from Lean when this site was built: each with its explanation and its statement exactly as Lean prints it. <code>Findings.lean</code> restates every claim this site makes.</p>
+    <div style="margin-top:16px;max-width:560px"><input type="search" id="q" placeholder="Search names and explanations, e.g. sthaulya, Malayalam, π" aria-label="Search theorems" /></div>
+    <p class="mute" id="count" style="margin-top:8px"></p>
+  </div></header>
+  <section class="band" style="padding-top:0"><div class="wrap">
+    {groups.map((g) => (
+      <div class="grp sec">
+        <h2 style="font-size:26px">{filePath(g.m)}</h2>
+        <div class="thms">
+          {g.list.map((t) => (
+            <div class="thm" id={t.name} data-s={(t.name + " " + t.doc).toLowerCase()}>
+              <span class="nm">{shortName(t.name)}</span><span class="where">line {t.line}</span>
+              <div class="doc" set:html={renderDoc(t.doc)} />
+              <details><summary>Statement, as Lean prints it</summary><pre>{t.type}</pre></details>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div></section>
+</Base>
+<script>
+  const q = document.getElementById("q") as HTMLInputElement, count = document.getElementById("count")!;
+  const items = [...document.querySelectorAll<HTMLElement>(".thm")];
+  const run = () => {
+    const s = q.value.trim().toLowerCase();
+    let n = 0;
+    items.forEach((e) => { const ok = !s || e.dataset.s!.includes(s); e.hidden = !ok; if (ok) n++; });
+    document.querySelectorAll<HTMLElement>(".grp").forEach((g) => { g.hidden = !g.querySelector(".thm:not([hidden])"); });
+    count.textContent = s ? `${n} of ${items.length} theorems` : `${items.length} theorems`;
+  };
+  q.addEventListener("input", run);
+  run();
+</script>

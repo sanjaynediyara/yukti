@@ -1,0 +1,81 @@
+/* VOICE scholarly, warm, exact
+   IDEA a bundle of palm-leaf manuscripts (ōla): each verse a leaf, each proof the commentary beside it
+   PICTURE verses on gold leaves whose words turn into digits; each finding drawn as its own figure
+   COLOUR white ground (soot at night), soot ink, palm-leaf gold fields, kumkum red for what is off
+   TYPE Tiro Devanagari Sanskrit display + Noto Sans text + Noto Serif Malayalam + JetBrains Mono
+   LAYOUT modest title, then the figure; text beside figures; stacks to one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15110c);--ink:light-dark(#1b1610,#f2e9d8);--mute:light-dark(#5d5244,#b9ab93);--leaf:light-dark(#e2b356,#c99436);--leaf2:light-dark(#c99232,#a7782a);--leafink:#2a1d0c;--red:light-dark(#c3271c,#ff6a55);--rule:light-dark(#e8dfcf,#3a3024);--panel:light-dark(#faf5ea,#1f1912);--band:light-dark(#f6ecd6,#1d170f)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--leaf2);text-underline-offset:3px}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Tiro Devanagari Sanskrit",Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6vw,72px)}
+h2{font-size:clamp(28px,3.4vw,40px);margin:0 0 14px}
+h3{font-size:23px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+.ml{font-family:"Noto Serif Malayalam",serif}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+code{overflow-wrap:anywhere;background:var(--panel);padding:1px 5px;border-radius:4px}
+pre{overflow-x:auto;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:12px 14px;margin:0;line-height:1.5;white-space:pre}
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:10px max(5vw,16px)}
+nav.top .brand{font-family:"Tiro Devanagari Sanskrit",serif;font-size:22px;margin-right:auto;text-decoration:none}
+nav.top a.l{text-decoration:none;font-size:15px;color:var(--mute);padding:4px 0}
+nav.top a.l:hover,nav.top a.l[aria-current=page]{color:var(--ink)}
+nav.top a.l[aria-current=page]{border-bottom:2px solid var(--leaf2)}
+.lede{font-size:clamp(18px,2vw,21px);max-width:60ch;margin-top:14px}
+.kicker{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--panel);border:1px solid var(--rule);color:var(--mute);margin:0 6px 10px 0}
+.leaf{position:relative;background:linear-gradient(178deg,var(--leaf),var(--leaf2));color:var(--leafink);border-radius:28px/50%;padding:clamp(22px,3vw,34px) clamp(36px,6vw,90px);box-shadow:0 2px 0 #0002,0 14px 30px -18px #3a2408;overflow:hidden}
+.leaf::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0000 0 9px,#5a3c0a14 9px 10px);pointer-events:none}
+.leaf .hole{position:absolute;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--bg);box-shadow:inset 0 2px 3px #0005}
+.leaf .h1{left:clamp(12px,2.4vw,34px)}.leaf .h2{right:clamp(12px,2.4vw,34px)}
+.verse{font-family:"Noto Serif Malayalam",serif;font-size:clamp(17px,2.3vw,27px);font-weight:700;line-height:1.5;text-align:center;position:relative}
+.verse small{display:block;font:italic 400 clamp(14px,1.5vw,17px)/1.5 "Tiro Devanagari Sanskrit",serif;opacity:.85}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:start}
+.sec{padding-block:clamp(24px,3.4vw,44px);border-top:1px solid var(--rule)}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:"Noto Sans",sans-serif;font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px 18px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:10px;font-size:15px}
+input[type=range]{width:min(320px,100%);accent-color:var(--leaf2);height:44px}
+.nums{display:grid;grid-template-columns:auto auto;gap:2px 14px;font-size:15px;margin-top:10px}
+.nums span:nth-child(even){font-family:"JetBrains Mono",monospace;text-align:right;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.red{color:var(--red)}
+.mute{color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px 28px;margin-top:26px;border-top:1px solid var(--rule);padding-top:18px}
+.stats div{font-size:15px;color:var(--mute)}.stats b{display:block;font:400 clamp(26px,3vw,34px)/1.1 "Tiro Devanagari Sanskrit",serif;color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17em),1fr));gap:14px}
+.card{display:flex;flex-direction:column;border-top:3px solid var(--leaf);background:var(--panel);border-radius:0 0 12px 12px;padding:14px 16px 16px;text-decoration:none}
+.card:hover{border-top-color:var(--red)}
+.card h3{font-size:21px;margin:4px 0 8px}
+.card p{font-size:15px;margin:0 0 10px;color:var(--ink)}
+.card .go{margin-top:auto;font-size:14px;color:var(--mute)}
+.thms{display:grid;gap:10px}
+.thm{border-left:3px solid var(--leaf);padding:6px 0 6px 14px}
+.thm .nm{font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.thm .where{font-size:13px;color:var(--mute);margin-left:8px}
+.thm .doc{font-size:15px;margin:4px 0}
+.thm details summary{cursor:pointer;font-size:13.5px;color:var(--mute);min-height:28px}
+.thm pre{font-size:13px;margin-top:6px}
+button,.chip{font:15px "Noto Sans",sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover,.chip:hover{border-color:var(--leaf2)}
+button[aria-pressed=true]{background:var(--leaf);color:var(--leafink);border-color:var(--leaf2)}
+button:focus-visible,.chip:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:38px;padding:6px 12px;font-size:14px}
+input[type=text],input[type=search]{width:100%;font:17px/1.4 "Noto Sans","Noto Serif Malayalam",sans-serif;padding:11px 14px;border:1.5px solid var(--leaf2);border-radius:10px;background:var(--bg);color:var(--ink)}
+.leafband{background:var(--band)}
+footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14.5px}
+footer a{color:var(--mute)}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.leaf{border-radius:22px;padding:20px 22px}.leaf .hole{display:none}table{font-size:13px}th,td{padding:6px 4px}nav.top a.l{font-size:14px}}
+.eq{font-size:17px;color:var(--mute)}
+.nw{white-space:nowrap}

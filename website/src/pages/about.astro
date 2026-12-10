@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+import stats from "../data/stats.json";
+---
+<Base title="About" description="How Yukti checks the Kerala school of mathematics in Lean 4, how to run it, its limits, and its sources.">
+  <header class="band"><div class="wrap">
+    <h1>How it works, and what it does not do</h1>
+    <p class="lede"><i>Yukti</i> is Malayalam and Sanskrit for "reasoning"; the <i>Yuktibhāṣā</i> is "the language of reasoning". Lean is a language of reasoning too, and this project puts one in the other.</p>
+  </div></header>
+  <section class="band" style="padding-top:0"><div class="wrap two">
+    <div>
+      <h2>Method</h2>
+      <p><b>Verses are read as sounds.</b> Every script is first read into one stream of consonants and vowels. Unicode lays out Malayalam, Devanagari, Kannada and Telugu in parallel, so one reader covers all four. A character the reader does not know makes the reading fail, so a typo cannot quietly become another number.</p>
+      <p><b>Readings are proved, not run.</b> <code>decide +kernel</code> makes Lean's kernel itself read each verse.</p>
+      <p><b>Accuracy is proved against π</b>, with Mathlib's bounds 3.14159265358979323846 &lt; π &lt; 3.14159265358979323847.</p>
+      <p><b>Old arguments are followed, not replaced.</b> Jyeṣṭhadeva's proofs of the series for π/4 and for the sine are re-done step by step, and neither uses Mathlib's own proof of the same series; the docstrings mark what modern rigour adds.</p>
+      <p><b>Two engines.</b> This site reads verses with a JavaScript decoder; a test runs it and Lean's on every verse and on spoiled copies, in five scripts and both conjunct rules, and requires the same answer.</p>
+      <p><b>The audit</b> greps for <code>sorry</code>, <code>native_decide</code> and new axioms, then asks Lean for the axioms of every theorem; it was tested by planting a <code>sorry</code>, which it caught. The library has {stats.theorems} theorems and lemmas in {stats.lines.toLocaleString("en")} lines.</p>
+      <h2 style="margin-top:22px">Use the Lean</h2>
+      <pre>lake exe cache get    # prebuilt Mathlib
+lake build            # checks everything
+sh tools/audit.sh     # no sorry, standard axioms only
+node tools/agree.mjs  # this site's decoder = Lean's</pre>
+    </div>
+    <div>
+      <h2>Limits</h2>
+      <p><b>The verses are not checked against manuscripts.</b> They are copied from printed and online sources. Lean checks what the words, as given, say; another manuscript reading could change a number.</p>
+      <p><b>The Malayalam is generated</b> from the Devanagari letter by letter, not copied from a Malayalam manuscript; Lean checks that it reads alike.</p>
+      <p><b>A formal proof of an old argument is a reading of it.</b> Lean checks our reconstruction, not what Jyeṣṭhadeva had in mind.</p>
+      <p><b>Readings are marked as readings.</b> "The coefficients were adjusted on purpose" fits the proved arithmetic; it is not a theorem.</p>
+      <p><b>Nothing here settles history.</b> Who knew what first, or whether any of it reached Europe through Kochi, is for archives; no manuscript shows a transmission. Even Mādhava's home is argued: Saṅgamagrāma is usually taken to be Iriññālakkuṭa, and V. N. Krishnachandran argues for Kūṭallūr, where the Kunti meets the Nila.</p>
+      <p><b>Not reviewed by a historian of mathematics.</b> Corrections are welcome.</p>
+      <h2 style="margin-top:22px">Sources</h2>
+      <p>K. V. Sarma, K. Ramasubramanian, M. D. Srinivas, M. S. Sriram, <i>Gaṇita-Yukti-Bhāṣā of Jyeṣṭhadeva</i> (Springer, 2008). V. N. Krishnachandran, <a href="https://arxiv.org/abs/2405.11144">arXiv:2405.11144</a>, <a href="https://arxiv.org/abs/2405.11134">arXiv:2405.11134</a>, <a href="https://arxiv.org/abs/2408.12096">arXiv:2408.12096</a> (2024). R. C. Gupta, "Parameshvara's rule for the circumradius of a cyclic quadrilateral", <i>Historia Mathematica</i> 4 (1977). C. K. Raju, <i>Cultural Foundations of Mathematics</i> (2007). Wikipedia on <a href="https://en.wikipedia.org/wiki/Madhava%27s_sine_table">Mādhava's sine table</a>, <a href="https://en.wikipedia.org/wiki/Madhava_series">the Mādhava series</a>, <a href="https://en.wikipedia.org/wiki/Katapayadi_system">kaṭapayādi</a> and <a href="https://en.wikipedia.org/wiki/Yuktibh%C4%81%E1%B9%A3%C4%81">the Yuktibhāṣā</a>.</p>
+    </div>
+  </div></section>
+</Base>

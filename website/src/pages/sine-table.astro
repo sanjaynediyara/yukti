@@ -1,0 +1,55 @@
+---
+import Base from "../layouts/Base.astro";
+import Theorems from "../components/Theorems.astro";
+import V from "../data/verses.json";
+const R = (3600 * 10800) / Math.PI;
+const fmt = (x: number) => `${Math.floor(x / 3600)}′ ${String(Math.floor((x % 3600) / 60)).padStart(2, "0")}″ ${String(x % 60).padStart(2, "0")}‴`;
+const rows = V.table.map((v, k) => {
+  const tru = R * Math.sin(((k + 1) * Math.PI) / 48);
+  return { deg: ((k + 1) * 3.75).toFixed(2).replace(/\.?0+$/, ""), iast: V.iast[k], mal: V.mal[k], val: fmt(v), tru: (tru % 60).toFixed(2), off: Math.abs(v - tru) >= 0.5 };
+});
+---
+<Base title="Mādhava's sine table" description="Mādhava's 24 R-sines, read by machine from the verse śreṣṭhaṃ nāma variṣṭhānāṃ in IAST, Devanagari and Malayalam, and checked in Lean 4: 23 of 24 are exact to the nearest third of arc.">
+  <header class="band"><div class="wrap">
+    <span class="kicker">śreṣṭhaṃ nāma variṣṭhānāṃ · 24 R-sines</span>
+    <h1>Mādhava's sine table: 23 of 24 exact</h1>
+    <p class="lede">Six verses give R·sin at every 3¾°, each quarter-line eight syllables in kaṭapayādi: arcminutes, seconds and thirds (sixtieths of a second). Read by machine in all three scripts they are the table, and 23 of the 24 values are the true value rounded to the nearest third. The exception is <b>R sin 15°</b>, written 889′45″15‴, whose truth is 15.61‴.</p>
+  </div></header>
+  <section class="band" style="padding-top:0"><div class="wrap two">
+    <div>
+      <h2>Some by a hair</h2>
+      <p>At 37½° the true value is within 0.008 of a third of the rounding limit; Lean brackets every entry to about 10⁻⁴ of a third, using π to twenty digits and the sine's own series.</p>
+      <h2 style="margin-top:22px">The verses fix the code: ḷa is 9</h2>
+      <p>Two lines contain <i>ḷa</i> (<span class="ml">ള</span>). Of the ten digits it could be, only 9 makes both read as printed: its place after <i>ha</i> in the Malayalam alphabet. This project's decoder first had it as 3; the table refused.</p>
+      <h2 style="margin-top:22px">Two "wrong" numbers make the rules exact</h2>
+      <p>Mādhava's rules for the sine and cosine of any arc use eleven numbers from two more verses (<i>vidvān tunnabalaḥ…</i>, <i>stena strīpiśuna…</i>). Nine are the nearest third; two are one third low, 44‴ for 44.54‴ and 872′3″5‴ for 872′3″5.51‴. With exactly these, the sine rule returns the radius at 90° and the cosine rule returns zero; rounded "correctly", each misses by a third. That this was deliberate is a reading; the arithmetic is proved.</p>
+    </div>
+    <div><div class="fig" id="dots" style="min-height:560px" role="img" aria-label="Each table entry minus the true value, in thirds of arc; all but 15 degrees lie within half a third"></div></div>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <h2>The 24 lines</h2>
+    <div class="ctl" style="margin-bottom:10px"><span>Show the verse in</span><button id="sIAST" aria-pressed="true">IAST</button><button id="sMAL" aria-pressed="false">Malayalam</button></div>
+    <div class="scroll"><table>
+      <thead><tr><th class="n">angle</th><th>verse</th><th class="n">reads</th><th class="n">true thirds</th><th>verdict</th></tr></thead>
+      <tbody>{rows.map((r) => (
+        <tr><td class="n">{r.deg}°</td><td><span class="v-iast"><i>{r.iast}</i></span><span class="v-mal ml" hidden>{r.mal}</span></td><td class="n">{r.val}</td><td class="n">{r.tru}</td><td class={r.off ? "red" : ""}>{r.off ? "one third low" : "nearest"}</td></tr>
+      ))}</tbody>
+    </table></div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <Theorems names={["sine_verse_gives_table", "sine_rows_malayalam", "sineTable_nearest", "sineTable_fifteen_low", "radius_nearest", "lla_is_nine", "vidvan_low", "cosine_four_low", "sineRule_quadrant", "cosineRule_quadrant", "sineRule_nearest_quadrant", "sineRule_accurate"]} />
+  </div></section>
+</Base>
+<script>
+  import { $, mount, sineDots } from "../lib/figures.js";
+  import V from "../data/verses.json";
+  mount("dots", (box, W, H) => sineDots(box, W, H, V.table));
+  const show = (mal: boolean) => {
+    document.querySelectorAll<HTMLElement>(".v-iast").forEach((e) => (e.hidden = mal));
+    document.querySelectorAll<HTMLElement>(".v-mal").forEach((e) => (e.hidden = !mal));
+    $("sIAST")!.setAttribute("aria-pressed", String(!mal));
+    $("sMAL")!.setAttribute("aria-pressed", String(mal));
+  };
+  $("sIAST")!.addEventListener("click", () => show(false));
+  $("sMAL")!.addEventListener("click", () => show(true));
+</script>

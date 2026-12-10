@@ -1,0 +1,268 @@
+# Yukti <sub>(യുക്തി)</sub>
+
+**The Kerala school of mathematics, as proofs a computer can check.**
+
+**Website: [yukti.sanjaynediyara.workers.dev](https://yukti.sanjaynediyara.workers.dev)**
+
+Between about 1350 and 1600, a line of teachers and students in central Kerala found the
+infinite series for π, the sine and the arctangent, two centuries before Europe; worked out how
+to correct a series cut short; and wrote the reasons down, in Malayalam, in Jyeṣṭhadeva's
+*Yuktibhāṣā* (c. 1530). Their numbers were written as verse, in two codes: kaṭapayādi, where
+each syllable is a digit, and *bhūtasaṅkhyā*, where each word is.
+
+*Yukti* is Malayalam and Sanskrit for "reasoning", and *Yuktibhāṣā* means "the language of
+reasoning". This project puts that reasoning, and those verses, in Lean 4: it reads the verses
+by machine in romanisation, Devanagari and Malayalam script, checks every number they encode
+against the true value, and proves Mādhava's series by Jyeṣṭhadeva's own argument.
+
+| | |
+|---|---|
+| Lean | 4,589 lines in 20 files; 286 theorems and lemmas (including the restatements in `Findings.lean`); 0 `sorry`; standard axioms only |
+| Verses read by machine | 24 sine-table lines × 3 scripts, 11 coefficient words, 3 values of π, 1 chronogram, 14 rāga names |
+| Second engine | the website's JavaScript decoder agrees with Lean on 4,860 readings, including 3,901 deliberately spoiled ones that both refuse |
+
+Every claim below is restated and proved in [`Yukti/Findings.lean`](Yukti/Findings.lean).
+
+## What we found
+
+### Jyeṣṭhadeva's proof holds, with one gap filled
+
+The *Yuktibhāṣā* proves `π/4 = 1 − 1/3 + 1/5 − ⋯` by dividing the side of a square into `n`
+parts, joining each mark to the centre, estimating each small arc by similar triangles,
+expanding `1/(1+x²)`, and summing powers (*saṅkalita*). Lean follows it step for step
+([`Circle.lean`](Yukti/Yuktibhasa/Circle.lean), [`Sankalita.lean`](Yukti/Yuktibhasa/Sankalita.lean))
+and does not use Mathlib's own proof of the series: a scan of all 28,552 declarations the proof
+depends on finds neither `Real.tendsto_sum_pi_div_four` nor `Real.hasSum_arctan`.
+
+Where the 1530 text says "when `n` is very large the difference does not matter", Lean bounds
+the difference exactly (`π/4` lies between `L n` and `U n + 1/(6n²)`). The one real gap: at the
+corner of the square, `x = 1`, the expansion `1 − x² + x⁴ − ⋯` does not converge, so the proof
+must stop after `m` terms and carry the remainder. Doing so gives more than the series: after
+`m` terms the error has the sign of the next term and is smaller than it (`madhava_remainder`).
+
+### The sine series, by the *Yuktibhāṣā*'s own route
+
+Chapter 7 of the *Yuktibhāṣā* gets `sin s = s − s³/3! + s⁵/5! − ⋯` without any calculus as we
+know it: cut the arc into `n` equal pieces; the second differences of the sines are proportional
+to the sines themselves; summing twice (*vāra-saṅkalita*, repeated summation) expresses each
+sine through the smaller ones; and feeding "the sine is about the arc" back in, again and again,
+produces `s³/3!`, `s⁵/5!`, … through sums of powers. Lean proves each step
+([`Sine.lean`](Yukti/Yuktibhasa/Sine.lean)): the second-difference law and the repeated-summation
+identity exactly, for every `n`; then the limit, with explicit bounds at every stage, so that
+partial sums with an even number of terms lie below `sin s` and those with an odd number above.
+The proof does not use Mathlib's sine series (a walk of its 28,325 dependencies finds none of
+them); the bookkeeping that carries inequalities through the limit is modern, and marked so.
+
+### Mādhava's three corrections have exact error terms
+
+A series cut after `n` terms can be corrected by guessing the rest. Mādhava gave three guesses,
+`1/(4n)`, `n/(4n²+1)` and `(n²+1)/(4n³+5n)`. His test for a good guess was that two
+consecutive guesses should add up to the term between them. Lean turns that test into a theorem
+([`Correction.lean`](Yukti/Madhava/Correction.lean)): if a correction misses this by `δ(n)` and
+`δ` shrinks steadily, the true error lies between `δ(n) − δ(n+1)` and `δ(n)`. For the three
+corrections `δ` is exactly
+
+| correction | `δ(n)` | error shrinks like |
+|---|---|---|
+| `1/(4n)` | `−1 / (4n(n+1)(2n+1))` | `1/n³` |
+| `n/(4n²+1)` | `4 / ((2n+1)(4n²+1)(4n²+8n+5))` | `1/n⁵` |
+| `(n²+1)/(4n³+5n)` | `−9 / (n(n+1)(2n+1)(4n²+5)(4n²+8n+9))` | `1/n⁷` |
+
+So fifty terms and the third correction pin π to within `1.35 × 10⁻¹²` (`fifty_terms`).
+
+V. N. Krishnachandran (arXiv:2405.11134) calls `−δ` the *sthaulya*, the measure of
+inaccuracy, and his paper adds three things that Lean now proves
+([`Sthaulya.lean`](Yukti/Madhava/Sthaulya.lean)): a sharper bound, the error being more than
+half the defect and, a step later, less than half of it; the fact that Mādhava's three
+corrections are the first three convergents of the continued fraction
+`1/(4n + 2²/(4n + 4²/(4n + ⋯)))`; and his own fourth and fifth corrections, the next
+convergents, with which twenty terms pin π to `10⁻¹³`. The corrections also turn the slow series
+into fast ones, as the Kerala texts did: the *Yuktidīpikā*'s fifth-power series
+`π/4 = 4/(1⁵+4·1) − 4/(3⁵+4·3) + 4/(5⁵+4·5) − ⋯` (ch. II, vv. 287–288), verse 292's
+`π/4 = 1/2 + 1/(2²−1) − 1/(4²−1) + ⋯`, and the two series for `π/8` the *Yuktibhāṣā* quotes are
+all proved. And
+forty terms with the third correction, fractions dropped, give Mādhava's circumference
+`2 827 433 388 233` for a diameter of `9 × 10¹¹` exactly (`forty_terms_floor`), as V. N.
+Krishnachandran's table found (arXiv:2405.11144); rounding instead gives `…234`.
+
+### Three values of π: one off by two, one exact to eighteen digits
+
+| source | code | diameter | circumference | verdict |
+|---|---|---|---|---|
+| Mādhava (in the *Kriyākramakarī*) | bhūtasaṅkhyā | 9 × 10¹¹ | 2 827 433 388 233 | ratio right to 11 places; circumference 2.1–2.2 units high |
+| *Karaṇapaddhati* | kaṭapayādi | 10¹⁰ | 31 415 926 536 | nearest whole number |
+| Śaṅkaravarman, *Sadratnamālā* (1823) | kaṭapayādi | 10¹⁷ | 314 159 265 358 979 324 | nearest whole number |
+
+Mādhava's verse (*vibudha* 33, *netra* 2, *gaja* 8, *ahi* 8, *hutāśana* 3, *tri* 3, *guṇa* 3,
+*veda* 4, *bha* 27, *vāraṇa* 8, *bāhu* 2, read leftward) is read by machine, and its ratio is π
+to eleven places. Its circumference is not the nearest whole number: the true one is between
+`…230.8` and `…230.9` ([`PiVerses.lean`](Yukti/PiVerses.lean)). Krishnachandran pointed this out
+in 2024; here it is proved, together with Śaṅkaravarman's value, which is right to the unit.
+
+Krishnachandran also showed how Śaṅkaravarman could have got it: Mādhava's `√12` series for a
+diameter of `10¹⁷`, with "the fractional parts in the results of every operation" ignored, gives
+exactly `314 159 265 358 979 324`. Lean redoes the computation in whole numbers: the 17 added
+terms sum to `354 623 317 218 212 158`, the 16 subtracted to `40 464 051 859 232 834`, every
+later term is zero, and the difference is the *Sadratnamālā*'s number (`sadratna_by_truncation`).
+
+### Mādhava's sine table: 23 of 24 values exact to the nearest third
+
+The six verses *śreṣṭhaṃ nāma variṣṭhānāṃ …* give R·sin at every 3¾°, to thirds of arc
+(1/216 000 of a degree). Read by machine in all three scripts they give the table
+(`sine_verse_gives_table`), and 23 of the 24 values are the true value rounded to the nearest
+third. The margins are fine: at 37½° the true value is 0.492 of a third from the entry. The
+exception is R sin 15°, printed `889′45″15‴`; the true value is `889′45″15.61‴`, so `16‴` is
+nearest ([`SineTable.lean`](Yukti/Madhava/SineTable.lean)).
+
+### The verses fix the code: ḷa is 9
+
+Two lines of the table contain `ḷa` (ള). Lean shows that of the ten digits it could stand for,
+only 9 makes both lines read as printed (`lla_is_nine`): its place after `ha` in the Malayalam
+alphabet. (This project's decoder first had it as 3, a variant of `la`; the table refused.)
+
+### Two coefficients that look wrong are what make the rules exact
+
+Mādhava's rules for the sine and cosine of any arc use eleven numbers, given in two verses
+(*vidvān tunnabalaḥ …* and *stena strīpiśuna …*). Nine are the nearest third to the true value.
+Two are one third low: `44‴` for a true `44.54‴`, and `872′3″5‴` for `872′3″5.51‴`. Yet with
+exactly these numbers the sine rule gives `R` at 90° and the cosine rule gives `0`; with the
+nearest thirds each would miss by one ([`Coefficients.lean`](Yukti/Madhava/Coefficients.lean)).
+That the adjustment was deliberate is our reading; the arithmetic is proved. The sine rule is
+within three thirds of the true sine across the whole quadrant (`sineRule_accurate`).
+
+### Twenty-one terms is not quite eleven decimals
+
+It is often said that Mādhava's `√12` series, `π = √12 (1 − 1/(3·3) + 1/(5·3²) − ⋯)`, gives
+eleven decimals in 21 terms. The 21-term sum is `5.8`–`5.9 × 10⁻¹²` above π, just over half a
+unit in the eleventh place, so it rounds to `3.14159265360`; 22 terms round to π's
+`3.14159265359` ([`Series.lean`](Yukti/Madhava/Series.lean)). Truncated rather than rounded, 21
+terms give `3.14159265359`, which is presumably where the claim comes from.
+
+### Parameśvara's radius, 350 years before L'Huilier
+
+Vaṭaśśēri Parameśvaran of Ālattūr on the Nila, Mādhava's student, gave the radius of the circle
+through a quadrilateral from its four sides alone:
+
+`R = ¼ √( (ab+cd)(ac+bd)(ad+bc) / ((s−a)(s−b)(s−c)(s−d)) )`, `s` the half-perimeter.
+
+Europe credits it to L'Huilier (1782); R. C. Gupta (1977) showed Parameśvara had it in the 1400s.
+Lean proves it for any four points on a circle taken in order
+([`Paramesvara.lean`](Yukti/Paramesvara.lean)), with sides as distances and area by the shoelace
+formula, together with what it rests on: Ptolemy's theorem (`pq = ac + bd`), the rule for each
+diagonal from the four sides (`p²(ab+cd) = (ac+bd)(ad+bc)`), and Brahmagupta's area formula
+(`K² = (s−a)(s−b)(s−c)(s−d)`).
+
+### And more
+
+- **Nīlakaṇṭha's series** `π = 3 + 4/(2·3·4) − 4/(4·5·6) + ⋯`, from the series for π/4.
+- **Mādhava's arctangent in his own terms**: the arc as a series in sine and cosine.
+- **Old and new Malayalam spelling read alike**: a chillu written as one character, as consonant
+  + candrakkala + joiner, or with a plain candrakkala gives the same number.
+- **The *Nārāyaṇīyam***: *āyurārogyasaukhyam* is Kali day 1 712 210, 28 November 1586 (Julian).
+- **Melakarta names** do not follow one rule: *Cakravākam* (16), *Divyamaṇi* (48),
+  *Viśvambharī* (54) and *Citrāmbarī* (66) take the *first* consonant of a conjunct, *Sūryakāntam*
+  (17) the last, and *Siṃhendramadhyamam* (57) reads 87 either way.
+
+## How it works
+
+**Verses are read as sounds.** Every script is first read into one stream of consonants and
+vowels ([`Script/`](Yukti/Script)). Unicode lays out Malayalam, Devanagari, Kannada and Telugu
+in parallel, so one reader covers all four. Kaṭapayādi then takes the last consonant before each
+vowel (Śaṅkaravarman: *miśre tūpāntyahal saṅkhyā*) and reads the digits leftward (*aṅkānāṃ
+vāmato gatiḥ*). A character the reader does not know makes the reading fail, so a typo cannot
+quietly become another number.
+
+**Readings are proved, not run.** `decide +kernel` makes Lean's kernel itself read each verse,
+so "this line says 0224′50″22‴" is a theorem, not the output of a program we trust.
+
+**Accuracy is proved against π.** The sine-table margins need π to about ten digits: the proofs
+bracket each sine between partial sums of its series and use Mathlib's bounds
+`3.14159265358979323846 < π < 3.14159265358979323847`.
+
+**Two engines.** The website reads verses with a JavaScript decoder ([`website/src/lib/decoder.js`](website/src/lib/decoder.js)).
+[`tools/agree.mjs`](tools/agree.mjs) runs it and the Lean decoder on every verse and on three
+spoiled copies of each, in five scripts and both conjunct rules, and requires the same answer:
+4,860 readings, 0 disagreements.
+
+## Use the Lean
+
+You need [elan](https://github.com/leanprover/elan). Mathlib comes prebuilt.
+
+```sh
+lake exe cache get    # download prebuilt Mathlib
+lake build            # checks everything (about half a minute after the cache)
+sh tools/audit.sh     # no sorry, no native_decide, only Lean's standard axioms
+node tools/agree.mjs  # the website's decoder agrees with Lean's
+```
+
+Build and deploy the website (after `lake build`):
+
+```sh
+python3 tools/export_site_data.py   # verses and every documented theorem, from Lean
+cd website && npm ci && npm run build
+npx cf deploy ./dist                # Cloudflare, account and name in cloudflare.config.ts
+```
+
+Read a verse:
+
+```lean
+import Yukti
+open Yukti.Katapayadi
+
+#eval ofIAST "śrēṣṭhaṁ nāma variṣṭhānāṁ"        -- some 2245022, i.e. 224′50″22‴
+#eval ofMalayalam "ശ്രേഷ്ഠം നാമ വരിഷ്ഠാനാം"      -- the same
+example : ofIAST "āyurārogyasaukhyam" = some 1712210 := by decide +kernel
+```
+
+The audit greps for forbidden words, then asks Lean for the axioms of every theorem in the `Yukti` namespace (254, counting the ones Lean generates).
+It was itself tested by planting a `sorry`, which it caught.
+
+## What's in the repo
+
+| Where | What |
+|---|---|
+| [`Yukti/Script`](Yukti/Script) | reading IAST, Malayalam, Devanagari, Kannada, Telugu into sounds |
+| [`Yukti/Numerals`](Yukti/Numerals) | kaṭapayādi and bhūtasaṅkhyā |
+| [`Yukti/Verses`](Yukti/Verses) | the verse texts (generated) and the proofs that they read as printed |
+| [`Yukti/PiVerses.lean`](Yukti/PiVerses.lean) | three values of π in verse, against π |
+| [`Yukti/Madhava`](Yukti/Madhava) | the sine table, the coefficients, the series, the corrections and their *sthaulya* |
+| [`Yukti/Paramesvara.lean`](Yukti/Paramesvara.lean) | Parameśvara's circumradius, with Ptolemy and Brahmagupta |
+| [`Yukti/Yuktibhasa`](Yukti/Yuktibhasa) | sums of powers, and Jyeṣṭhadeva's proofs of the π and sine series |
+| [`Yukti/Findings.lean`](Yukti/Findings.lean) | every claim of this README, restated and proved |
+| [`tools/`](tools) | the verse generator, the audit, the two-engine check, the export of theorems and verses for the website |
+| [`website/`](website) | the Astro website, built from the data `tools/export_site_data.py` exports from Lean; deployed on Cloudflare |
+| [`docs/sources.md`](docs/sources.md) | where every verse and number comes from |
+
+## Limits
+
+- **The verses are not checked against manuscripts.** They are copied from printed and online
+  sources (listed in [`docs/sources.md`](docs/sources.md)). What Lean checks is what the words,
+  as given, say. A different reading in a manuscript could change a number.
+- **The Malayalam is generated** from the Devanagari letter by letter, not copied from a
+  Malayalam manuscript; Lean checks only that it reads alike.
+- **A formal proof of an old argument is a reading of it.** Lean checks our reconstruction of
+  the *Yuktibhāṣā*'s steps, not what Jyeṣṭhadeva had in mind; the step-by-step correspondence is
+  set out in the docstrings, and the places where modern rigour adds something are marked.
+- **Readings are marked as readings.** "The two coefficients were adjusted on purpose" and
+  "21 terms comes from truncation" are explanations that fit the proved arithmetic, not
+  theorems.
+- **Nothing here settles history.** Who knew what first, and whether any of it reached Europe
+  through Kochi, are questions for archives; there is no manuscript evidence of transmission.
+- Not reviewed by a historian of mathematics. Corrections are welcome.
+
+## What's next
+
+- **The arcsine methods of the *Tantrasaṅgraha*** (Krishnachandran, arXiv:2411.08296).
+- **Half-*sthaulya* bounds for the fourth and fifth corrections**, and the general pattern of the *sthaulya* Krishnachandran observes for every convergent.
+- **Manuscript readings**: given variant readings of a line, which ones the mathematics allows.
+- **The *Karaṇapaddhati* and *Sadratnamālā*** in full, and more of the *Tantrasaṅgraha*.
+
+## Sources
+
+See [`docs/sources.md`](docs/sources.md). The essential modern work is the edition and
+translation of the *Yuktibhāṣā* by K. V. Sarma, with explanatory notes by K. Ramasubramanian,
+M. D. Srinivas and M. S. Sriram (Springer and Hindustan Book Agency, 2008).
+
+## Licence
+
+Code and proofs: [Apache 2.0](LICENSE). The verses are centuries old and belong to everyone.

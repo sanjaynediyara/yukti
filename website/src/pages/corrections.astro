@@ -1,0 +1,55 @@
+---
+import Base from "../layouts/Base.astro";
+import Theorems from "../components/Theorems.astro";
+const rows = [
+  ["1/(4n)", "Mādhava", "−1 / (4n(n+1)(2n+1))", "1/n³"],
+  ["n/(4n²+1)", "Mādhava", "4 / ((2n+1)(4n²+1)(4n²+8n+5))", "1/n⁵"],
+  ["(n²+1)/(4n³+5n)", "Mādhava", "−9 / (n(n+1)(2n+1)(4n²+5)(4n²+8n+9))", "1/n⁷"],
+  ["n(4n²+13)/(16n⁴+56n²+9)", "Krishnachandran", "576 / ((2n+1)(16n⁴+56n²+9)(16n⁴+64n³+152n²+176n+81))", "1/n⁹"],
+  ["(4n⁴+29n²+16)/(n(16n⁴+120n²+89))", "Krishnachandran", "−3600 / (n(n+1)(2n+1)(16n⁴+120n²+89)(…))", "1/n¹¹"],
+];
+---
+<Base title="Mādhava's corrections" description="Mādhava's end corrections for the series of π, proved in Lean 4 with exact error terms; their continued fraction; Krishnachandran's fourth and fifth corrections; and the fast series of the Kerala texts.">
+  <header class="band"><div class="wrap">
+    <span class="kicker">antya-saṃskāra · Yuktibhāṣā, Yuktidīpikā</span>
+    <h1>Mādhava's corrections have exact error terms</h1>
+    <p class="lede">Cut 1 − 1/3 + 1/5 − ⋯ after n terms and the error is about 1/(4n). Mādhava guessed the rest of the series instead, three times, each guess better. Lean proves exactly how good each guess is.</p>
+  </div></header>
+  <section class="band" style="padding-top:0"><div class="wrap two">
+    <div>
+      <h2>Mādhava's test, as a theorem</h2>
+      <p>His test for a good correction F was that two neighbouring corrections should add up to the term between them: F(n) + F(n+1) ≈ 1/(2n+1). Lean proves that if a correction misses this by δ(n), and δ shrinks steadily, the true error lies between δ(n) − δ(n+1) and δ(n). For his three corrections δ is an exact fraction.</p>
+      <p>V. N. Krishnachandran (2024) calls −δ the <i>sthaulya</i>, the measure of inaccuracy, and sharpens the bound: the error is more than half of δ(n), and a step later less than half of it. He also shows the corrections are the first three convergents of the continued fraction 1/(4n + 2²/(4n + 4²/(4n + ⋯))), and takes the next two. All of it is proved here.</p>
+      <p>Fifty terms and the third correction pin π to within 1.35 × 10⁻¹²; twenty terms and the fifth, to 1.02 × 10⁻¹³. Forty terms and the third, with every fraction dropped, give Mādhava's own circumference <span class="nw">2 827 433 388 233</span> exactly.</p>
+    </div>
+    <div>
+      <div class="fig" id="corr" style="min-height:380px" role="img" aria-label="Error of the π/4 series against the number of terms, with no correction and with five corrections, on a logarithmic scale"></div>
+    </div>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <div class="scroll"><table>
+      <thead><tr><th>correction F(n)</th><th>from</th><th>defect δ(n), exact</th><th class="n">error shrinks like</th></tr></thead>
+      <tbody>{rows.map(([f, who, d, o]) => <tr><td>{f}</td><td>{who}</td><td>{d}</td><td class="n">{o}</td></tr>)}</tbody>
+    </table></div>
+  </div></section>
+  <section class="band leafband"><div class="wrap two">
+    <div>
+      <h2>Fast series from the corrections</h2>
+      <p>A correction also turns the slow series into a fast one, and the Kerala texts used this. Lean proves each series the commentary <i>Yuktidīpikā</i> gives, as Krishnachandran identifies them:</p>
+      <p><b>Fifth powers</b> (ch. II, vv. 287–288): π/4 = 4/(1⁵+4·1) − 4/(3⁵+4·3) + 4/(5⁵+4·5) − ⋯</p>
+      <p><b>Cubes</b> (v. 290): π/4 = 3/4 + 1/(3³−3) − 1/(5³−5) + 1/(7³−7) − ⋯, which is Nīlakaṇṭha's series.</p>
+      <p><b>Squares</b> (v. 292): π/4 = 1/2 + 1/(2²−1) − 1/(4²−1) + 1/(6²−1) − ⋯</p>
+      <p><b>Two for π/8</b>, quoted in the <i>Yuktibhāṣā</i>: π/8 = 1/(2²−1) + 1/(6²−1) + 1/(10²−1) + ⋯ and π/8 = 1/2 − 1/(4²−1) − 1/(8²−1) − ⋯</p>
+    </div>
+    <div>
+      <Theorems title="The series, in Lean" names={["series_fifth_power", "series_cube", "series_verse_292", "series_pi_div_eight_odd", "series_pi_div_eight_even", "nilakantha"]} />
+    </div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <Theorems names={["criterion", "madhava_F1", "madhava_F2", "madhava_F3", "half_bounds_F3", "F3_eq_K", "F5_eq_f5", "correction_F5", "fifty_terms", "twenty_terms_F5", "forty_terms_floor"]} />
+  </div></section>
+</Base>
+<script>
+  import { mount, corrections } from "../lib/figures.js";
+  mount("corr", corrections);
+</script>

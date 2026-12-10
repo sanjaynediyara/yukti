@@ -1,0 +1,1591 @@
+[
+ {
+  "doc": "Following the *Yuktibhāṣā* (c. 1530) step by step (dividing the side of the square,\nthe hypotenuses, the small arcs, the sums of powers), `1 − 1/3 + 1/5 − ⋯` tends to `π/4`.\nProved without Mathlib's own proof of this series.",
+  "line": 30,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.jyesthadeva_series",
+  "type": "Filter.Tendsto (fun m => ∑ k ∈ Finset.range m, (-1) ^ k / (2 * ↑k + 1)) Filter.atTop (nhds (Real.pi / 4))"
+ },
+ {
+  "doc": "And it gives more than convergence: after `m` terms the error has the sign of the next\nterm and is no larger than it.",
+  "line": 37,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.jyesthadeva_remainder",
+  "type": "∀ (m : ℕ),\n  0 ≤ (-1) ^ m * (Real.pi / 4 - Yukti.Yuktibhasa.madhavaSum m) ∧\n    (-1) ^ m * (Real.pi / 4 - Yukti.Yuktibhasa.madhavaSum m) ≤ 1 / (2 * ↑m + 1)"
+ },
+ {
+  "doc": "The *saṅkalita* behind it: `(1ᵏ + 2ᵏ + ⋯ + nᵏ) / nᵏ⁺¹ → 1/(k+1)`.",
+  "line": 44,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.sankalita_limit",
+  "type": "∀ (k : ℕ), Filter.Tendsto (fun n => Yukti.Yuktibhasa.sankalita k n / ↑n ^ (k + 1)) Filter.atTop (nhds (1 / (↑k + 1)))"
+ },
+ {
+  "doc": "The *Yuktibhāṣā*'s route to the sine series, chapter 7: the second differences of the sines\nare proportional to the sines…",
+  "line": 49,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.sine_second_difference",
+  "type": "∀ (x h : ℝ), Real.sin (x + h) - 2 * Real.sin x + Real.sin (x - h) = -Yukti.Yuktibhasa.chordSq h * Real.sin x"
+ },
+ {
+  "doc": "…so summing twice (*vāra-saṅkalita*) gives the sine of `N` pieces through the sines of\nthe smaller ones, exactly…",
+  "line": 55,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.sine_repeated_summation",
+  "type": "∀ (h : ℝ) (N : ℕ),\n  Real.sin (↑N * h) = ↑N * Real.sin h - Yukti.Yuktibhasa.chordSq h * ∑ k ∈ Finset.range N, (↑N - ↑k) * Real.sin (↑k * h)"
+ },
+ {
+  "doc": "…and feeding the approximations back in, again and again, gives Mādhava's series\n`sin s = s − s³/3! + s⁵/5! − ⋯`, proved without Mathlib's own proof of it.",
+  "line": 61,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.sine_series_yuktibhasa",
+  "type": "∀ (s : ℝ), HasSum (fun n => (-1) ^ n * s ^ (2 * n + 1) / ↑(2 * n + 1).factorial) (Real.sin s)"
+ },
+ {
+  "doc": "After `m` terms the error is at most the next term: `|sin u − Tₘ(u)| ≤ u²ᵐ⁺¹/(2m+1)!`.",
+  "line": 67,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.sine_series_error",
+  "type": "∀ (m : ℕ),\n  1 ≤ m → ∀ {u : ℝ}, 0 ≤ u → |Real.sin u - Yukti.Yuktibhasa.sinePartial m u| ≤ u ^ (2 * m + 1) / ↑(2 * m + 1).factorial"
+ },
+ {
+  "doc": "With `n` terms and the third correction `(n² + 1)/(4n³ + 5n)`, the error in `π/4` is at\nmost `9/(n(n+1)(2n+1)(4n²+5)(4n²+8n+9))`, which shrinks like `1/n⁷`.",
+  "line": 74,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.third_correction",
+  "type": "∀ (n : ℕ), 1 ≤ n → |Real.pi / 4 - (Yukti.Madhava.S n + (-1) ^ n * Yukti.Madhava.F3 n)| ≤ |Yukti.Madhava.δ3 n|"
+ },
+ {
+  "doc": "Fifty terms and the third correction pin π to within `1.35 × 10⁻¹²`.",
+  "line": 80,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.fifty_terms_pi",
+  "type": "|Real.pi - 4 * (Yukti.Madhava.S 50 + Yukti.Madhava.F3 50)| < 135 / 10 ^ 14"
+ },
+ {
+  "doc": "Forty terms and the third correction, with the fraction dropped, give Mādhava's\ncircumference `2827433388233` for diameter `9 × 10¹¹` exactly (as V. N. Krishnachandran's\ntable shows; arXiv:2405.11144).",
+  "line": 83,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.forty_terms_give_madhavas_number",
+  "type": "⌊Yukti.Madhava.circumference40⌋ = 2827433388233"
+ },
+ {
+  "doc": "Krishnachandran's sharper bound (arXiv:2405.11134, §7.1): the error after the third\ncorrection is more than half the defect, and at the next step less than half of it.",
+  "line": 89,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.third_correction_half",
+  "type": "∀ (n : ℕ),\n  1 ≤ n →\n    |Yukti.Madhava.δ3 n| / 2 < |Real.pi / 4 - (Yukti.Madhava.S n + (-1) ^ n * Yukti.Madhava.F3 n)| ∧\n      |Real.pi / 4 - (Yukti.Madhava.S (n + 1) + (-1) ^ (n + 1) * Yukti.Madhava.F3 (n + 1))| < |Yukti.Madhava.δ3 n| / 2"
+ },
+ {
+  "doc": "Mādhava's corrections are the convergents of the continued fraction\n`1/(4n + 2²/(4n + 4²/(4n + ⋯)))` (Krishnachandran §7.2).",
+  "line": 96,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.corrections_are_convergents",
+  "type": "∀ (n : ℕ),\n  1 ≤ n →\n    Yukti.Madhava.F1 n = Yukti.Madhava.K 1 (4 * ↑n) ∧\n      Yukti.Madhava.F2 n = Yukti.Madhava.K 2 (4 * ↑n) ∧ Yukti.Madhava.F3 n = Yukti.Madhava.K 3 (4 * ↑n)"
+ },
+ {
+  "doc": "Taking the fifth convergent (Krishnachandran's own extension), twenty terms pin π to within\n`1.02 × 10⁻¹³`.",
+  "line": 102,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.fifth_correction_twenty_terms",
+  "type": "|Real.pi - 4 * (Yukti.Madhava.S 20 + Yukti.Madhava.F5 20)| < 102 / 10 ^ 15"
+ },
+ {
+  "doc": "The fifth-power series of the *Yuktidīpikā* (ch. II, vv. 287–288):\n`π/4 = 4/(1⁵+4·1) − 4/(3⁵+4·3) + 4/(5⁵+4·5) − ⋯`.",
+  "line": 107,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.fifth_power_series",
+  "type": "HasSum (fun k => (-1) ^ k * (4 / ((2 * ↑k + 1) ^ 5 + 4 * (2 * ↑k + 1)))) (Real.pi / 4)"
+ },
+ {
+  "doc": "Mādhava's verse (*vibudha-netra-gaja-ahi-…*) reads `2827433388233`.",
+  "line": 115,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.madhava_verse_reads",
+  "type": "Yukti.Bhutasankhya.read Yukti.Verses.madhavaPiWords = some 2827433388233"
+ },
+ {
+  "doc": "His ratio is π to eleven decimal places…",
+  "line": 119,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.madhava_ratio",
+  "type": "|2827433388233 / (9 * 10 ^ 11) - Real.pi| < 3 / 10 ^ 12"
+ },
+ {
+  "doc": "…but his circumference is not the nearest whole number: that is `…231`; his `…233` is\nover two units high.",
+  "line": 123,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.madhava_circumference",
+  "type": "2827433388230.8 < 9 * 10 ^ 11 * Real.pi ∧\n  9 * 10 ^ 11 * Real.pi < 2827433388230.9 ∧ round (9 * 10 ^ 11 * Real.pi) = 2827433388231"
+ },
+ {
+  "doc": "Śaṅkaravarman's *Sadratnamālā* (1823) gives the circumference for diameter `10¹⁷` as\n`314159265358979324`, the nearest whole number: correct to the unit, eighteen digits.",
+  "line": 130,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.sankaravarman_exact",
+  "type": "Yukti.Katapayadi.ofIAST Yukti.Verses.sadratnaIAST = some 314159265358979324 ∧\n  round (10 ^ 17 * Real.pi) = 314159265358979324"
+ },
+ {
+  "doc": "And Śaṅkaravarman's number is exactly what Mādhava's `√12` series gives when every fraction\nis dropped as it goes (as Krishnachandran found): `354623317218212158 − 40464051859232834`.",
+  "line": 137,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.sankaravarman_by_truncation",
+  "type": "Yukti.PiVerses.sankaraAdded = 354623317218212158 ∧\n  Yukti.PiVerses.sankaraSubtracted = 40464051859232834 ∧\n    Yukti.PiVerses.sankaraAdded - Yukti.PiVerses.sankaraSubtracted = 314159265358979324"
+ },
+ {
+  "doc": "The 24 quarter-lines of *śreṣṭhaṃ nāma variṣṭhānāṃ …*, read by machine, are the table.",
+  "line": 146,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.sine_verse_is_table",
+  "type": "List.map (fun s => Option.map Yukti.Katapayadi.sexagesimal (Yukti.Katapayadi.ofIAST s)) Yukti.Verses.sineRowsIAST =\n  List.map some Yukti.Madhava.sineTable"
+ },
+ {
+  "doc": "Twenty-three of the 24 R-sines are the true value to the nearest third of arc…",
+  "line": 151,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.sine_table_23_exact",
+  "type": "∀ k < 24, k ≠ 3 → |↑(Yukti.Madhava.sineTable.getD k 0) - Yukti.Madhava.Rth * Real.sin ((↑k + 1) * Real.pi / 48)| < 1 / 2"
+ },
+ {
+  "doc": "…and the 24th, R sin 15°, is one third low: the true value exceeds it by more than ½ and\nless than 1.",
+  "line": 156,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.sine_table_fifteen",
+  "type": "1 / 2 < Yukti.Madhava.Rth * Real.sin (Real.pi / 12) - ↑(Yukti.Madhava.sineTable.getD 3 0) ∧\n  Yukti.Madhava.Rth * Real.sin (Real.pi / 12) - ↑(Yukti.Madhava.sineTable.getD 3 0) < 1"
+ },
+ {
+  "doc": "The verses fix the code: `ḷa` (ള) must be 9.",
+  "line": 163,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.lla_nine",
+  "type": "∀ (d : Fin 10),\n  Yukti.Katapayadi.ofIASTWithLla (↑d) \"mūlaṁ viśuddhaṁ nāḷasya\" = some 19095435 ∧\n      Yukti.Katapayadi.ofIASTWithLla (↑d) \"gānēṣu viraḷā narāḥ\" = some 20924603 ↔\n    ↑d = 9"
+ },
+ {
+  "doc": "The sine verse's last coefficient is `44‴`, but `R(π/2)¹¹/11!` is between `44½‴` and\n`45‴`…",
+  "line": 171,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.vidvan_is_low",
+  "type": "Yukti.Madhava.sineCoeffs.getD 4 0 = 44 ∧ 1 / 2 < Yukti.Madhava.coef 11 - 44 ∧ Yukti.Madhava.coef 11 - 44 < 1"
+ },
+ {
+  "doc": "…and the cosine verse's `872′3″5‴` is likewise one third below `R(π/2)⁴/4!`.",
+  "line": 176,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.cosine_four_is_low",
+  "type": "Yukti.Madhava.cosineCoeffs.getD 1 0 = 3139385 ∧\n  1 / 2 < Yukti.Madhava.coef 4 - 3139385 ∧ Yukti.Madhava.coef 4 - 3139385 < 1"
+ },
+ {
+  "doc": "Yet with exactly these coefficients the rules return `R` and `0` at 90°, while with the\nnearest thirds each would miss by one third.",
+  "line": 181,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.quadrant_exact",
+  "type": "Yukti.Madhava.sineRule 5400 = ↑Yukti.Madhava.radius / 3600 ∧\n  Yukti.Madhava.cosineRule 5400 = 0 ∧\n    Yukti.Madhava.sineRuleWith Yukti.Madhava.sineCoeffsNearest 5400 = ↑Yukti.Madhava.radius / 3600 - 1 / 3600 ∧\n      Yukti.Madhava.cosineRuleWith Yukti.Madhava.cosineCoeffsNearest 5400 = 1 / 3600"
+ },
+ {
+  "doc": "Mādhava's sine rule is within three thirds of the true sine for every arc in the\nquadrant.",
+  "line": 190,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.sine_rule_accurate",
+  "type": "∀ (s : ℚ),\n  0 ≤ s → s ≤ 5400 → |↑(Yukti.Madhava.sineRule s) - 10800 / Real.pi * Real.sin (↑s * Real.pi / 10800)| < 3 / 3600"
+ },
+ {
+  "doc": "Twenty-one terms of the `√12` series miss π by between `5.8` and `5.9 × 10⁻¹²`, just over\nhalf a unit in the eleventh decimal, so they round to `3.14159265360`; twenty-two round to\nπ's `3.14159265359`.",
+  "line": 198,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.sqrt12_twentyone",
+  "type": "58 / 10 ^ 13 < Yukti.Madhava.sqrt12Sum 21 - Real.pi ∧\n  Yukti.Madhava.sqrt12Sum 21 - Real.pi < 59 / 10 ^ 13 ∧\n    round (Yukti.Madhava.sqrt12Sum 21 * 10 ^ 11) = 314159265360 ∧\n      round (Yukti.Madhava.sqrt12Sum 22 * 10 ^ 11) = 314159265359"
+ },
+ {
+  "doc": "Nīlakaṇṭha's series: `π = 3 + 4/(2·3·4) − 4/(4·5·6) + 4/(6·7·8) − ⋯`.",
+  "line": 207,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.nilakantha_series",
+  "type": "Real.pi = 3 + ∑' (k : ℕ), Yukti.Madhava.nilakanthaTerm k"
+ },
+ {
+  "doc": "For any four points on a circle of radius `R`, taken in order, with sides `a, b, c, d` and\nhalf-perimeter `s`: `16 R² (s−a)(s−b)(s−c)(s−d) = (ab+cd)(ac+bd)(ad+bc)`.",
+  "line": 212,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.paramesvara_rule",
+  "type": "∀ (Q : Yukti.Paramesvara.CyclicQuad),\n  16 * Q.R ^ 2 * ((Q.s - Q.a) * (Q.s - Q.b) * (Q.s - Q.c) * (Q.s - Q.d)) =\n    (Q.a * Q.b + Q.c * Q.d) * (Q.a * Q.c + Q.b * Q.d) * (Q.a * Q.d + Q.b * Q.c)"
+ },
+ {
+  "doc": "So the radius is `¼ √((ab+cd)(ac+bd)(ad+bc) / ((s−a)(s−b)(s−c)(s−d)))`.",
+  "line": 219,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.paramesvara_radius_formula",
+  "type": "∀ (Q : Yukti.Paramesvara.CyclicQuad),\n  Q.R =\n    1 / 4 *\n      √((Q.a * Q.b + Q.c * Q.d) * (Q.a * Q.c + Q.b * Q.d) * (Q.a * Q.d + Q.b * Q.c) /\n          ((Q.s - Q.a) * (Q.s - Q.b) * (Q.s - Q.c) * (Q.s - Q.d)))"
+ },
+ {
+  "doc": "What it rests on: Brahmagupta's area (shoelace area squared is `(s−a)(s−b)(s−c)(s−d)`),\nPtolemy's theorem, and the rule for a diagonal from the four sides.",
+  "line": 225,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.paramesvara_foundations",
+  "type": "∀ (Q : Yukti.Paramesvara.CyclicQuad),\n  Q.K ^ 2 = (Q.s - Q.a) * (Q.s - Q.b) * (Q.s - Q.c) * (Q.s - Q.d) ∧\n    Q.p * Q.q = Q.a * Q.c + Q.b * Q.d ∧\n      Q.p ^ 2 * (Q.a * Q.b + Q.c * Q.d) = (Q.a * Q.c + Q.b * Q.d) * (Q.a * Q.d + Q.b * Q.c)"
+ },
+ {
+  "doc": "Old and new Malayalam spellings of a line read the same.",
+  "line": 235,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.malayalam_spellings",
+  "type": "Yukti.Katapayadi.ofMalayalam \"ഹിമാദ്രിര്വേദഭാവനഃ\" = some 4484258 ∧\n  Yukti.Katapayadi.ofMalayalam \"ഹിമാദ്രിര്‍വേദഭാവനഃ\" = some 4484258 ∧\n    Yukti.Katapayadi.ofMalayalam \"ഹിമാദ്രിർവേദഭാവനഃ\" = some 4484258"
+ },
+ {
+  "doc": "*āyurārogyasaukhyam*, the last words of the *Nārāyaṇīyam*, is Kali day 1 712 210:\n28 November 1586 in the Julian calendar.",
+  "line": 242,
+  "module": "Yukti.Findings",
+  "name": "Yukti.Findings.narayaniyam",
+  "type": "Yukti.Katapayadi.ofIAST Yukti.Verses.narayaniyamIAST = some 1712210 ∧ Yukti.Verses.kaliToJulian 1712210 = (1586, 11, 28)"
+ },
+ {
+  "doc": "Exact-arithmetic comparisons for the sine coefficients `j = 3, 5, 7, 9`.",
+  "line": 76,
+  "module": "Yukti.Madhava.Coefficients",
+  "name": "Yukti.Madhava.sine_checks",
+  "type": "∀ i < 4,\n  ↑(Yukti.Madhava.sineCoeffs.getD i 0) - 1 / 2 < Yukti.Madhava.cLo (2 * i + 3) ∧\n    Yukti.Madhava.cHi (2 * i + 3) < ↑(Yukti.Madhava.sineCoeffs.getD i 0) + 1 / 2"
+ },
+ {
+  "doc": "Exact-arithmetic comparisons for the cosine coefficients `j = 2, 6, 8, 10, 12`.",
+  "line": 82,
+  "module": "Yukti.Madhava.Coefficients",
+  "name": "Yukti.Madhava.cosine_checks",
+  "type": "∀ i < 6,\n  i ≠ 1 →\n    ↑(Yukti.Madhava.cosineCoeffs.getD i 0) - 1 / 2 < Yukti.Madhava.cLo (2 * i + 2) ∧\n      Yukti.Madhava.cHi (2 * i + 2) < ↑(Yukti.Madhava.cosineCoeffs.getD i 0) + 1 / 2"
+ },
+ {
+  "doc": "From rational brackets to a statement about the true coefficient.",
+  "line": 93,
+  "module": "Yukti.Madhava.Coefficients",
+  "name": "Yukti.Madhava.near_of_checks",
+  "type": "∀ {c : ℚ} {j : ℕ},\n  1 ≤ j →\n    ∀ {a b : ℚ},\n      c + a < Yukti.Madhava.cLo j ∧ Yukti.Madhava.cHi j < c + b →\n        ↑c + ↑a < Yukti.Madhava.coef j ∧ Yukti.Madhava.coef j < ↑c + ↑b"
+ },
+ {
+  "doc": "**Four of the five sine coefficients are the nearest third.** For `j = 3, 5, 7, 9` the\ncoefficient in the verse *vidvān tunnabala…* differs from the true `R (π/2)ʲ / j!` by less than\nhalf a third of arc.",
+  "line": 103,
+  "module": "Yukti.Madhava.Coefficients",
+  "name": "Yukti.Madhava.sineCoeffs_nearest",
+  "type": "∀ i < 4, |↑(Yukti.Madhava.sineCoeffs.getD i 0) - Yukti.Madhava.coef (2 * i + 3)| < 1 / 2"
+ },
+ {
+  "doc": "**The coefficient *vidvān* is one third low.** The verse gives `c₁₁ = 44‴`, but\n`R (π/2)¹¹ / 11! = 44.54‴`: more than half a third above `44`, so the nearest third is `45‴`.",
+  "line": 115,
+  "module": "Yukti.Madhava.Coefficients",
+  "name": "Yukti.Madhava.vidvan_low",
+  "type": "Yukti.Madhava.sineCoeffs.getD 4 0 = 44 ∧ 1 / 2 < Yukti.Madhava.coef 11 - 44 ∧ Yukti.Madhava.coef 11 - 44 < 1"
+ },
+ {
+  "doc": "**Five of the six cosine coefficients are the nearest third.** For `j = 2, 6, 8, 10, 12` the\ncoefficient in the verse *stena strīpiśuna…* differs from the true `R (π/2)ʲ / j!` by less than\nhalf a third of arc.",
+  "line": 125,
+  "module": "Yukti.Madhava.Coefficients",
+  "name": "Yukti.Madhava.cosineCoeffs_nearest",
+  "type": "∀ i < 6, i ≠ 1 → |↑(Yukti.Madhava.cosineCoeffs.getD i 0) - Yukti.Madhava.coef (2 * i + 2)| < 1 / 2"
+ },
+ {
+  "doc": "**The cosine coefficient `c₄` is one third low.** The verse gives `872′03″05‴`, but\n`R (π/2)⁴ / 4! = 872′03″05.51‴`, so the nearest third is `…06‴`.",
+  "line": 137,
+  "module": "Yukti.Madhava.Coefficients",
+  "name": "Yukti.Madhava.cosine_four_low",
+  "type": "Yukti.Madhava.cosineCoeffs.getD 1 0 = 3139385 ∧\n  1 / 2 < Yukti.Madhava.coef 4 - 3139385 ∧ Yukti.Madhava.coef 4 - 3139385 < 1"
+ },
+ {
+  "doc": "`sineCoeffsNearest` really is the list of nearest thirds.",
+  "line": 175,
+  "module": "Yukti.Madhava.Coefficients",
+  "name": "Yukti.Madhava.sineCoeffsNearest_nearest",
+  "type": "∀ i < 5, |↑(Yukti.Madhava.sineCoeffsNearest.getD i 0) - Yukti.Madhava.coef (2 * i + 3)| < 1 / 2"
+ },
+ {
+  "doc": "`cosineCoeffsNearest` really is the list of nearest thirds.",
+  "line": 189,
+  "module": "Yukti.Madhava.Coefficients",
+  "name": "Yukti.Madhava.cosineCoeffsNearest_nearest",
+  "type": "∀ i < 6, |↑(Yukti.Madhava.cosineCoeffsNearest.getD i 0) - Yukti.Madhava.coef (2 * i + 2)| < 1 / 2"
+ },
+ {
+  "doc": "**With the verse's coefficients, the sine rule returns Mādhava's radius exactly at 90°.**\nAt `s = 5400′` the rule gives `3437′44″48‴ = R`, the last entry of his sine table.",
+  "line": 204,
+  "module": "Yukti.Madhava.Coefficients",
+  "name": "Yukti.Madhava.sineRule_quadrant",
+  "type": "Yukti.Madhava.sineRule 5400 = ↑Yukti.Madhava.radius / 3600"
+ },
+ {
+  "doc": "**With the verse's coefficients, the cosine rule returns exactly `0` at 90°.**",
+  "line": 209,
+  "module": "Yukti.Madhava.Coefficients",
+  "name": "Yukti.Madhava.cosineRule_quadrant",
+  "type": "Yukti.Madhava.cosineRule 5400 = 0"
+ },
+ {
+  "doc": "**With the nearest coefficients, the sine rule misses `R` by one third at 90°.**",
+  "line": 213,
+  "module": "Yukti.Madhava.Coefficients",
+  "name": "Yukti.Madhava.sineRule_nearest_quadrant",
+  "type": "Yukti.Madhava.sineRuleWith Yukti.Madhava.sineCoeffsNearest 5400 = ↑Yukti.Madhava.radius / 3600 - 1 / 3600"
+ },
+ {
+  "doc": "**With the nearest coefficients, the cosine rule misses `0` by one third at 90°.**",
+  "line": 218,
+  "module": "Yukti.Madhava.Coefficients",
+  "name": "Yukti.Madhava.cosineRule_nearest_quadrant",
+  "type": "Yukti.Madhava.cosineRuleWith Yukti.Madhava.cosineCoeffsNearest 5400 = 1 / 3600"
+ },
+ {
+  "doc": "Each term of the sine series at `θ = u · 90°`, scaled by `R = 10800/π`, is `uʲ · cⱼ`\n(in arcminutes; `coef` is in thirds).",
+  "line": 226,
+  "module": "Yukti.Madhava.Coefficients",
+  "name": "Yukti.Madhava.term_eq",
+  "type": "∀ (u : ℝ) (j : ℕ), 10800 / Real.pi * ((u * (Real.pi / 2)) ^ j / ↑j.factorial) = u ^ j * Yukti.Madhava.coef j / 3600"
+ },
+ {
+  "doc": "The sine rule with the verse's numbers written out.",
+  "line": 235,
+  "module": "Yukti.Madhava.Coefficients",
+  "name": "Yukti.Madhava.sineRule_cast",
+  "type": "∀ (s : ℚ),\n  ↑(Yukti.Madhava.sineRule s) =\n    ↑s -\n      (↑s / 5400) ^ 3 *\n        (7994380 / 3600 -\n          (↑s / 5400) ^ 2 *\n            (986267 / 3600 -\n              (↑s / 5400) ^ 2 * (57941 / 3600 - (↑s / 5400) ^ 2 * (1986 / 3600 - (↑s / 5400) ^ 2 * (44 / 3600)))))"
+ },
+ {
+  "doc": "The first neglected term, `R (π/2)¹³/13! ≈ 0.70‴`, is under one third.",
+  "line": 243,
+  "module": "Yukti.Madhava.Coefficients",
+  "name": "Yukti.Madhava.coef13_lt",
+  "type": "Yukti.Madhava.coef 13 < 1"
+ },
+ {
+  "doc": "**Mādhava's sine rule is good to three thirds of arc everywhere in the quadrant.** For every\narc `s` between `0′` and `5400′` (`0°` to `90°`), the rule `sineRule` with the coefficients of the\nverse *vidvān tunnabala…* differs from the true R-sine `(10800/π) · sin (s · π/10800)` by less than\n`3‴` — under one part in four million of the radius. (The error comes from rounding the five\ncoefficients to thirds and from stopping the series at the eleventh power.)",
+  "line": 263,
+  "module": "Yukti.Madhava.Coefficients",
+  "name": "Yukti.Madhava.sineRule_accurate",
+  "type": "∀ (s : ℚ),\n  0 ≤ s → s ≤ 5400 → |↑(Yukti.Madhava.sineRule s) - 10800 / Real.pi * Real.sin (↑s * Real.pi / 10800)| < 3 / 3600"
+ },
+ {
+  "doc": "**Mādhava's criterion.** Suppose an error sequence `e` tends to `0` and consecutive errors\nadd up to a defect `δ` that never increases: `e n + e (n+1) = δ n`. Then each error is trapped:\n`δ n − δ (n+1) ≤ e n ≤ δ n`. In words: if a correction nearly satisfies\n\"`F(n) + F(n+1)` equals the term between them\", it is wrong by at most the amount it fails by.",
+  "line": 85,
+  "module": "Yukti.Madhava.Correction",
+  "name": "Yukti.Madhava.criterion",
+  "type": "∀ {e δ : ℕ → ℝ},\n  Filter.Tendsto e Filter.atTop (nhds 0) →\n    (∀ (n : ℕ), 1 ≤ n → e n + e (n + 1) = δ n) →\n      (∀ (n : ℕ), 1 ≤ n → δ (n + 1) ≤ δ n) → ∀ (n : ℕ), 1 ≤ n → δ n - δ (n + 1) ≤ e n ∧ e n ≤ δ n"
+ },
+ {
+  "doc": "The mirror image of `criterion`, for a defect that never decreases (and so is `≤ 0`):\n`δ n ≤ e n ≤ δ n − δ (n+1)`.",
+  "line": 114,
+  "module": "Yukti.Madhava.Correction",
+  "name": "Yukti.Madhava.criterion'",
+  "type": "∀ {e δ : ℕ → ℝ},\n  Filter.Tendsto e Filter.atTop (nhds 0) →\n    (∀ (n : ℕ), 1 ≤ n → e n + e (n + 1) = δ n) →\n      (∀ (n : ℕ), 1 ≤ n → δ n ≤ δ (n + 1)) → ∀ (n : ℕ), 1 ≤ n → δ n ≤ e n ∧ e n ≤ δ n - δ (n + 1)"
+ },
+ {
+  "doc": "The error identity behind the criterion: for any correction `F`,\n`err F n + err F (n+1) = 1/(2n+1) − F n − F (n+1)`. This is exact; nothing is approximated.",
+  "line": 127,
+  "module": "Yukti.Madhava.Correction",
+  "name": "Yukti.Madhava.err_add",
+  "type": "∀ (F : ℕ → ℝ) (n : ℕ), Yukti.Madhava.err F n + Yukti.Madhava.err F (n + 1) = 1 / (2 * ↑n + 1) - F n - F (n + 1)"
+ },
+ {
+  "doc": "If the correction tends to `0`, so does the corrected error.",
+  "line": 138,
+  "module": "Yukti.Madhava.Correction",
+  "name": "Yukti.Madhava.err_tendsto",
+  "type": "∀ {F : ℕ → ℝ}, Filter.Tendsto F Filter.atTop (nhds 0) → Filter.Tendsto (Yukti.Madhava.err F) Filter.atTop (nhds 0)"
+ },
+ {
+  "doc": "A correction bounded by `1/n` tends to zero.",
+  "line": 154,
+  "module": "Yukti.Madhava.Correction",
+  "name": "Yukti.Madhava.tendsto_of_le_inv",
+  "type": "∀ {F : ℕ → ℝ}, (∀ (n : ℕ), 1 ≤ n → 0 ≤ F n) → (∀ (n : ℕ), 1 ≤ n → F n ≤ 1 / ↑n) → Filter.Tendsto F Filter.atTop (nhds 0)"
+ },
+ {
+  "doc": "Turning a two-sided bound into a bound on size: if `δ n ≤ e n ≤ δ n − δ (n+1)` and\n`δ n ≤ δ (n+1)`, then `|e n| ≤ |δ n|`.",
+  "line": 161,
+  "module": "Yukti.Madhava.Correction",
+  "name": "Yukti.Madhava.abs_le_of_neg",
+  "type": "∀ {e δ δ' : ℝ}, δ ≤ e ∧ e ≤ δ - δ' → δ ≤ δ' → |e| ≤ |δ|"
+ },
+ {
+  "doc": "If `δ n − δ (n+1) ≤ e n ≤ δ n` and `δ (n+1) ≤ δ n`, then `|e n| ≤ |δ n|`.",
+  "line": 167,
+  "module": "Yukti.Madhava.Correction",
+  "name": "Yukti.Madhava.abs_le_of_pos",
+  "type": "∀ {e δ δ' : ℝ}, δ - δ' ≤ e ∧ e ≤ δ → δ' ≤ δ → |e| ≤ |δ|"
+ },
+ {
+  "doc": "The corrected sum misses `π/4` by exactly `± err`:\n`π/4 − (Sₙ + (−1)ⁿ F(n)) = (−1)ⁿ · err F n`.",
+  "line": 172,
+  "module": "Yukti.Madhava.Correction",
+  "name": "Yukti.Madhava.pi_div_four_sub",
+  "type": "∀ (F : ℕ → ℝ) (n : ℕ), Real.pi / 4 - (Yukti.Madhava.S n + (-1) ^ n * F n) = (-1) ^ n * Yukti.Madhava.err F n"
+ },
+ {
+  "doc": "The defect of `F₁`: `1/(2n+1) − F₁(n) − F₁(n+1) = δ₁(n)`.",
+  "line": 188,
+  "module": "Yukti.Madhava.Correction",
+  "name": "Yukti.Madhava.defect1",
+  "type": "∀ {n : ℕ}, 1 ≤ n → 1 / (2 * ↑n + 1) - Yukti.Madhava.F1 n - Yukti.Madhava.F1 (n + 1) = Yukti.Madhava.δ1 n"
+ },
+ {
+  "doc": "The defect of `F₂`: `1/(2n+1) − F₂(n) − F₂(n+1) = δ₂(n)`.",
+  "line": 194,
+  "module": "Yukti.Madhava.Correction",
+  "name": "Yukti.Madhava.defect2",
+  "type": "∀ (n : ℕ), 1 / (2 * ↑n + 1) - Yukti.Madhava.F2 n - Yukti.Madhava.F2 (n + 1) = Yukti.Madhava.δ2 n"
+ },
+ {
+  "doc": "The defect of `F₃`: `1/(2n+1) − F₃(n) − F₃(n+1) = δ₃(n)`.",
+  "line": 199,
+  "module": "Yukti.Madhava.Correction",
+  "name": "Yukti.Madhava.defect3",
+  "type": "∀ {n : ℕ}, 1 ≤ n → 1 / (2 * ↑n + 1) - Yukti.Madhava.F3 n - Yukti.Madhava.F3 (n + 1) = Yukti.Madhava.δ3 n"
+ },
+ {
+  "doc": "**First correction.** Stopping after `n` terms and adding `±1/(4n)` overshoots, by an\namount trapped between `δ₁(n)` and `δ₁(n) − δ₁(n+1)`, both of order `1/(8n³)`.",
+  "line": 253,
+  "module": "Yukti.Madhava.Correction",
+  "name": "Yukti.Madhava.correction1",
+  "type": "∀ {n : ℕ},\n  1 ≤ n →\n    Yukti.Madhava.δ1 n ≤ Yukti.Madhava.err Yukti.Madhava.F1 n ∧\n      Yukti.Madhava.err Yukti.Madhava.F1 n ≤ Yukti.Madhava.δ1 n - Yukti.Madhava.δ1 (n + 1)"
+ },
+ {
+  "doc": "**Second correction.** With `±n/(4n²+1)` the error is trapped between\n`δ₂(n) − δ₂(n+1)` and `δ₂(n)`, of order `1/(8n⁵)`.",
+  "line": 259,
+  "module": "Yukti.Madhava.Correction",
+  "name": "Yukti.Madhava.correction2",
+  "type": "∀ {n : ℕ},\n  1 ≤ n →\n    Yukti.Madhava.δ2 n - Yukti.Madhava.δ2 (n + 1) ≤ Yukti.Madhava.err Yukti.Madhava.F2 n ∧\n      Yukti.Madhava.err Yukti.Madhava.F2 n ≤ Yukti.Madhava.δ2 n"
+ },
+ {
+  "doc": "**Third correction.** With `±(n²+1)/(4n³+5n)` the error is trapped between `δ₃(n)` and\n`δ₃(n) − δ₃(n+1)`, of order `9/(32n⁷)`.",
+  "line": 265,
+  "module": "Yukti.Madhava.Correction",
+  "name": "Yukti.Madhava.correction3",
+  "type": "∀ {n : ℕ},\n  1 ≤ n →\n    Yukti.Madhava.δ3 n ≤ Yukti.Madhava.err Yukti.Madhava.F3 n ∧\n      Yukti.Madhava.err Yukti.Madhava.F3 n ≤ Yukti.Madhava.δ3 n - Yukti.Madhava.δ3 (n + 1)"
+ },
+ {
+  "doc": "**Mādhava's first correction, as a bound on `π`.** For every `n ≥ 1`,\n`|π/4 − (1 − 1/3 + ⋯ ± 1/(2n−1) ∓ 1/(4n))| ≤ 1/(4n(n+1)(2n+1))`.",
+  "line": 271,
+  "module": "Yukti.Madhava.Correction",
+  "name": "Yukti.Madhava.madhava_F1",
+  "type": "∀ {n : ℕ}, 1 ≤ n → |Real.pi / 4 - (Yukti.Madhava.S n + (-1) ^ n * Yukti.Madhava.F1 n)| ≤ |Yukti.Madhava.δ1 n|"
+ },
+ {
+  "doc": "**Mādhava's second correction, as a bound on `π`.** For every `n ≥ 1`,\n`|π/4 − (Sₙ ± n/(4n²+1))| ≤ 4/((2n+1)(4n²+1)(4n²+8n+5))`.",
+  "line": 277,
+  "module": "Yukti.Madhava.Correction",
+  "name": "Yukti.Madhava.madhava_F2",
+  "type": "∀ {n : ℕ}, 1 ≤ n → |Real.pi / 4 - (Yukti.Madhava.S n + (-1) ^ n * Yukti.Madhava.F2 n)| ≤ |Yukti.Madhava.δ2 n|"
+ },
+ {
+  "doc": "**Mādhava's third correction, as a bound on `π`.** For every `n ≥ 1`,\n`|π/4 − (Sₙ ± (n²+1)/(4n³+5n))| ≤ 9/(n(n+1)(2n+1)(4n²+5)(4n²+8n+9))`.",
+  "line": 283,
+  "module": "Yukti.Madhava.Correction",
+  "name": "Yukti.Madhava.madhava_F3",
+  "type": "∀ {n : ℕ}, 1 ≤ n → |Real.pi / 4 - (Yukti.Madhava.S n + (-1) ^ n * Yukti.Madhava.F3 n)| ≤ |Yukti.Madhava.δ3 n|"
+ },
+ {
+  "doc": "**Fifty terms and the third correction fix `π` to within `1.35 × 10⁻¹²`.**\nWithout the correction, fifty terms of the series are wrong already in the second decimal\nplace.",
+  "line": 293,
+  "module": "Yukti.Madhava.Correction",
+  "name": "Yukti.Madhava.fifty_terms",
+  "type": "|Real.pi - 4 * (Yukti.Madhava.S 50 + Yukti.Madhava.F3 50)| < 135 / 10 ^ 14"
+ },
+ {
+  "doc": "**Forty terms reproduce Mādhava's number.** Forty terms of the series with the third\ncorrection, for a circle of diameter `9 × 10¹¹`, give `2 827 433 388 233.88…`; dropping the\nfraction gives exactly the circumference in Mādhava's verse, `2 827 433 388 233`.\n(Observed by V. N. Krishnachandran, arXiv:2405.11144, 2024, Table 3.)",
+  "line": 326,
+  "module": "Yukti.Madhava.Correction",
+  "name": "Yukti.Madhava.forty_terms_floor",
+  "type": "⌊Yukti.Madhava.circumference40⌋ = 2827433388233"
+ },
+ {
+  "doc": "Rounding the same number to the nearest unit instead gives `…234`, one too many.",
+  "line": 334,
+  "module": "Yukti.Madhava.Correction",
+  "name": "Yukti.Madhava.forty_terms_round",
+  "type": "round Yukti.Madhava.circumference40 = 2827433388234"
+ },
+ {
+  "doc": "**Mādhava's arctangent series.** For `|x| < 1`,\n`arctan x = x − x³/3 + x⁵/5 − ⋯`.",
+  "line": 40,
+  "module": "Yukti.Madhava.Series",
+  "name": "Yukti.Madhava.madhava_arctan",
+  "type": "∀ {x : ℝ}, |x| < 1 → HasSum (fun k => (-1) ^ k * x ^ (2 * k + 1) / (2 * ↑k + 1)) (Real.arctan x)"
+ },
+ {
+  "doc": "For an arc of less than `45°`, the tangent lies strictly between `−1` and `1`.",
+  "line": 47,
+  "module": "Yukti.Madhava.Series",
+  "name": "Yukti.Madhava.abs_tan_lt_one",
+  "type": "∀ {θ : ℝ}, |θ| < Real.pi / 4 → |Real.tan θ| < 1"
+ },
+ {
+  "doc": "**The arc from the sine and the cosine** (*Yuktibhāṣā*, chapter 6). For a circle of radius\n`R ≠ 0` and an arc `θ` (in radians) of less than `45°`, with *jyā* `= R sin θ` and\n*koṭi* `= R cos θ`,\n\n  `R θ = R·jyā/koṭi − R·jyā³/(3·koṭi³) + R·jyā⁵/(5·koṭi⁵) − ⋯`.",
+  "line": 57,
+  "module": "Yukti.Madhava.Series",
+  "name": "Yukti.Madhava.madhava_arc",
+  "type": "∀ {R θ : ℝ},\n  R ≠ 0 →\n    |θ| < Real.pi / 4 →\n      HasSum\n        (fun k => (-1) ^ k * (R * (R * Real.sin θ) ^ (2 * k + 1) / ((2 * ↑k + 1) * (R * Real.cos θ) ^ (2 * k + 1))))\n        (R * θ)"
+ },
+ {
+  "doc": "**The `√12` series.** `π = √12 · (1 − 1/(3·3) + 1/(5·3²) − 1/(7·3³) + ⋯)`.",
+  "line": 87,
+  "module": "Yukti.Madhava.Series",
+  "name": "Yukti.Madhava.sqrt12_hasSum",
+  "type": "HasSum (fun k => √12 * Yukti.Madhava.sqrt12Term k) Real.pi"
+ },
+ {
+  "doc": "The partial sums of the series without `√12` tend to `π/√12`.",
+  "line": 115,
+  "module": "Yukti.Madhava.Series",
+  "name": "Yukti.Madhava.sqrt12_tendsto",
+  "type": "Filter.Tendsto (fun n => ∑ i ∈ Finset.range n, (-1) ^ i * Yukti.Madhava.sqrt12Mag i) Filter.atTop (nhds (Real.pi / √12))"
+ },
+ {
+  "doc": "The sum without `√12` lies between its 30-term and 31-term partial sums.",
+  "line": 130,
+  "module": "Yukti.Madhava.Series",
+  "name": "Yukti.Madhava.sqrt12_bracket",
+  "type": "∑ i ∈ Finset.range 30, (-1) ^ i * Yukti.Madhava.sqrt12Mag i ≤ Real.pi / √12 ∧\n  Real.pi / √12 ≤ ∑ i ∈ Finset.range 31, (-1) ^ i * Yukti.Madhava.sqrt12Mag i"
+ },
+ {
+  "doc": "**Twenty-one terms of the `√12` series.** Their sum exceeds `π` by between\n`5.8 × 10⁻¹²` and `5.9 × 10⁻¹²`: more than half a unit in the eleventh decimal place.",
+  "line": 143,
+  "module": "Yukti.Madhava.Series",
+  "name": "Yukti.Madhava.sqrt12_err21",
+  "type": "58 / 10 ^ 13 < Yukti.Madhava.sqrt12Sum 21 - Real.pi ∧ Yukti.Madhava.sqrt12Sum 21 - Real.pi < 59 / 10 ^ 13"
+ },
+ {
+  "doc": "**Twenty-two terms of the `√12` series.** Their sum falls short of `π` by between\n`1.8 × 10⁻¹²` and `1.9 × 10⁻¹²`.",
+  "line": 166,
+  "module": "Yukti.Madhava.Series",
+  "name": "Yukti.Madhava.sqrt12_err22",
+  "type": "18 / 10 ^ 13 < Real.pi - Yukti.Madhava.sqrt12Sum 22 ∧ Real.pi - Yukti.Madhava.sqrt12Sum 22 < 19 / 10 ^ 13"
+ },
+ {
+  "doc": "`π`, rounded to eleven decimal places, is Mādhava's `3.14159265359`.",
+  "line": 189,
+  "module": "Yukti.Madhava.Series",
+  "name": "Yukti.Madhava.sqrt12_pi_round",
+  "type": "round (Real.pi * 10 ^ 11) = 314159265359"
+ },
+ {
+  "doc": "**Twenty-one terms round the wrong way.** The 21-term sum, rounded to eleven decimal\nplaces, is `3.14159265360`, not `3.14159265359`.",
+  "line": 194,
+  "module": "Yukti.Madhava.Series",
+  "name": "Yukti.Madhava.sqrt12_round21",
+  "type": "round (Yukti.Madhava.sqrt12Sum 21 * 10 ^ 11) = 314159265360"
+ },
+ {
+  "doc": "**Twenty-two terms round to Mādhava's value**, `3.14159265359`.",
+  "line": 201,
+  "module": "Yukti.Madhava.Series",
+  "name": "Yukti.Madhava.sqrt12_round22",
+  "type": "round (Yukti.Madhava.sqrt12Sum 22 * 10 ^ 11) = 314159265359"
+ },
+ {
+  "doc": "The partial sums of Nīlakaṇṭha's series, in closed form through the Leibniz partial sums.",
+  "line": 214,
+  "module": "Yukti.Madhava.Series",
+  "name": "Yukti.Madhava.nilakantha_partial",
+  "type": "∀ (n : ℕ),\n  ∑ k ∈ Finset.range n, Yukti.Madhava.nilakanthaTerm k =\n    4 * ∑ i ∈ Finset.range (n + 1), (-1) ^ i / (2 * ↑i + 1) - 3 - (-1) ^ n / (↑n + 1)"
+ },
+ {
+  "doc": "**Nīlakaṇṭha's series.** `π − 3 = 4/(2·3·4) − 4/(4·5·6) + 4/(6·7·8) − ⋯`.",
+  "line": 239,
+  "module": "Yukti.Madhava.Series",
+  "name": "Yukti.Madhava.nilakantha_hasSum",
+  "type": "HasSum Yukti.Madhava.nilakanthaTerm (Real.pi - 3)"
+ },
+ {
+  "doc": "**Nīlakaṇṭha's series**, as he wrote it:\n`π = 3 + 4/(2·3·4) − 4/(4·5·6) + 4/(6·7·8) − ⋯`.",
+  "line": 256,
+  "module": "Yukti.Madhava.Series",
+  "name": "Yukti.Madhava.nilakantha",
+  "type": "Real.pi = 3 + ∑' (k : ℕ), Yukti.Madhava.nilakanthaTerm k"
+ },
+ {
+  "doc": "For `0 ≤ x ≤ 2` the terms `x^(2i+1)/(2i+1)!` of the sine series decrease.",
+  "line": 69,
+  "module": "Yukti.Madhava.SineTable",
+  "name": "Yukti.Madhava.sin_term_antitone",
+  "type": "∀ {x : ℝ}, 0 ≤ x → x ≤ 2 → Antitone fun i => x ^ (2 * i + 1) / ↑(2 * i + 1).factorial"
+ },
+ {
+  "doc": "An even number of terms of the sine series undershoots `sin x` (for `0 ≤ x ≤ 2`).",
+  "line": 105,
+  "module": "Yukti.Madhava.SineTable",
+  "name": "Yukti.Madhava.sinSum_le_sin",
+  "type": "∀ {x : ℚ}, 0 ≤ ↑x → ↑x ≤ 2 → ∀ (k : ℕ), ↑(Yukti.Madhava.sinSum (2 * k) x) ≤ Real.sin ↑x"
+ },
+ {
+  "doc": "An odd number of terms of the sine series overshoots `sin x` (for `0 ≤ x ≤ 2`).",
+  "line": 111,
+  "module": "Yukti.Madhava.SineTable",
+  "name": "Yukti.Madhava.sin_le_sinSum",
+  "type": "∀ {x : ℚ}, 0 ≤ ↑x → ↑x ≤ 2 → ∀ (k : ℕ), Real.sin ↑x ≤ ↑(Yukti.Madhava.sinSum (2 * k + 1) x)"
+ },
+ {
+  "doc": "For the first 23 angles, `lo k ≤ R sin θₖ ≤ hi k`.",
+  "line": 128,
+  "module": "Yukti.Madhava.SineTable",
+  "name": "Yukti.Madhava.entry_bounds",
+  "type": "∀ k ≤ 22,\n  ↑(Yukti.Madhava.lo k) ≤ Yukti.Madhava.Rth * Real.sin ((↑k + 1) * Real.pi / 48) ∧\n    Yukti.Madhava.Rth * Real.sin ((↑k + 1) * Real.pi / 48) ≤ ↑(Yukti.Madhava.hi k)"
+ },
+ {
+  "doc": "The exact-arithmetic comparisons: for every angle but the 4th (15°) and the last (90°), the\ntable entry lies within half a third of both brackets.",
+  "line": 180,
+  "module": "Yukti.Madhava.SineTable",
+  "name": "Yukti.Madhava.table_checks",
+  "type": "∀ k < 23,\n  k ≠ 3 →\n    ↑(Yukti.Madhava.sineTable.getD k 0) - 1 / 2 < Yukti.Madhava.lo k ∧\n      Yukti.Madhava.hi k < ↑(Yukti.Madhava.sineTable.getD k 0) + 1 / 2"
+ },
+ {
+  "doc": "The comparisons for `R sin 15°`: the true value lies between `entry + ½` and `entry + 1`.",
+  "line": 186,
+  "module": "Yukti.Madhava.SineTable",
+  "name": "Yukti.Madhava.fifteen_checks",
+  "type": "3203115 + 1 / 2 < Yukti.Madhava.lo 3 ∧ Yukti.Madhava.hi 3 < 3203116"
+ },
+ {
+  "doc": "The last entry of the table, `R sin 90°`, is Mādhava's radius `3437′44″48‴`.",
+  "line": 192,
+  "module": "Yukti.Madhava.SineTable",
+  "name": "Yukti.Madhava.sineTable_last_eq_radius",
+  "type": "Yukti.Madhava.sineTable.getD 23 0 = Yukti.Madhava.radius"
+ },
+ {
+  "doc": "Mādhava's radius `3437′44″48‴` is the nearest third of arc to the true radius `10800/π`\narcminutes `= 3437′44″48.37‴`.",
+  "line": 195,
+  "module": "Yukti.Madhava.SineTable",
+  "name": "Yukti.Madhava.radius_nearest",
+  "type": "|↑Yukti.Madhava.radius - Yukti.Madhava.Rth| < 1 / 2"
+ },
+ {
+  "doc": "**Mādhava's sine table is right to the nearest third of arc, except at 15°.**\nFor each of the 24 angles `θₖ = (k+1) · 3¾°` other than `15°` (`k = 3`), the table entry differs\nfrom the true R-sine `R sin θₖ` (with `R = 10800/π` arcminutes) by less than half a third of arc:\nit is the nearest third.",
+  "line": 219,
+  "module": "Yukti.Madhava.SineTable",
+  "name": "Yukti.Madhava.sineTable_nearest",
+  "type": "∀ k < 24, k ≠ 3 → |↑(Yukti.Madhava.sineTable.getD k 0) - Yukti.Madhava.Rth * Real.sin ((↑k + 1) * Real.pi / 48)| < 1 / 2"
+ },
+ {
+  "doc": "**The one exception: `R sin 15°` is one third too low.** The table gives `889′45″15‴`\n(`3203115` thirds), but the true value is `889′45″15.61‴`: it exceeds the entry by more than half a\nthird and less than a whole one, so the nearest third is `889′45″16‴`.",
+  "line": 238,
+  "module": "Yukti.Madhava.SineTable",
+  "name": "Yukti.Madhava.sineTable_fifteen_low",
+  "type": "1 / 2 < Yukti.Madhava.Rth * Real.sin (Real.pi / 12) - ↑(Yukti.Madhava.sineTable.getD 3 0) ∧\n  Yukti.Madhava.Rth * Real.sin (Real.pi / 12) - ↑(Yukti.Madhava.sineTable.getD 3 0) < 1"
+ },
+ {
+  "doc": "The nearest third to `R sin 15°` is `889′45″16‴`, one more than the table's entry.",
+  "line": 256,
+  "module": "Yukti.Madhava.SineTable",
+  "name": "Yukti.Madhava.sineTable_fifteen_nearest",
+  "type": "|↑(Yukti.Madhava.sineTable.getD 3 0 + 1) - Yukti.Madhava.Rth * Real.sin (Real.pi / 12)| < 1 / 2"
+ },
+ {
+  "doc": "The sthaulya is the defect of Mādhava's criterion with the sign changed: consecutive\nerrors of the corrected sum add up to minus the sthaulya.",
+  "line": 64,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.sthaulya_eq_neg",
+  "type": "∀ (F : ℕ → ℝ) (n : ℕ), Yukti.Madhava.err F n + Yukti.Madhava.err F (n + 1) = -Yukti.Madhava.sthaulya F n"
+ },
+ {
+  "doc": "**The half-defect criterion.** If the errors tend to `0`, add up in pairs to a defect `δ`,\nand the steps `δ n − δ (n+1)` strictly shrink (the defect is strictly convex), then each error\nis strictly more than half the defect, and the next one strictly less than half of it.",
+  "line": 71,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.half_criterion",
+  "type": "∀ {e δ : ℕ → ℝ},\n  Filter.Tendsto e Filter.atTop (nhds 0) →\n    (∀ (n : ℕ), 1 ≤ n → e n + e (n + 1) = δ n) →\n      (∀ (n : ℕ), 1 ≤ n → δ (n + 1) - δ (n + 1 + 1) < δ n - δ (n + 1)) →\n        ∀ (n : ℕ), 1 ≤ n → δ n / 2 < e n ∧ e (n + 1) < δ n / 2"
+ },
+ {
+  "doc": "The mirror image of `half_criterion`, for a strictly concave defect.",
+  "line": 104,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.half_criterion'",
+  "type": "∀ {e δ : ℕ → ℝ},\n  Filter.Tendsto e Filter.atTop (nhds 0) →\n    (∀ (n : ℕ), 1 ≤ n → e n + e (n + 1) = δ n) →\n      (∀ (n : ℕ), 1 ≤ n → δ n - δ (n + 1) < δ (n + 1) - δ (n + 1 + 1)) →\n        ∀ (n : ℕ), 1 ≤ n → e n < δ n / 2 ∧ δ n / 2 < e (n + 1)"
+ },
+ {
+  "doc": "The corrected sum misses `π/4` by exactly `|err F n|`.",
+  "line": 115,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.abs_corrected",
+  "type": "∀ (F : ℕ → ℝ) (n : ℕ), |Real.pi / 4 - (Yukti.Madhava.S n + (-1) ^ n * F n)| = |Yukti.Madhava.err F n|"
+ },
+ {
+  "doc": "Half-sthaulya bounds for a correction whose defect is negative, increasing and strictly\nconcave (the case of `F₁`, `F₃`, `F₅`).",
+  "line": 120,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.half_bounds_neg",
+  "type": "∀ {F δ : ℕ → ℝ},\n  Filter.Tendsto F Filter.atTop (nhds 0) →\n    (∀ (n : ℕ), 1 ≤ n → 1 / (2 * ↑n + 1) - F n - F (n + 1) = δ n) →\n      (∀ (n : ℕ), 1 ≤ n → δ n ≤ δ (n + 1)) →\n        (∀ (n : ℕ), 1 ≤ n → δ n - δ (n + 1) < δ (n + 1) - δ (n + 1 + 1)) →\n          ∀ (n : ℕ),\n            1 ≤ n →\n              |δ n| / 2 < |Real.pi / 4 - (Yukti.Madhava.S n + (-1) ^ n * F n)| ∧\n                |Real.pi / 4 - (Yukti.Madhava.S (n + 1) + (-1) ^ (n + 1) * F (n + 1))| < |δ n| / 2"
+ },
+ {
+  "doc": "Half-sthaulya bounds for a correction whose defect is positive, decreasing and strictly\nconvex (the case of `F₂` and `F₄`).",
+  "line": 142,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.half_bounds_pos",
+  "type": "∀ {F δ : ℕ → ℝ},\n  Filter.Tendsto F Filter.atTop (nhds 0) →\n    (∀ (n : ℕ), 1 ≤ n → 1 / (2 * ↑n + 1) - F n - F (n + 1) = δ n) →\n      (∀ (n : ℕ), 1 ≤ n → δ (n + 1) ≤ δ n) →\n        (∀ (n : ℕ), 1 ≤ n → δ (n + 1) - δ (n + 1 + 1) < δ n - δ (n + 1)) →\n          ∀ (n : ℕ),\n            1 ≤ n →\n              |δ n| / 2 < |Real.pi / 4 - (Yukti.Madhava.S n + (-1) ^ n * F n)| ∧\n                |Real.pi / 4 - (Yukti.Madhava.S (n + 1) + (-1) ^ (n + 1) * F (n + 1))| < |δ n| / 2"
+ },
+ {
+  "doc": "**Half-sthaulya bounds for Mādhava's first correction** (Krishnachandran §7.1). The\ncorrected sum `Sₙ ± 1/(4n)` misses `π/4` by more than half of `|δ₁(n)|`, and the next one,\n`Sₙ₊₁ ∓ 1/(4(n+1))`, by less than half of it.",
+  "line": 213,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.half_bounds_F1",
+  "type": "∀ {n : ℕ},\n  1 ≤ n →\n    |Yukti.Madhava.δ1 n| / 2 < |Real.pi / 4 - (Yukti.Madhava.S n + (-1) ^ n * Yukti.Madhava.F1 n)| ∧\n      |Real.pi / 4 - (Yukti.Madhava.S (n + 1) + (-1) ^ (n + 1) * Yukti.Madhava.F1 (n + 1))| < |Yukti.Madhava.δ1 n| / 2"
+ },
+ {
+  "doc": "**Half-sthaulya bounds for Mādhava's second correction.**",
+  "line": 222,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.half_bounds_F2",
+  "type": "∀ {n : ℕ},\n  1 ≤ n →\n    |Yukti.Madhava.δ2 n| / 2 < |Real.pi / 4 - (Yukti.Madhava.S n + (-1) ^ n * Yukti.Madhava.F2 n)| ∧\n      |Real.pi / 4 - (Yukti.Madhava.S (n + 1) + (-1) ^ (n + 1) * Yukti.Madhava.F2 (n + 1))| < |Yukti.Madhava.δ2 n| / 2"
+ },
+ {
+  "doc": "**Half-sthaulya bounds for Mādhava's third correction.** With `n` terms and\n`(n²+1)/(4n³+5n)`, the error in `π/4` is more than `9/(2n(n+1)(2n+1)(4n²+5)(4n²+8n+9))`; with\none more term it is less than that.",
+  "line": 229,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.half_bounds_F3",
+  "type": "∀ {n : ℕ},\n  1 ≤ n →\n    |Yukti.Madhava.δ3 n| / 2 < |Real.pi / 4 - (Yukti.Madhava.S n + (-1) ^ n * Yukti.Madhava.F3 n)| ∧\n      |Real.pi / 4 - (Yukti.Madhava.S (n + 1) + (-1) ^ (n + 1) * Yukti.Madhava.F3 (n + 1))| < |Yukti.Madhava.δ3 n| / 2"
+ },
+ {
+  "doc": "Mādhava's first correction is the first convergent: `1/(4n)`.",
+  "line": 248,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.F1_eq_K",
+  "type": "∀ (n : ℕ), Yukti.Madhava.F1 n = Yukti.Madhava.K 1 (4 * ↑n)"
+ },
+ {
+  "doc": "Mādhava's second correction is the second convergent: `1/(4n + 2²/(4n))`.",
+  "line": 252,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.F2_eq_K",
+  "type": "∀ {n : ℕ}, 1 ≤ n → Yukti.Madhava.F2 n = Yukti.Madhava.K 2 (4 * ↑n)"
+ },
+ {
+  "doc": "Mādhava's third correction is the third convergent: `1/(4n + 2²/(4n + 4²/(4n)))`.",
+  "line": 258,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.F3_eq_K",
+  "type": "∀ {n : ℕ}, 1 ≤ n → Yukti.Madhava.F3 n = Yukti.Madhava.K 3 (4 * ↑n)"
+ },
+ {
+  "doc": "`F₄` is the fourth convergent.",
+  "line": 283,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.F4_eq_K",
+  "type": "∀ {n : ℕ}, 1 ≤ n → Yukti.Madhava.F4 n = Yukti.Madhava.K 4 (4 * ↑n)"
+ },
+ {
+  "doc": "`F₅` is the fifth convergent.",
+  "line": 289,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.F5_eq_K",
+  "type": "∀ {n : ℕ}, 1 ≤ n → Yukti.Madhava.F5 n = Yukti.Madhava.K 5 (4 * ↑n)"
+ },
+ {
+  "doc": "`F₄(n)` is his `f₄(2n − 1)`.",
+  "line": 312,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.F4_eq_f4",
+  "type": "∀ (n : ℕ), Yukti.Madhava.F4 n = Yukti.Madhava.f4 (2 * ↑n - 1)"
+ },
+ {
+  "doc": "`F₅(n)` is his `f₅(2n − 1)`.",
+  "line": 321,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.F5_eq_f5",
+  "type": "∀ (n : ℕ), Yukti.Madhava.F5 n = Yukti.Madhava.f5 (2 * ↑n - 1)"
+ },
+ {
+  "doc": "The defect `δ₄(n)` is minus his sthaulya `I₄(2n + 1)`.",
+  "line": 331,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.δ4_eq_I4",
+  "type": "∀ (n : ℕ), Yukti.Madhava.δ4 n = -Yukti.Madhava.I4 (2 * ↑n + 1)"
+ },
+ {
+  "doc": "The defect `δ₅(n)` is minus his sthaulya `I₅(2n + 1)`.",
+  "line": 340,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.δ5_eq_I5",
+  "type": "∀ (n : ℕ), Yukti.Madhava.δ5 n = -Yukti.Madhava.I5 (2 * ↑n + 1)"
+ },
+ {
+  "doc": "The defect of `F₄`: `1/(2n+1) − F₄(n) − F₄(n+1) = δ₄(n)`.",
+  "line": 356,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.defect4",
+  "type": "∀ (n : ℕ), 1 / (2 * ↑n + 1) - Yukti.Madhava.F4 n - Yukti.Madhava.F4 (n + 1) = Yukti.Madhava.δ4 n"
+ },
+ {
+  "doc": "The defect of `F₅`: `1/(2n+1) − F₅(n) − F₅(n+1) = δ₅(n)`.",
+  "line": 361,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.defect5",
+  "type": "∀ {n : ℕ}, 1 ≤ n → 1 / (2 * ↑n + 1) - Yukti.Madhava.F5 n - Yukti.Madhava.F5 (n + 1) = Yukti.Madhava.δ5 n"
+ },
+ {
+  "doc": "**Fourth correction (Krishnachandran).** For every `n ≥ 1` the error is at most\n`δ₄(n) = 576/((2n+1)(16n⁴+56n²+9)(16n⁴+64n³+152n²+176n+81))`, of order `1/n⁹`.",
+  "line": 392,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.correction_F4",
+  "type": "∀ {n : ℕ}, 1 ≤ n → |Real.pi / 4 - (Yukti.Madhava.S n + (-1) ^ n * Yukti.Madhava.F4 n)| ≤ |Yukti.Madhava.δ4 n|"
+ },
+ {
+  "doc": "**Fifth correction (Krishnachandran).** For every `n ≥ 1` the error is at most `|δ₅(n)|`,\nof order `1/n¹¹`.",
+  "line": 399,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.correction_F5",
+  "type": "∀ {n : ℕ}, 1 ≤ n → |Real.pi / 4 - (Yukti.Madhava.S n + (-1) ^ n * Yukti.Madhava.F5 n)| ≤ |Yukti.Madhava.δ5 n|"
+ },
+ {
+  "doc": "**Twenty terms and the fifth correction fix π to within `1.02 × 10⁻¹³`.**",
+  "line": 408,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.twenty_terms_F5",
+  "type": "|Real.pi - 4 * (Yukti.Madhava.S 20 + Yukti.Madhava.F5 20)| < 102 / 10 ^ 15"
+ },
+ {
+  "doc": "The partial sums of the corrected series are the corrected sums: the series telescopes.",
+  "line": 430,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.corrTerm_sum",
+  "type": "∀ (F : ℕ → ℝ) (N : ℕ),\n  ∑ k ∈ Finset.range (N + 1), Yukti.Madhava.corrTerm F k = Yukti.Madhava.S (N + 1) + (-1) ^ (N + 1) * F (N + 1)"
+ },
+ {
+  "doc": "**Every correction gives a series for π.** If `F(n) → 0`, then\n`π/4 = (1 − F(1)) + Σₖ (−1)ᵏ (1/(2k+1) − F(k) − F(k+1))`, in the sense that the partial sums\ntend to `π/4`.",
+  "line": 444,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.tendsto_corrected",
+  "type": "∀ {F : ℕ → ℝ},\n  Filter.Tendsto F Filter.atTop (nhds 0) →\n    Filter.Tendsto (fun N => ∑ k ∈ Finset.range N, Yukti.Madhava.corrTerm F k) Filter.atTop (nhds (Real.pi / 4))"
+ },
+ {
+  "doc": "A series whose `k+1`-st term is at most `1/(k+1)²` in size converges absolutely.",
+  "line": 459,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.summable_of_le_inv_sq",
+  "type": "∀ {f : ℕ → ℝ}, (∀ (k : ℕ), |f (k + 1)| ≤ 1 / (↑k + 1) ^ 2) → Summable f"
+ },
+ {
+  "doc": "From the partial sums and absolute convergence to a `HasSum`.",
+  "line": 467,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.hasSum_corrected",
+  "type": "∀ {F : ℕ → ℝ},\n  Filter.Tendsto F Filter.atTop (nhds 0) →\n    Summable (Yukti.Madhava.corrTerm F) → HasSum (Yukti.Madhava.corrTerm F) (Real.pi / 4)"
+ },
+ {
+  "doc": "**The cube series** (from `F₁`; *Yuktidīpikā* on the *Tantrasaṅgraha*, ch. II, v. 290):\n`π/4 = 3/4 + 1/(3³−3) − 1/(5³−5) + 1/(7³−7) − ⋯`.",
+  "line": 472,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.series_cube",
+  "type": "HasSum (fun k => (-1) ^ k / ((2 * ↑k + 3) ^ 3 - (2 * ↑k + 3))) (Real.pi / 4 - 3 / 4)"
+ },
+ {
+  "doc": "**The fifth-power series** (from `F₂`; *Yuktidīpikā* on the *Tantrasaṅgraha*, ch. II,\nvv. 287–288: \"The fifth powers of 1, etc., plus four times the number…\"):\n`π/4 = 4/(1⁵+4·1) − 4/(3⁵+4·3) + 4/(5⁵+4·5) − ⋯`.",
+  "line": 497,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.series_fifth_power",
+  "type": "HasSum (fun k => (-1) ^ k * (4 / ((2 * ↑k + 1) ^ 5 + 4 * (2 * ↑k + 1)))) (Real.pi / 4)"
+ },
+ {
+  "doc": "**The third-correction series** (Krishnachandran's eq. (43); not in the Kerala texts):\n`π/4 = 7/9 + 36/(2·3·4((3²+4)²+20)) − 36/(4·5·6((5²+4)²+20)) + ⋯`.",
+  "line": 523,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.series_third",
+  "type": "HasSum (fun k => (-1) ^ k * (36 / ((2 * ↑k + 2) * (2 * ↑k + 3) * (2 * ↑k + 4) * (((2 * ↑k + 3) ^ 2 + 4) ^ 2 + 20))))\n  (Real.pi / 4 - 7 / 9)"
+ },
+ {
+  "doc": "**The verse-292 series** (from the correction `1/(4n−2)`; *Yuktidīpikā* on the\n*Tantrasaṅgraha*, ch. II, v. 292): `π/4 = 1/2 + 1/(2²−1) − 1/(4²−1) + 1/(6²−1) − ⋯`.",
+  "line": 560,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.series_verse_292",
+  "type": "HasSum (fun k => (-1) ^ k / ((2 * ↑k + 2) ^ 2 - 1)) (Real.pi / 4 - 1 / 2)"
+ },
+ {
+  "doc": "One more term of the series.",
+  "line": 585,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.S_succ",
+  "type": "∀ (n : ℕ), Yukti.Madhava.S (n + 1) = Yukti.Madhava.S n + (-1) ^ n / (2 * ↑n + 1)"
+ },
+ {
+  "doc": "Pairing the terms of `1 − 1/3 + 1/5 − ⋯` two at a time from the start.",
+  "line": 589,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.S_pairs",
+  "type": "∀ (N : ℕ), Yukti.Madhava.S (2 * N) = 2 * ∑ k ∈ Finset.range N, 1 / ((4 * ↑k + 2) ^ 2 - 1)"
+ },
+ {
+  "doc": "Pairing the terms of `1 − 1/3 + 1/5 − ⋯` two at a time after the first.",
+  "line": 603,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.S_pairs'",
+  "type": "∀ (N : ℕ), Yukti.Madhava.S (2 * N + 1) = 1 - 2 * ∑ k ∈ Finset.range N, 1 / ((4 * ↑k + 4) ^ 2 - 1)"
+ },
+ {
+  "doc": "**`π/8` as a sum of positive terms** (quoted in the *Yuktibhāṣā* from the *Yuktidīpikā*):\n`π/8 = 1/(2²−1) + 1/(6²−1) + 1/(10²−1) + ⋯`.",
+  "line": 618,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.series_pi_div_eight_odd",
+  "type": "HasSum (fun k => 1 / ((4 * ↑k + 2) ^ 2 - 1)) (Real.pi / 8)"
+ },
+ {
+  "doc": "**`π/8` from one half** (quoted in the *Yuktibhāṣā* from the *Yuktidīpikā*):\n`π/8 = 1/2 − 1/(4²−1) − 1/(8²−1) − 1/(12²−1) − ⋯`.",
+  "line": 635,
+  "module": "Yukti.Madhava.Sthaulya",
+  "name": "Yukti.Madhava.series_pi_div_eight_even",
+  "type": "HasSum (fun k => 1 / ((4 * ↑k + 4) ^ 2 - 1)) (1 / 2 - Real.pi / 8)"
+ },
+ {
+  "doc": "For angles with `A + B + C + D = π`: `sin A sin B + sin C sin D = sin(A+C) sin(B+C)`.",
+  "line": 58,
+  "module": "Yukti.Paramesvara",
+  "name": "Yukti.Paramesvara.sides_ab_cd",
+  "type": "∀ {A B C D : ℝ},\n  A + B + C + D = Real.pi → Real.sin A * Real.sin B + Real.sin C * Real.sin D = Real.sin (A + C) * Real.sin (B + C)"
+ },
+ {
+  "doc": "For angles with `A + B + C + D = π`: `sin A sin C + sin B sin D = sin(A+B) sin(B+C)`.",
+  "line": 66,
+  "module": "Yukti.Paramesvara",
+  "name": "Yukti.Paramesvara.sides_ac_bd",
+  "type": "∀ {A B C D : ℝ},\n  A + B + C + D = Real.pi → Real.sin A * Real.sin C + Real.sin B * Real.sin D = Real.sin (A + B) * Real.sin (B + C)"
+ },
+ {
+  "doc": "For angles with `A + B + C + D = π`: `sin A sin D + sin B sin C = sin(A+B) sin(A+C)`.",
+  "line": 74,
+  "module": "Yukti.Paramesvara",
+  "name": "Yukti.Paramesvara.sides_ad_bc",
+  "type": "∀ {A B C D : ℝ},\n  A + B + C + D = Real.pi → Real.sin A * Real.sin D + Real.sin B * Real.sin C = Real.sin (A + B) * Real.sin (A + C)"
+ },
+ {
+  "doc": "For angles with `A + B + C + D = π`:\n`sin 2A + sin 2B + sin 2C + sin 2D = 4 sin(A+B) sin(B+C) sin(A+C)`.",
+  "line": 82,
+  "module": "Yukti.Paramesvara",
+  "name": "Yukti.Paramesvara.sines_double",
+  "type": "∀ {A B C D : ℝ},\n  A + B + C + D = Real.pi →\n    Real.sin (2 * A) + Real.sin (2 * B) + Real.sin (2 * C) + Real.sin (2 * D) =\n      4 * Real.sin (A + B) * Real.sin (B + C) * Real.sin (A + C)"
+ },
+ {
+  "doc": "For angles with `A + B + C + D = π`:\n`sin² A + sin² B − sin² C − sin² D = −2 sin(A+C) sin(B+C) cos(A+B)`.",
+  "line": 99,
+  "module": "Yukti.Paramesvara",
+  "name": "Yukti.Paramesvara.sines_sq",
+  "type": "∀ {A B C D : ℝ},\n  A + B + C + D = Real.pi →\n    Real.sin A ^ 2 + Real.sin B ^ 2 - Real.sin C ^ 2 - Real.sin D ^ 2 =\n      -2 * Real.sin (A + C) * Real.sin (B + C) * Real.cos (A + B)"
+ },
+ {
+  "doc": "A strict \"triangle inequality\" for sines: for positive `x, y, z` with `x + y + z < π`,\n`sin (x + y + z) < sin x + sin y + sin z`.",
+  "line": 113,
+  "module": "Yukti.Paramesvara",
+  "name": "Yukti.Paramesvara.sin_add_three_lt",
+  "type": "∀ {x y z : ℝ}, 0 < x → 0 < y → 0 < z → x + y + z < Real.pi → Real.sin (x + y + z) < Real.sin x + Real.sin y + Real.sin z"
+ },
+ {
+  "doc": "`pt R θ` is at distance `R` from the centre.",
+  "line": 140,
+  "module": "Yukti.Paramesvara",
+  "name": "Yukti.Paramesvara.norm_pt",
+  "type": "∀ {R : ℝ}, 0 ≤ R → ∀ (θ : ℝ), ‖Yukti.Paramesvara.pt R θ‖ = R"
+ },
+ {
+  "doc": "**Chords.** The distance between the points at angles `θ` and `φ` on a circle of radius `R`\nis `2R |sin((θ − φ)/2)|`.",
+  "line": 145,
+  "module": "Yukti.Paramesvara",
+  "name": "Yukti.Paramesvara.chord",
+  "type": "∀ {R : ℝ}, 0 ≤ R → ∀ (θ φ : ℝ), ‖Yukti.Paramesvara.pt R θ - Yukti.Paramesvara.pt R φ‖ = 2 * R * |Real.sin ((θ - φ) / 2)|"
+ },
+ {
+  "doc": "The shoelace term for two points on the circle:\n`Im(conj(R e^{iθ}) · R e^{iφ}) = R² sin(φ − θ)`.",
+  "line": 160,
+  "module": "Yukti.Paramesvara",
+  "name": "Yukti.Paramesvara.shoelace_term",
+  "type": "∀ (R θ φ : ℝ), ((starRingEnd ℂ) (Yukti.Paramesvara.pt R θ) * Yukti.Paramesvara.pt R φ).im = R ^ 2 * Real.sin (φ - θ)"
+ },
+ {
+  "doc": "The four half-arcs go once round half the circle: `α + β + γ + δ = π`.",
+  "line": 220,
+  "module": "Yukti.Paramesvara",
+  "name": "Yukti.Paramesvara.CyclicQuad.arcs_sum",
+  "type": "∀ (Q : Yukti.Paramesvara.CyclicQuad), Q.α + Q.β + Q.γ + Q.δ = Real.pi"
+ },
+ {
+  "doc": "**Sides as chords.** `a = 2R sin α`.",
+  "line": 237,
+  "module": "Yukti.Paramesvara",
+  "name": "Yukti.Paramesvara.CyclicQuad.a_eq",
+  "type": "∀ (Q : Yukti.Paramesvara.CyclicQuad), Q.a = 2 * Q.R * Real.sin Q.α"
+ },
+ {
+  "doc": "**Diagonals as chords.** `p = 2R sin(α + β)`.",
+  "line": 256,
+  "module": "Yukti.Paramesvara",
+  "name": "Yukti.Paramesvara.CyclicQuad.p_eq",
+  "type": "∀ (Q : Yukti.Paramesvara.CyclicQuad), Q.p = 2 * Q.R * Real.sin (Q.α + Q.β)"
+ },
+ {
+  "doc": "`q = 2R sin(β + γ)`.",
+  "line": 261,
+  "module": "Yukti.Paramesvara",
+  "name": "Yukti.Paramesvara.CyclicQuad.q_eq",
+  "type": "∀ (Q : Yukti.Paramesvara.CyclicQuad), Q.q = 2 * Q.R * Real.sin (Q.β + Q.γ)"
+ },
+ {
+  "doc": "**The area.** `K = 2R² sin(α+β) sin(β+γ) sin(α+γ)`.",
+  "line": 266,
+  "module": "Yukti.Paramesvara",
+  "name": "Yukti.Paramesvara.CyclicQuad.K_eq",
+  "type": "∀ (Q : Yukti.Paramesvara.CyclicQuad),\n  Q.K = 2 * Q.R ^ 2 * Real.sin (Q.α + Q.β) * Real.sin (Q.β + Q.γ) * Real.sin (Q.α + Q.γ)"
+ },
+ {
+  "doc": "The area is positive.",
+  "line": 278,
+  "module": "Yukti.Paramesvara",
+  "name": "Yukti.Paramesvara.CyclicQuad.K_pos",
+  "type": "∀ (Q : Yukti.Paramesvara.CyclicQuad), 0 < Q.K"
+ },
+ {
+  "doc": "**Ptolemy's theorem.** The product of the diagonals is the sum of the products of opposite\nsides: `p q = a c + b d`.",
+  "line": 290,
+  "module": "Yukti.Paramesvara",
+  "name": "Yukti.Paramesvara.CyclicQuad.ptolemy",
+  "type": "∀ (Q : Yukti.Paramesvara.CyclicQuad), Q.p * Q.q = Q.a * Q.c + Q.b * Q.d"
+ },
+ {
+  "doc": "**The diagonals.** `p² (ab + cd) = (ac + bd)(ad + bc)`: the rule\n`p = √((ac+bd)(ad+bc)/(ab+cd))` for the diagonal `P₀P₂`.",
+  "line": 296,
+  "module": "Yukti.Paramesvara",
+  "name": "Yukti.Paramesvara.CyclicQuad.diagonal_p",
+  "type": "∀ (Q : Yukti.Paramesvara.CyclicQuad),\n  Q.p ^ 2 * (Q.a * Q.b + Q.c * Q.d) = (Q.a * Q.c + Q.b * Q.d) * (Q.a * Q.d + Q.b * Q.c)"
+ },
+ {
+  "doc": "`q² (ad + bc) = (ac + bd)(ab + cd)`: the rule `q = √((ac+bd)(ab+cd)/(ad+bc))` for the diagonal\n`P₁P₃`.",
+  "line": 318,
+  "module": "Yukti.Paramesvara",
+  "name": "Yukti.Paramesvara.CyclicQuad.diagonal_q",
+  "type": "∀ (Q : Yukti.Paramesvara.CyclicQuad),\n  Q.q ^ 2 * (Q.a * Q.d + Q.b * Q.c) = (Q.a * Q.c + Q.b * Q.d) * (Q.a * Q.b + Q.c * Q.d)"
+ },
+ {
+  "doc": "**Brahmagupta's formula.** The square of the area is `(s − a)(s − b)(s − c)(s − d)`.",
+  "line": 354,
+  "module": "Yukti.Paramesvara",
+  "name": "Yukti.Paramesvara.CyclicQuad.brahmagupta",
+  "type": "∀ (Q : Yukti.Paramesvara.CyclicQuad), Q.K ^ 2 = (Q.s - Q.a) * (Q.s - Q.b) * (Q.s - Q.c) * (Q.s - Q.d)"
+ },
+ {
+  "doc": "Each of `s − a, s − b, s − c, s − d` is positive: any side is shorter than the other three\ntogether.",
+  "line": 371,
+  "module": "Yukti.Paramesvara",
+  "name": "Yukti.Paramesvara.CyclicQuad.s_sub_pos",
+  "type": "∀ (Q : Yukti.Paramesvara.CyclicQuad), 0 < Q.s - Q.a ∧ 0 < Q.s - Q.b ∧ 0 < Q.s - Q.c ∧ 0 < Q.s - Q.d"
+ },
+ {
+  "doc": "**Parameśvara's rule, squared.**\n`16 R² (s − a)(s − b)(s − c)(s − d) = (ab + cd)(ac + bd)(ad + bc)`.",
+  "line": 392,
+  "module": "Yukti.Paramesvara",
+  "name": "Yukti.Paramesvara.CyclicQuad.paramesvara",
+  "type": "∀ (Q : Yukti.Paramesvara.CyclicQuad),\n  16 * Q.R ^ 2 * ((Q.s - Q.a) * (Q.s - Q.b) * (Q.s - Q.c) * (Q.s - Q.d)) =\n    (Q.a * Q.b + Q.c * Q.d) * (Q.a * Q.c + Q.b * Q.d) * (Q.a * Q.d + Q.b * Q.c)"
+ },
+ {
+  "doc": "**Parameśvara's rule.** The radius of the circle through the four corners is\n`R = ¼ √((ab + cd)(ac + bd)(ad + bc) / ((s − a)(s − b)(s − c)(s − d)))`.",
+  "line": 401,
+  "module": "Yukti.Paramesvara",
+  "name": "Yukti.Paramesvara.CyclicQuad.paramesvara_radius",
+  "type": "∀ (Q : Yukti.Paramesvara.CyclicQuad),\n  Q.R =\n    1 / 4 *\n      √((Q.a * Q.b + Q.c * Q.d) * (Q.a * Q.c + Q.b * Q.d) * (Q.a * Q.d + Q.b * Q.c) /\n          ((Q.s - Q.a) * (Q.s - Q.b) * (Q.s - Q.c) * (Q.s - Q.d)))"
+ },
+ {
+  "doc": "**Area and radius.** `(4KR)² = (ab + cd)(ac + bd)(ad + bc)`: Parameśvara's rule as\n`R = √((ab+cd)(ac+bd)(ad+bc)) / 4K`.",
+  "line": 412,
+  "module": "Yukti.Paramesvara",
+  "name": "Yukti.Paramesvara.CyclicQuad.four_area_radius",
+  "type": "∀ (Q : Yukti.Paramesvara.CyclicQuad),\n  (4 * Q.K * Q.R) ^ 2 = (Q.a * Q.b + Q.c * Q.d) * (Q.a * Q.c + Q.b * Q.d) * (Q.a * Q.d + Q.b * Q.c)"
+ },
+ {
+  "doc": "The verse's number-words, read leftward, give `2827433388233`.",
+  "line": 31,
+  "module": "Yukti.PiVerses",
+  "name": "Yukti.PiVerses.madhava_words",
+  "type": "Yukti.Bhutasankhya.read Yukti.Verses.madhavaPiWords = some 2827433388233"
+ },
+ {
+  "doc": "*nava nikharva*: nine *nikharva*, a *nikharva* being 10¹¹ in the *Līlāvatī*'s scale.",
+  "line": 35,
+  "module": "Yukti.PiVerses",
+  "name": "Yukti.PiVerses.nava_nikharva",
+  "type": "Option.map (fun x => 9 * x) (Yukti.Bhutasankhya.place \"nikharva\") = some (9 * 10 ^ 11)"
+ },
+ {
+  "doc": "**Mādhava's π.** The circumference he gives, divided by the diameter, is within\n`3 × 10⁻¹²` of π.",
+  "line": 39,
+  "module": "Yukti.PiVerses",
+  "name": "Yukti.PiVerses.madhava_ratio_close",
+  "type": "|2827433388233 / (9 * 10 ^ 11) - Real.pi| < 3 / 10 ^ 12"
+ },
+ {
+  "doc": "Rounded to eleven decimal places, Mādhava's ratio and π are the same number,\n`3.14159265359`.",
+  "line": 48,
+  "module": "Yukti.PiVerses",
+  "name": "Yukti.PiVerses.madhava_eleven_places",
+  "type": "round (2827433388233 / (9 * 10 ^ 11) * 10 ^ 11) = 314159265359 ∧ round (Real.pi * 10 ^ 11) = 314159265359"
+ },
+ {
+  "doc": "**Mādhava's circumference is two units high.** The true circumference of a circle of\ndiameter `9 × 10¹¹` lies between `2827433388230.8` and `2827433388230.9`; the nearest whole\nnumber is `…231`, and Mādhava's `…233` is more than 2.1 and less than 2.2 too large.",
+  "line": 60,
+  "module": "Yukti.PiVerses",
+  "name": "Yukti.PiVerses.madhava_circumference_high",
+  "type": "2827433388230.8 < 9 * 10 ^ 11 * Real.pi ∧\n  9 * 10 ^ 11 * Real.pi < 2827433388230.9 ∧ round (9 * 10 ^ 11 * Real.pi) = 2827433388231"
+ },
+ {
+  "doc": "The diameter word `anūnanūnnānananunnanityai` is `10¹⁰` and the circumference word\n`caṇḍāṃśucandrādhamakuṃbhipālair` is `31415926536`.",
+  "line": 74,
+  "module": "Yukti.PiVerses",
+  "name": "Yukti.PiVerses.karana_words",
+  "type": "Yukti.Katapayadi.ofIAST Yukti.Verses.karanaDiameter = some (10 ^ 10) ∧\n  Yukti.Katapayadi.ofIAST Yukti.Verses.karanaCircumference = some 31415926536"
+ },
+ {
+  "doc": "The *Karaṇapaddhati*'s circumference is the nearest whole number to `10¹⁰ π`.",
+  "line": 81,
+  "module": "Yukti.PiVerses",
+  "name": "Yukti.PiVerses.karana_nearest",
+  "type": "round (10 ^ 10 * Real.pi) = 31415926536"
+ },
+ {
+  "doc": "*bhadrāmbudhisiddhajanmagaṇitaśraddhā sma yad bhūpagīḥ*, read in romanisation,\nDevanagari or Malayalam script, is `314159265358979324`.",
+  "line": 90,
+  "module": "Yukti.PiVerses",
+  "name": "Yukti.PiVerses.sadratna_words",
+  "type": "Yukti.Katapayadi.ofIAST Yukti.Verses.sadratnaIAST = some 314159265358979324 ∧\n  Yukti.Katapayadi.ofDevanagari Yukti.Verses.sadratnaDevanagari = some 314159265358979324 ∧\n    Yukti.Katapayadi.ofMalayalam Yukti.Verses.sadratnaMalayalam = some 314159265358979324"
+ },
+ {
+  "doc": "**Śaṅkaravarman's circumference is exact to the unit.** For a diameter of `10¹⁷`, the\n*Sadratnamālā*'s `314159265358979324` is the nearest whole number to the true\ncircumference: π to seventeen decimal places, correctly rounded.",
+  "line": 98,
+  "module": "Yukti.PiVerses",
+  "name": "Yukti.PiVerses.sadratna_nearest",
+  "type": "round (10 ^ 17 * Real.pi) = 314159265358979324"
+ },
+ {
+  "doc": "`sankaraRoot` really is the whole part of `√(12 · 10³⁴)`.",
+  "line": 118,
+  "module": "Yukti.PiVerses",
+  "name": "Yukti.PiVerses.sankaraRoot_spec",
+  "type": "Yukti.PiVerses.sankaraRoot ^ 2 ≤ 12 * 10 ^ 34 ∧ 12 * 10 ^ 34 < (Yukti.PiVerses.sankaraRoot + 1) ^ 2"
+ },
+ {
+  "doc": "From the 34th term on, every term is zero, so the computation stops by itself.",
+  "line": 125,
+  "module": "Yukti.PiVerses",
+  "name": "Yukti.PiVerses.sankaraTerm_eq_zero",
+  "type": "∀ {k : ℕ}, 33 ≤ k → Yukti.PiVerses.sankaraTerm k = 0"
+ },
+ {
+  "doc": "**The *Sadratnamālā*'s number, reproduced.** With every fraction dropped, the added terms\nsum to `354623317218212158`, the subtracted ones to `40464051859232834`, and the difference is\n`314159265358979324`, Śaṅkaravarman's circumference for diameter `10¹⁷`, to the last digit\n(Krishnachandran's sums, checked).",
+  "line": 138,
+  "module": "Yukti.PiVerses",
+  "name": "Yukti.PiVerses.sadratna_by_truncation",
+  "type": "Yukti.PiVerses.sankaraAdded = 354623317218212158 ∧\n  Yukti.PiVerses.sankaraSubtracted = 40464051859232834 ∧\n    Yukti.PiVerses.sankaraAdded - Yukti.PiVerses.sankaraSubtracted = 314159265358979324"
+ },
+ {
+  "doc": "The last words of the *Nārāyaṇīyam*, in romanisation, Devanagari and Malayalam script,\ngive the day count 1 712 210.",
+  "line": 32,
+  "module": "Yukti.Verses.Chronograms",
+  "name": "Yukti.Verses.narayaniyam_day",
+  "type": "Yukti.Katapayadi.ofIAST Yukti.Verses.narayaniyamIAST = some 1712210 ∧\n  Yukti.Katapayadi.ofDevanagari Yukti.Verses.narayaniyamDevanagari = some 1712210 ∧\n    Yukti.Katapayadi.ofMalayalam Yukti.Verses.narayaniyamMalayalam = some 1712210"
+ },
+ {
+  "doc": "Kali day 0 is 18 February 3102 BCE (astronomical year −3101), Julian calendar.",
+  "line": 56,
+  "module": "Yukti.Verses.Chronograms",
+  "name": "Yukti.Verses.kali_epoch",
+  "type": "Yukti.Verses.kaliToJulian 0 = (-3101, 2, 18)"
+ },
+ {
+  "doc": "The *Nārāyaṇīyam*'s day count falls on 28 November 1586, Julian calendar.",
+  "line": 59,
+  "module": "Yukti.Verses.Chronograms",
+  "name": "Yukti.Verses.narayaniyam_date",
+  "type": "Yukti.Verses.kaliToJulian 1712210 = (1586, 11, 28)"
+ },
+ {
+  "doc": "Names that follow Śaṅkaravarman's rule: *Kanakāṅgī* 1, *Ratnāṅgī* 2, *Māyāmāḷavagauḷa* 15,\n*Kharaharapriyā* 22, *Harikāmbhojī* 28, *Dhīraśaṅkarābharaṇam* 29, *Mecakalyāṇī* 65,\n*Rasikapriyā* 72.",
+  "line": 67,
+  "module": "Yukti.Verses.Chronograms",
+  "name": "Yukti.Verses.melakarta_by_rule",
+  "type": "List.map (Yukti.Verses.melakarta Yukti.Katapayadi.Rule.last)\n    [\"kanakāṅgī\", \"ratnāṅgī\", \"māyāmāḷavagauḷa\", \"kharaharapriyā\", \"harikāmbhojī\", \"dhīraśaṅkarābharaṇam\",\n      \"mecakalyāṇī\", \"rasikapriyā\"] =\n  [some 1, some 2, some 15, some 22, some 28, some 29, some 65, some 72]"
+ },
+ {
+  "doc": "Names whose number needs the *first* consonant of a conjunct, not the last:\n*Cakravākam* is 16 (by the last consonant it would read 26), *Sūryakāntam* 17 follows the\nusual rule, but *Divyamaṇi* 48, *Viśvambharī* 54 and *Citrāmbarī* 66 need the first.",
+  "line": 76,
+  "module": "Yukti.Verses.Chronograms",
+  "name": "Yukti.Verses.melakarta_first_consonant",
+  "type": "List.map (Yukti.Verses.melakarta Yukti.Katapayadi.Rule.first) [\"cakravākam\", \"divyamaṇi\", \"viśvambharī\", \"citrāmbarī\"] =\n    [some 16, some 48, some 54, some 66] ∧\n  List.map (Yukti.Verses.melakarta Yukti.Katapayadi.Rule.last)\n        [\"cakravākam\", \"divyamaṇi\", \"viśvambharī\", \"citrāmbarī\"] =\n      [some 26, some 18, some 44, some 26] ∧\n    Yukti.Verses.melakarta Yukti.Katapayadi.Rule.last \"sūryakāntam\" = some 17"
+ },
+ {
+  "doc": "*Siṃhendramadhyamam* is the 57th *melakarta*, but its first two syllables read 87 by\neither rule (`si` 7, `he` 8): the name does not encode its number.",
+  "line": 87,
+  "module": "Yukti.Verses.Chronograms",
+  "name": "Yukti.Verses.simhendramadhyamam",
+  "type": "Yukti.Verses.melakarta Yukti.Katapayadi.Rule.last \"siṃhendramadhyamam\" = some 87 ∧\n  Yukti.Verses.melakarta Yukti.Katapayadi.Rule.first \"siṃhendramadhyamam\" = some 87"
+ },
+ {
+  "doc": "Read in romanisation, every line gives the number the source prints.",
+  "line": 27,
+  "module": "Yukti.Verses.SineTable",
+  "name": "Yukti.Verses.sine_rows_iast",
+  "type": "List.map Yukti.Katapayadi.ofIAST Yukti.Verses.sineRowsIAST = List.map some Yukti.Verses.sineRowsPrinted"
+ },
+ {
+  "doc": "Read in Devanagari, every line gives the same numbers.",
+  "line": 31,
+  "module": "Yukti.Verses.SineTable",
+  "name": "Yukti.Verses.sine_rows_devanagari",
+  "type": "List.map Yukti.Katapayadi.ofDevanagari Yukti.Verses.sineRowsDevanagari = List.map some Yukti.Verses.sineRowsPrinted"
+ },
+ {
+  "doc": "Read in Malayalam script, every line gives the same numbers.",
+  "line": 36,
+  "module": "Yukti.Verses.SineTable",
+  "name": "Yukti.Verses.sine_rows_malayalam",
+  "type": "List.map Yukti.Katapayadi.ofMalayalam Yukti.Verses.sineRowsMalayalam = List.map some Yukti.Verses.sineRowsPrinted"
+ },
+ {
+  "doc": "The printed numbers, as arcminutes, seconds and thirds, are exactly the table\n`Yukti.Madhava.sineTable` (in thirds).",
+  "line": 41,
+  "module": "Yukti.Verses.SineTable",
+  "name": "Yukti.Verses.sine_rows_are_table",
+  "type": "List.map Yukti.Katapayadi.sexagesimal Yukti.Verses.sineRowsPrinted = Yukti.Madhava.sineTable"
+ },
+ {
+  "doc": "**The verse is the table.** Read by machine, the 24 quarter-lines give the 24 numbers\nwhose accuracy is checked in `Yukti.Madhava.SineTable`; no step from words to numbers is\ntaken on trust.",
+  "line": 45,
+  "module": "Yukti.Verses.SineTable",
+  "name": "Yukti.Verses.sine_verse_gives_table",
+  "type": "List.map (fun s => Option.map Yukti.Katapayadi.sexagesimal (Yukti.Katapayadi.ofIAST s)) Yukti.Verses.sineRowsIAST =\n  List.map some Yukti.Madhava.sineTable"
+ },
+ {
+  "doc": "**`ḷa` must be 9.** Two lines of the table use `ḷa` (ള): *mūlaṁ viśuddhaṁ nāḷasya*\n(33¾°) and *gānēṣu viraḷā narāḥ* (37½°). Of the ten digits `ḷa` could stand for, exactly one\nmakes both lines give the printed numbers: 9, the place `ḷa` takes after `ha` in the Malayalam\norder of the alphabet.",
+  "line": 52,
+  "module": "Yukti.Verses.SineTable",
+  "name": "Yukti.Verses.lla_is_nine",
+  "type": "∀ (d : Fin 10),\n  Yukti.Katapayadi.ofIASTWithLla (↑d) \"mūlaṁ viśuddhaṁ nāḷasya\" = some 19095435 ∧\n      Yukti.Katapayadi.ofIASTWithLla (↑d) \"gānēṣu viraḷā narāḥ\" = some 20924603 ↔\n    ↑d = 9"
+ },
+ {
+  "doc": "The line for 7½° in three Malayalam spellings: the *candrakkala* form produced from the\nDevanagari, the joiner form of older text, and the atomic chillu of modern text.",
+  "line": 69,
+  "module": "Yukti.Verses.SineTable",
+  "name": "Yukti.Verses.malayalam_chillu_spellings",
+  "type": "Yukti.Katapayadi.ofMalayalam \"ഹിമാദ്രിര്വേദഭാവനഃ\" = some 4484258 ∧\n  Yukti.Katapayadi.ofMalayalam \"ഹിമാദ്രിര്‍വേദഭാവനഃ\" = some 4484258 ∧\n    Yukti.Katapayadi.ofMalayalam \"ഹിമാദ്രിർവേദഭാവനഃ\" = some 4484258"
+ },
+ {
+  "doc": "The line for 15°, with a final `m` written as *candrakkala* `മ്` or as *anusvāra* `ം`.",
+  "line": 77,
+  "module": "Yukti.Verses.SineTable",
+  "name": "Yukti.Verses.malayalam_final_m",
+  "type": "Yukti.Katapayadi.ofMalayalam \"മധ്യമം വിദ്ധി ദോഹനമ്\" = some 8894515 ∧\n  Yukti.Katapayadi.ofMalayalam \"മധ്യമം വിദ്ധി ദോഹനം\" = some 8894515"
+ },
+ {
+  "doc": "*vidvān tunnabalaḥ kavīśanicayaḥ sarvārthaśīlasthiraḥ nirviddhāṅganarendraruṅ* gives the\nfive sine coefficients of `Yukti.Madhava.sineCoeffs`, smallest first.",
+  "line": 85,
+  "module": "Yukti.Verses.SineTable",
+  "name": "Yukti.Verses.sine_coeff_verse",
+  "type": "List.map (fun s => Option.map Yukti.Katapayadi.sexagesimal (Yukti.Katapayadi.ofIAST s)) Yukti.Verses.sineCoeffWords =\n  List.map some Yukti.Madhava.sineCoeffs.reverse"
+ },
+ {
+  "doc": "*stena strīpiśuna sugandhinaganud bhadrāṅgabhavyāsana mīnāṅgonarasiṃha unadhanakṛdbhureva*\ngives the six cosine coefficients of `Yukti.Madhava.cosineCoeffs`, smallest first.",
+  "line": 91,
+  "module": "Yukti.Verses.SineTable",
+  "name": "Yukti.Verses.cosine_coeff_verse",
+  "type": "List.map (fun s => Option.map Yukti.Katapayadi.sexagesimal (Yukti.Katapayadi.ofIAST s)) Yukti.Verses.cosineCoeffWords =\n  List.map some Yukti.Madhava.cosineCoeffs.reverse"
+ },
+ {
+  "doc": "**Step 2 (the similar triangles).** The sine of the small arc between the hypotenuses to `x`\nand to `y` is `(y − x) / (kₓ · k_y)`. With `y − x = 1/n` this is the *Yuktibhāṣā*'s\n`(1/n)/(kᵢ kᵢ₊₁)`.",
+  "line": 79,
+  "module": "Yukti.Yuktibhasa.Circle",
+  "name": "Yukti.Yuktibhasa.sin_arc_piece",
+  "type": "∀ (x y : ℝ), Real.sin (Real.arctan y - Real.arctan x) = (y - x) / (Yukti.Yuktibhasa.karna x * Yukti.Yuktibhasa.karna y)"
+ },
+ {
+  "doc": "A small arc is no longer than the piece of the tangent it stands on:\nfor `0 ≤ x ≤ y`, `arctan y − arctan x ≤ y − x`.",
+  "line": 90,
+  "module": "Yukti.Yuktibhasa.Circle",
+  "name": "Yukti.Yuktibhasa.arc_le_tangent_piece",
+  "type": "∀ {x y : ℝ}, 0 ≤ x → x ≤ y → Real.arctan y - Real.arctan x ≤ y - x"
+ },
+ {
+  "doc": "Since the hypotenuses grow, `1/k_y² ≤ 1/(kₓ k_y) ≤ 1/kₓ²` for `0 ≤ x ≤ y`.",
+  "line": 105,
+  "module": "Yukti.Yuktibhasa.Circle",
+  "name": "Yukti.Yuktibhasa.karna_bracket",
+  "type": "∀ {x y : ℝ},\n  0 ≤ x →\n    x ≤ y →\n      1 / (1 + y ^ 2) ≤ 1 / (Yukti.Yuktibhasa.karna x * Yukti.Yuktibhasa.karna y) ∧\n        1 / (Yukti.Yuktibhasa.karna x * Yukti.Yuktibhasa.karna y) ≤ 1 / (1 + x ^ 2)"
+ },
+ {
+  "doc": "**Step 3 (arc against half-chord).** For `0 ≤ x ≤ y`, the small arc `Δ = arctan y − arctan x`\nsatisfies `(y − x)/(1 + y²) ≤ Δ ≤ (y − x)/(1 + x²) + (y − x)³/6`.",
+  "line": 122,
+  "module": "Yukti.Yuktibhasa.Circle",
+  "name": "Yukti.Yuktibhasa.arc_piece_bounds",
+  "type": "∀ {x y : ℝ},\n  0 ≤ x →\n    x ≤ y →\n      (y - x) / (1 + y ^ 2) ≤ Real.arctan y - Real.arctan x ∧\n        Real.arctan y - Real.arctan x ≤ (y - x) / (1 + x ^ 2) + (y - x) ^ 3 / 6"
+ },
+ {
+  "doc": "**Step 1.** The eighth of the circle, `π/4`, is the sum of the `n` small arcs cut off by the\nhypotenuses to the marks `i/n`.",
+  "line": 155,
+  "module": "Yukti.Yuktibhasa.Circle",
+  "name": "Yukti.Yuktibhasa.quarter_arc_eq_sum",
+  "type": "∀ {n : ℕ}, 1 ≤ n → Real.pi / 4 = ∑ i ∈ Finset.range n, (Real.arctan ((↑i + 1) / ↑n) - Real.arctan (↑i / ↑n))"
+ },
+ {
+  "doc": "**Step 4.** For every `n ≥ 1`, `π/4` lies between the lower sum and the upper sum plus\n`1/(6n²)`: `L n ≤ π/4 ≤ U n + 1/(6n²)`.",
+  "line": 164,
+  "module": "Yukti.Yuktibhasa.Circle",
+  "name": "Yukti.Yuktibhasa.quarter_circle_bounds",
+  "type": "∀ {n : ℕ},\n  1 ≤ n → Yukti.Yuktibhasa.lowerSum n ≤ Real.pi / 4 ∧ Real.pi / 4 ≤ Yukti.Yuktibhasa.upperSum n + 1 / (6 * ↑n ^ 2)"
+ },
+ {
+  "doc": "The upper and lower sums differ by exactly `1/(2n)` (the sums telescope:\n`(1/n)(1/(1+0²) − 1/(1+1²))`).",
+  "line": 198,
+  "module": "Yukti.Yuktibhasa.Circle",
+  "name": "Yukti.Yuktibhasa.upperSum_sub_lowerSum",
+  "type": "∀ {n : ℕ}, 1 ≤ n → Yukti.Yuktibhasa.upperSum n - Yukti.Yuktibhasa.lowerSum n = 1 / (2 * ↑n)"
+ },
+ {
+  "doc": "For every `n ≥ 1`: `L n ≤ π/4 ≤ L n + 1/(2n) + 1/(6n²)`.",
+  "line": 211,
+  "module": "Yukti.Yuktibhasa.Circle",
+  "name": "Yukti.Yuktibhasa.quarter_circle_lowerSum",
+  "type": "∀ {n : ℕ},\n  1 ≤ n →\n    Yukti.Yuktibhasa.lowerSum n ≤ Real.pi / 4 ∧\n      Real.pi / 4 ≤ Yukti.Yuktibhasa.lowerSum n + 1 / (2 * ↑n) + 1 / (6 * ↑n ^ 2)"
+ },
+ {
+  "doc": "**Step 5.** `1/(1 + t²) = 1 − t² + t⁴ − ⋯ ± t²⁽ᵐ⁻¹⁾ + (−1)ᵐ t²ᵐ/(1 + t²)`, exactly, for every\n`m`.",
+  "line": 220,
+  "module": "Yukti.Yuktibhasa.Circle",
+  "name": "Yukti.Yuktibhasa.inv_one_add_sq_expand",
+  "type": "∀ (t : ℝ) (m : ℕ),\n  1 / (1 + t ^ 2) = ∑ k ∈ Finset.range m, (-1) ^ k * t ^ (2 * k) + (-1) ^ m * (t ^ (2 * m) / (1 + t ^ 2))"
+ },
+ {
+  "doc": "The lower sum, expanded: `L n = ∑_{k<m} (−1)ᵏ P k n + (−1)ᵐ ρ m n`.",
+  "line": 249,
+  "module": "Yukti.Yuktibhasa.Circle",
+  "name": "Yukti.Yuktibhasa.lowerSum_expand",
+  "type": "∀ (m n : ℕ),\n  Yukti.Yuktibhasa.lowerSum n =\n    ∑ k ∈ Finset.range m, (-1) ^ k * Yukti.Yuktibhasa.powerMean k n + (-1) ^ m * Yukti.Yuktibhasa.remainderSum m n"
+ },
+ {
+  "doc": "**Step 6.** For `n ≥ 1`, `1/(2k+1) ≤ P k n ≤ 1/(2k+1) + 1/n`.",
+  "line": 263,
+  "module": "Yukti.Yuktibhasa.Circle",
+  "name": "Yukti.Yuktibhasa.powerMean_bounds",
+  "type": "∀ (k : ℕ) {n : ℕ},\n  1 ≤ n → 1 / (2 * ↑k + 1) ≤ Yukti.Yuktibhasa.powerMean k n ∧ Yukti.Yuktibhasa.powerMean k n ≤ 1 / (2 * ↑k + 1) + 1 / ↑n"
+ },
+ {
+  "doc": "The remainder sum is between `0` and `P m n`.",
+  "line": 271,
+  "module": "Yukti.Yuktibhasa.Circle",
+  "name": "Yukti.Yuktibhasa.remainderSum_bounds",
+  "type": "∀ (m n : ℕ), 0 ≤ Yukti.Yuktibhasa.remainderSum m n ∧ Yukti.Yuktibhasa.remainderSum m n ≤ Yukti.Yuktibhasa.powerMean m n"
+ },
+ {
+  "doc": "**Jyeṣṭhadeva's argument with explicit error.** For every `m` and every number of divisions\n`n ≥ 1`:\n`−(m+1)/n ≤ (−1)ᵐ (π/4 − (1 − 1/3 + ⋯ ± 1/(2m−1))) ≤ 1/(2m+1) + (m+2)/n`.",
+  "line": 288,
+  "module": "Yukti.Yuktibhasa.Circle",
+  "name": "Yukti.Yuktibhasa.jyesthadeva_effective",
+  "type": "∀ (m : ℕ) {n : ℕ},\n  1 ≤ n →\n    -(↑m + 1) / ↑n ≤ (-1) ^ m * (Real.pi / 4 - Yukti.Yuktibhasa.madhavaSum m) ∧\n      (-1) ^ m * (Real.pi / 4 - Yukti.Yuktibhasa.madhavaSum m) ≤ 1 / (2 * ↑m + 1) + (↑m + 2) / ↑n"
+ },
+ {
+  "doc": "**Mādhava's remainder.** After `m` terms of `1 − 1/3 + 1/5 − ⋯`, what is left of `π/4`\nhas the sign of the next term, `(−1)ᵐ`, and is no bigger than it, `1/(2m+1)`:\n`0 ≤ (−1)ᵐ (π/4 − Sₘ) ≤ 1/(2m+1)`. Proved by Jyeṣṭhadeva's argument, letting the number of\ndivisions of the side grow without bound.",
+  "line": 351,
+  "module": "Yukti.Yuktibhasa.Circle",
+  "name": "Yukti.Yuktibhasa.madhava_remainder",
+  "type": "∀ (m : ℕ),\n  0 ≤ (-1) ^ m * (Real.pi / 4 - Yukti.Yuktibhasa.madhavaSum m) ∧\n    (-1) ^ m * (Real.pi / 4 - Yukti.Yuktibhasa.madhavaSum m) ≤ 1 / (2 * ↑m + 1)"
+ },
+ {
+  "doc": "**The error after `m` terms is at most `1/(2m+1)`:**\n`|π/4 − (1 − 1/3 + ⋯ ± 1/(2m−1))| ≤ 1/(2m+1)`.",
+  "line": 370,
+  "module": "Yukti.Yuktibhasa.Circle",
+  "name": "Yukti.Yuktibhasa.abs_pi_div_four_sub_madhavaSum_le",
+  "type": "∀ (m : ℕ), |Real.pi / 4 - Yukti.Yuktibhasa.madhavaSum m| ≤ 1 / (2 * ↑m + 1)"
+ },
+ {
+  "doc": "**Mādhava's series for `π/4`, by Jyeṣṭhadeva's proof.**\n`1 − 1/3 + 1/5 − 1/7 + ⋯ = π/4`: the partial sums tend to `π/4`.\nThis is proved here from the geometry of the circle and sums of powers, without Mathlib's\n`Real.tendsto_sum_pi_div_four` (its statement is identical; see the `example` below).",
+  "line": 380,
+  "module": "Yukti.Yuktibhasa.Circle",
+  "name": "Yukti.Yuktibhasa.madhava_leibniz_jyesthadeva",
+  "type": "Filter.Tendsto (fun m => ∑ k ∈ Finset.range m, (-1) ^ k / (2 * ↑k + 1)) Filter.atTop (nhds (Real.pi / 4))"
+ },
+ {
+  "doc": "The key comparison, one step at a time: for `a ≥ 0`,\n`(k+1)·aᵏ ≤ (a+1)ᵏ⁺¹ − aᵏ⁺¹ ≤ (k+1)·(a+1)ᵏ`.",
+  "line": 49,
+  "module": "Yukti.Yuktibhasa.Sankalita",
+  "name": "Yukti.Yuktibhasa.pow_succ_sub_pow_bounds",
+  "type": "∀ {a : ℝ},\n  0 ≤ a →\n    ∀ (k : ℕ),\n      (↑k + 1) * a ^ k ≤ (a + 1) ^ (k + 1) - a ^ (k + 1) ∧ (a + 1) ^ (k + 1) - a ^ (k + 1) ≤ (↑k + 1) * (a + 1) ^ k"
+ },
+ {
+  "doc": "**Saṅkalita, lower bound.** For every `n` and `k`,\n`nᵏ⁺¹ / (k+1) ≤ 1ᵏ + 2ᵏ + ⋯ + nᵏ`.",
+  "line": 77,
+  "module": "Yukti.Yuktibhasa.Sankalita",
+  "name": "Yukti.Yuktibhasa.sankalita_lower",
+  "type": "∀ (k n : ℕ), ↑n ^ (k + 1) / (↑k + 1) ≤ Yukti.Yuktibhasa.sankalita k n"
+ },
+ {
+  "doc": "**Saṅkalita, upper bound.** For every `n` and `k`,\n`1ᵏ + 2ᵏ + ⋯ + nᵏ ≤ nᵏ⁺¹ / (k+1) + nᵏ`.",
+  "line": 89,
+  "module": "Yukti.Yuktibhasa.Sankalita",
+  "name": "Yukti.Yuktibhasa.sankalita_upper",
+  "type": "∀ (k n : ℕ), Yukti.Yuktibhasa.sankalita k n ≤ ↑n ^ (k + 1) / (↑k + 1) + ↑n ^ k"
+ },
+ {
+  "doc": "For `n ≥ 1`, the ratio `(1ᵏ + 2ᵏ + ⋯ + nᵏ) / nᵏ⁺¹` lies between `1/(k+1)` and\n`1/(k+1) + 1/n`.",
+  "line": 109,
+  "module": "Yukti.Yuktibhasa.Sankalita",
+  "name": "Yukti.Yuktibhasa.sankalita_div_bounds",
+  "type": "∀ (k : ℕ) {n : ℕ},\n  1 ≤ n →\n    1 / (↑k + 1) ≤ Yukti.Yuktibhasa.sankalita k n / ↑n ^ (k + 1) ∧\n      Yukti.Yuktibhasa.sankalita k n / ↑n ^ (k + 1) ≤ 1 / (↑k + 1) + 1 / ↑n"
+ },
+ {
+  "doc": "**Saṅkalita, in the limit.** `(1ᵏ + 2ᵏ + ⋯ + nᵏ) / nᵏ⁺¹ → 1/(k+1)` as `n → ∞`.\nThis is the fact the *Yuktibhāṣā* uses to turn sums of powers into the fractions\n`1, 1/3, 1/5, …`.",
+  "line": 128,
+  "module": "Yukti.Yuktibhasa.Sankalita",
+  "name": "Yukti.Yuktibhasa.tendsto_sankalita",
+  "type": "∀ (k : ℕ), Filter.Tendsto (fun n => Yukti.Yuktibhasa.sankalita k n / ↑n ^ (k + 1)) Filter.atTop (nhds (1 / (↑k + 1)))"
+ },
+ {
+  "doc": "**Repeated summation is a binomial coefficient.** Summing `r` times gives\n`(n + r).choose (r + 1)`, i.e. `n (n+1) ⋯ (n+r) / (r+1)!`.",
+  "line": 152,
+  "module": "Yukti.Yuktibhasa.Sankalita",
+  "name": "Yukti.Yuktibhasa.varaSankalita_eq_choose",
+  "type": "∀ (r n : ℕ), Yukti.Yuktibhasa.varaSankalita r n = (n + r).choose (r + 1)"
+ },
+ {
+  "doc": "**Repeated summation, in the limit.** `varaSankalita r n / nʳ⁺¹ → 1/(r+1)!`:\nsumming `r` times behaves like `nʳ⁺¹/(r+1)!` for large `n`.",
+  "line": 169,
+  "module": "Yukti.Yuktibhasa.Sankalita",
+  "name": "Yukti.Yuktibhasa.tendsto_varaSankalita",
+  "type": "∀ (r : ℕ),\n  Filter.Tendsto (fun n => ↑(Yukti.Yuktibhasa.varaSankalita r n) / ↑n ^ (r + 1)) Filter.atTop\n    (nhds (1 / ↑(r + 1).factorial))"
+ },
+ {
+  "doc": "`cos h = 1 − (chord of h)²/2`.",
+  "line": 71,
+  "module": "Yukti.Yuktibhasa.Sine",
+  "name": "Yukti.Yuktibhasa.cos_eq_one_sub_chordSq",
+  "type": "∀ (h : ℝ), Real.cos h = 1 - Yukti.Yuktibhasa.chordSq h / 2"
+ },
+ {
+  "doc": "**Step 2: second differences of sines are proportional to the sines.**\n`sin(x + h) − 2 sin x + sin(x − h) = −(2 sin(h/2))² · sin x`.",
+  "line": 80,
+  "module": "Yukti.Yuktibhasa.Sine",
+  "name": "Yukti.Yuktibhasa.second_difference",
+  "type": "∀ (x h : ℝ), Real.sin (x + h) - 2 * Real.sin x + Real.sin (x - h) = -Yukti.Yuktibhasa.chordSq h * Real.sin x"
+ },
+ {
+  "doc": "The same for the cosines (*koṭijyā*).",
+  "line": 86,
+  "module": "Yukti.Yuktibhasa.Sine",
+  "name": "Yukti.Yuktibhasa.second_difference_cos",
+  "type": "∀ (x h : ℝ), Real.cos (x + h) - 2 * Real.cos x + Real.cos (x - h) = -Yukti.Yuktibhasa.chordSq h * Real.cos x"
+ },
+ {
+  "doc": "Step 2 at the `k`-th division point: `sin((k+1)h) − 2 sin(kh) + sin((k−1)h)` is\n`−(2 sin(h/2))² sin(kh)`.",
+  "line": 91,
+  "module": "Yukti.Yuktibhasa.Sine",
+  "name": "Yukti.Yuktibhasa.second_difference_nat",
+  "type": "∀ (k : ℕ) (h : ℝ),\n  Real.sin ((↑k + 1) * h) - 2 * Real.sin (↑k * h) + Real.sin ((↑k - 1) * h) =\n    -Yukti.Yuktibhasa.chordSq h * Real.sin (↑k * h)"
+ },
+ {
+  "doc": "**Step 3a: the first summation.** The sine-difference after `N` pieces is the first\nsine-difference less the chord-square times the sum of the sines so far.",
+  "line": 99,
+  "module": "Yukti.Yuktibhasa.Sine",
+  "name": "Yukti.Yuktibhasa.first_summation",
+  "type": "∀ (h : ℝ) (N : ℕ),\n  Real.sin (↑(N + 1) * h) - Real.sin (↑N * h) =\n    Real.sin h - Yukti.Yuktibhasa.chordSq h * ∑ k ∈ Finset.range (N + 1), Real.sin (↑k * h)"
+ },
+ {
+  "doc": "**Step 3b: repeated summation (*vāra-saṅkalita*).** For every `N`, exactly:\n`sin(Nh) = N sin h − (2 sin(h/2))² · ∑_{k<N} (N − k) sin(kh)`.",
+  "line": 115,
+  "module": "Yukti.Yuktibhasa.Sine",
+  "name": "Yukti.Yuktibhasa.repeated_summation",
+  "type": "∀ (h : ℝ) (N : ℕ),\n  Real.sin (↑N * h) = ↑N * Real.sin h - Yukti.Yuktibhasa.chordSq h * ∑ k ∈ Finset.range N, (↑N - ↑k) * Real.sin (↑k * h)"
+ },
+ {
+  "doc": "Many small arcs and their sines: `n · sin(a/n) → a`.",
+  "line": 137,
+  "module": "Yukti.Yuktibhasa.Sine",
+  "name": "Yukti.Yuktibhasa.tendsto_nat_mul_sin_div",
+  "type": "∀ (a : ℝ), Filter.Tendsto (fun n => ↑n * Real.sin (a / ↑n)) Filter.atTop (nhds a)"
+ },
+ {
+  "doc": "`n² · (2 sin(s/(2n)))² → s²`.",
+  "line": 156,
+  "module": "Yukti.Yuktibhasa.Sine",
+  "name": "Yukti.Yuktibhasa.tendsto_chordSq",
+  "type": "∀ (s : ℝ), Filter.Tendsto (fun n => ↑n ^ 2 * Yukti.Yuktibhasa.chordSq (s / ↑n)) Filter.atTop (nhds (s ^ 2))"
+ },
+ {
+  "doc": "Sums of powers from `0`: `(0ᵠ + 1ᵠ + ⋯ + (n−1)ᵠ)/nᵠ⁺¹ → 1/(q+1)`, from the *saṅkalita*.",
+  "line": 167,
+  "module": "Yukti.Yuktibhasa.Sine",
+  "name": "Yukti.Yuktibhasa.tendsto_powSum",
+  "type": "∀ (q : ℕ), Filter.Tendsto (fun n => (∑ k ∈ Finset.range n, ↑k ^ q) / ↑n ^ (q + 1)) Filter.atTop (nhds (1 / (↑q + 1)))"
+ },
+ {
+  "doc": "`(∑_{k<n} (n − k) kᵖ) / nᵖ⁺² → 1/((p+1)(p+2))`: the doubly-summed powers.",
+  "line": 198,
+  "module": "Yukti.Yuktibhasa.Sine",
+  "name": "Yukti.Yuktibhasa.tendsto_weightedPowSum",
+  "type": "∀ (p : ℕ),\n  Filter.Tendsto (fun n => (∑ k ∈ Finset.range n, (↑n - ↑k) * ↑k ^ p) / ↑n ^ (p + 2)) Filter.atTop\n    (nhds (1 / ((↑p + 1) * (↑p + 2))))"
+ },
+ {
+  "doc": "**Step 4: one substitution, in the limit.** Putting `(kh)ᵖ` for the sines in the correction\nof step 3: `(2 sin(h/2))² · ∑_{k<n} (n − k)(kh)ᵖ → s^(p+2)/((p+1)(p+2))` as `n → ∞`, `h = s/n`.",
+  "line": 218,
+  "module": "Yukti.Yuktibhasa.Sine",
+  "name": "Yukti.Yuktibhasa.tendsto_repeated_sum_pow",
+  "type": "∀ (s : ℝ) (p : ℕ),\n  Filter.Tendsto (fun n => Yukti.Yuktibhasa.chordSq (s / ↑n) * ∑ k ∈ Finset.range n, (↑n - ↑k) * (↑k * (s / ↑n)) ^ p)\n    Filter.atTop (nhds (s ^ (p + 2) / ((↑p + 1) * (↑p + 2))))"
+ },
+ {
+  "doc": "**The arc is longer than its sine**: `sin u ≤ u` for `u ≥ 0`. (By monotonicity of\n`u − sin u`, whose derivative `1 − cos u` is never negative.)",
+  "line": 258,
+  "module": "Yukti.Yuktibhasa.Sine",
+  "name": "Yukti.Yuktibhasa.sin_le_arc",
+  "type": "∀ {u : ℝ}, 0 ≤ u → Real.sin u ≤ u"
+ },
+ {
+  "doc": "Push an inner sum outward: an algebraic rearrangement used in the step.",
+  "line": 285,
+  "module": "Yukti.Yuktibhasa.Sine",
+  "name": "Yukti.Yuktibhasa.swap_sums",
+  "type": "∀ (c e : ℝ) (w x a : ℕ → ℝ) (m n : ℕ) (p : ℕ → ℕ),\n  c * ∑ k ∈ Finset.range n, w k * (e * ∑ j ∈ Finset.range m, a j * x k ^ p j) =\n    e * ∑ j ∈ Finset.range m, a j * (c * ∑ k ∈ Finset.range n, w k * x k ^ p j)"
+ },
+ {
+  "doc": "**Step 5: one more substitution.** If the sine lies on one side of the `m`-term partial\nsum everywhere on `[0, ∞)`, then, through the repeated summation of step 3, it lies on the other\nside of the `(m+1)`-term partial sum.",
+  "line": 293,
+  "module": "Yukti.Yuktibhasa.Sine",
+  "name": "Yukti.Yuktibhasa.sineBracket_succ",
+  "type": "∀ {m : ℕ}, Yukti.Yuktibhasa.SineBracket m → Yukti.Yuktibhasa.SineBracket (m + 1)"
+ },
+ {
+  "doc": "The pattern holds for every number of terms `m ≥ 1`.",
+  "line": 373,
+  "module": "Yukti.Yuktibhasa.Sine",
+  "name": "Yukti.Yuktibhasa.sineBracket",
+  "type": "∀ (m : ℕ), 1 ≤ m → Yukti.Yuktibhasa.SineBracket m"
+ },
+ {
+  "doc": "**Mādhava's pattern.** For `u ≥ 0`, the partial sums of `u − u³/3! + u⁵/5! − ⋯` with an\neven number of terms lie below `sin u`, and those with an odd number of terms above it.",
+  "line": 382,
+  "module": "Yukti.Yuktibhasa.Sine",
+  "name": "Yukti.Yuktibhasa.madhava_sine_bracket",
+  "type": "∀ (i : ℕ) {u : ℝ},\n  0 ≤ u →\n    Yukti.Yuktibhasa.sinePartial (2 * i + 2) u ≤ Real.sin u ∧ Real.sin u ≤ Yukti.Yuktibhasa.sinePartial (2 * i + 1) u"
+ },
+ {
+  "doc": "The first two: for `u ≥ 0`, `u − u³/6 ≤ sin u ≤ u`.",
+  "line": 392,
+  "module": "Yukti.Yuktibhasa.Sine",
+  "name": "Yukti.Yuktibhasa.jya_first_bounds",
+  "type": "∀ {u : ℝ}, 0 ≤ u → u - u ^ 3 / 6 ≤ Real.sin u ∧ Real.sin u ≤ u"
+ },
+ {
+  "doc": "**The error after `m` terms is at most the next term**: for `u ≥ 0` and `m ≥ 1`,\n`|sin u − (u − u³/3! + ⋯)| ≤ u^(2m+1)/(2m+1)!`.",
+  "line": 404,
+  "module": "Yukti.Yuktibhasa.Sine",
+  "name": "Yukti.Yuktibhasa.sine_error",
+  "type": "∀ (m : ℕ),\n  1 ≤ m → ∀ {u : ℝ}, 0 ≤ u → |Real.sin u - Yukti.Yuktibhasa.sinePartial m u| ≤ u ^ (2 * m + 1) / ↑(2 * m + 1).factorial"
+ },
+ {
+  "doc": "The partial sums tend to the sine, for every real `u`.",
+  "line": 436,
+  "module": "Yukti.Yuktibhasa.Sine",
+  "name": "Yukti.Yuktibhasa.tendsto_sinePartial",
+  "type": "∀ (u : ℝ), Filter.Tendsto (fun m => Yukti.Yuktibhasa.sinePartial m u) Filter.atTop (nhds (Real.sin u))"
+ },
+ {
+  "doc": "**Mādhava's sine series, by the *Yuktibhāṣā*'s argument.** For every real `s`,\n`s − s³/3! + s⁵/5! − ⋯` sums to `sin s`. Proved by second differences and repeated summation,\nwithout Mathlib's own sine series.",
+  "line": 444,
+  "module": "Yukti.Yuktibhasa.Sine",
+  "name": "Yukti.Yuktibhasa.madhava_sine_yuktibhasa",
+  "type": "∀ (s : ℝ), HasSum (fun n => (-1) ^ n * s ^ (2 * n + 1) / ↑(2 * n + 1).factorial) (Real.sin s)"
+ },
+ {
+  "doc": "**In Mādhava's own terms**: for a circle of radius `R`, the sine (*jyā*) of an arc `s` is\n`s − s³/(3! R²) + s⁵/(5! R⁴) − ⋯`.",
+  "line": 461,
+  "module": "Yukti.Yuktibhasa.Sine",
+  "name": "Yukti.Yuktibhasa.madhava_jya",
+  "type": "∀ {R : ℝ},\n  R ≠ 0 →\n    ∀ (s : ℝ),\n      HasSum (fun n => (-1) ^ n * s ^ (2 * n + 1) / (↑(2 * n + 1).factorial * R ^ (2 * n))) (R * Real.sin (s / R))"
+ }
+]

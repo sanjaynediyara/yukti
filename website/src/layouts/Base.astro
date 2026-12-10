@@ -1,0 +1,39 @@
+---
+import "../styles/global.css";
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const links = [
+  ["/pi-series", "π series"], ["/sine-series", "Sine series"], ["/corrections", "Corrections"],
+  ["/sine-table", "Sine table"], ["/pi-in-verse", "π in verse"], ["/paramesvara", "Parameśvara"],
+  ["/decoder", "Decoder"], ["/library", "Library"], ["/about", "About"],
+];
+const full = title === "Yukti" ? "Yukti: the Kerala school of mathematics in Lean" : `${title} · Yukti`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Noto+Sans:wght@400;600;700&family=Noto+Serif+Malayalam:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <nav class="top" aria-label="Site"><div class="wrap">
+      <a class="brand" href="/">Yukti <span class="ml">യുക്തി</span></a>
+      {links.map(([href, label]) => <a class="l" href={href} aria-current={path === href ? "page" : undefined}>{label}</a>)}
+    </div></nav>
+    <main><slot /></main>
+    <footer class="band"><div class="wrap">
+      <p>Yukti puts the Kerala school of mathematics in Lean 4: its verses read by machine, its numbers checked, its proofs re-proved. Every claim on this site is a theorem in the library. Inspired by <a href="https://github.com/Kuberwastaken/leanvidhan">Leanvidhan</a>.</p>
+      <p>Code and proofs under Apache 2.0. The verses are centuries old and belong to everyone. Not reviewed by a historian of mathematics; corrections welcome.</p>
+    </div></footer>
+  </body>
+</html>

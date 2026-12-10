@@ -1,0 +1,18 @@
+{
+  "name": "yukti",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "data": "cd .. && python3 tools/export_site_data.py",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "deploy": "astro build && cf deploy ./dist"
+  },
+  "dependencies": {
+    "astro": "^7.5.0"
+  },
+  "devDependencies": {
+    "cf": "^1.1.0"
+  }
+}

@@ -1,0 +1,45 @@
+---
+import Base from "../layouts/Base.astro";
+import Theorems from "../components/Theorems.astro";
+---
+<Base title="Parameśvara's rule" description="Parameśvara's 15th-century formula for the radius of a circle through four points, from the sides alone, proved in Lean 4 for any cyclic quadrilateral, with Ptolemy's theorem and Brahmagupta's area formula.">
+  <header class="band"><div class="wrap">
+    <span class="kicker">Vaṭaśśēri Parameśvaran of Ālattūr, c. 1430</span>
+    <h1>The circumradius, 350 years before L'Huilier</h1>
+    <p class="lede">Given only the four sides of a quadrilateral drawn in a circle, Parameśvara gave the circle's radius: <b>R = ¼ √((ab+cd)(ac+bd)(ad+bc) / ((s−a)(s−b)(s−c)(s−d)))</b>, with s half the perimeter. Europe credits the rule to Simon L'Huilier, in 1782.</p>
+  </div></header>
+  <section class="band" style="padding-top:0"><div class="wrap two">
+    <div>
+      <h2>Drag the corners</h2>
+      <p>The sides change, and the radius computed from them alone does not: it is always the radius of the circle.</p>
+      <p>Lean proves the rule for any four points on a circle, taken in order, with the sides measured as distances and the area by the shoelace formula. It proves on the way what the rule is built from: <b>Ptolemy's theorem</b> pq = ac + bd for the diagonals, the rule for each diagonal from the four sides, p²(ab + cd) = (ac + bd)(ad + bc), and <b>Brahmagupta's formula</b> for the area, K² = (s−a)(s−b)(s−c)(s−d).</p>
+      <p>Parameśvara was Mādhava's student, lived at Ālattūr on the Nila, and kept records of eclipses for half a century; his son Dāmodara taught Nīlakaṇṭha. His priority for the rule was shown by R. C. Gupta in 1977.</p>
+    </div>
+    <div>
+      <div class="fig" id="quad" style="min-height:340px;touch-action:none" role="img" aria-label="A quadrilateral inscribed in a circle; its corners can be dragged around the circle"></div>
+      <div class="nums" id="quadnums"></div>
+    </div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <Theorems names={["chord", "arcs_sum", "a_eq", "ptolemy", "diagonal_p", "diagonal_q", "K_eq", "brahmagupta", "s_sub_pos", "paramesvara", "paramesvara_radius", "four_area_radius"]} />
+  </div></section>
+</Base>
+<script>
+  import { $, mount, cyclicQuad } from "../lib/figures.js";
+  const th = [3.5, 4.9, 0.35, 1.9];
+  let drag = -1;
+  const box = $("quad")!;
+  const draw = mount("quad", (b, W, H) => {
+    const r = cyclicQuad(b, W, H, th);
+    $("quadnums")!.innerHTML = `<span>sides a, b, c, d</span><span>${[r.a, r.b, r.c, r.d].map((x) => x.toFixed(3)).join(", ")}</span><span>Parameśvara's R, from the sides</span><span>${r.R.toFixed(9)}</span><span>true radius</span><span>1.000000000</span><span>Ptolemy: pq − (ac + bd)</span><span>${(r.p * r.q - (r.a * r.c + r.b * r.d)).toExponential(1)}</span><span>Brahmagupta's area</span><span>${r.brahma.toFixed(6)}</span><span>shoelace area</span><span>${r.shoelace.toFixed(6)}</span>`;
+  });
+  const norm = (x: number) => ((x % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+  box.addEventListener("pointerdown", (e) => { const q = (e.target as Element).closest<SVGElement>("[data-q]"); if (!q) return; drag = +q.dataset.q!; box.setPointerCapture(e.pointerId); e.preventDefault(); });
+  box.addEventListener("pointermove", (e) => {
+    if (drag < 0) return;
+    const rc = box.getBoundingClientRect(), t = Math.atan2(-(e.clientY - rc.top - rc.height / 2), e.clientX - rc.left - rc.width / 2);
+    const prev = th[(drag + 3) % 4], next = th[(drag + 1) % 4], span = norm(next - prev), off = norm(t - prev);
+    if (off > 0.08 && off < span - 0.08) { th[drag] = norm(t); draw(); }
+  });
+  ["pointerup", "pointercancel"].forEach((ev) => box.addEventListener(ev, () => { drag = -1; }));
+</script>
