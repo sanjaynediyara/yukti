@@ -20,3 +20,4 @@ import Yukti.Paramesvara
 import Yukti.Yuktibhasa.Sine
 import Yukti.Madhava.Sthaulya
 import Yukti.Tantrasangraha.Arcsin
+import Yukti.Verses.Lines

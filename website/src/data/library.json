@@ -1449,6 +1449,447 @@
   "type": "Yukti.Verses.melakarta Yukti.Katapayadi.Rule.last \"siṃhendramadhyamam\" = some 87 ∧\n  Yukti.Verses.melakarta Yukti.Katapayadi.Rule.first \"siṃhendramadhyamam\" = some 87"
  },
  {
+  "doc": "Line 1 of Mādhava's sine table, *śrēṣṭhaṁ nāma variṣṭhānāṁ*, reads `2245022`: 224′ 50″ 22‴, the R-sine of 3.75°.",
+  "line": 15,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.sine_line_01",
+  "type": "Yukti.Katapayadi.ofMalayalam \"ശ്രേഷ്ഠം നാമ വരിഷ്ഠാനാം\" = some 2245022"
+ },
+ {
+  "doc": "Line 2 of Mādhava's sine table, *himādrirvēdabhāvanaḥ*, reads `4484258`: 448′ 42″ 58‴, the R-sine of 7.5°.",
+  "line": 19,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.sine_line_02",
+  "type": "Yukti.Katapayadi.ofMalayalam \"ഹിമാദ്രിർവേദഭാവനഃ\" = some 4484258"
+ },
+ {
+  "doc": "Line 3 of Mādhava's sine table, *tapanō bhānusūktajñō*, reads `6704016`: 670′ 40″ 16‴, the R-sine of 11.25°.",
+  "line": 23,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.sine_line_03",
+  "type": "Yukti.Katapayadi.ofMalayalam \"തപനോ ഭാനുസൂക്തജ്ഞോ\" = some 6704016"
+ },
+ {
+  "doc": "Line 4 of Mādhava's sine table, *madhyamaṁ viddhi dōhanam*, reads `8894515`: 889′ 45″ 15‴, the R-sine of 15°.",
+  "line": 27,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.sine_line_04",
+  "type": "Yukti.Katapayadi.ofMalayalam \"മധ്യമം വിദ്ധി ദോഹനം\" = some 8894515"
+ },
+ {
+  "doc": "Line 5 of Mādhava's sine table, *dhigājyō nāśanaṁ kaṣṭaṁ*, reads `11050139`: 1105′ 01″ 39‴, the R-sine of 18.75°.",
+  "line": 31,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.sine_line_05",
+  "type": "Yukti.Katapayadi.ofMalayalam \"ധിഗാജ്യോ നാശനം കഷ്ടം\" = some 11050139"
+ },
+ {
+  "doc": "Line 6 of Mādhava's sine table, *channabhōgāśayāmbikā*, reads `13153407`: 1315′ 34″ 07‴, the R-sine of 22.5°.",
+  "line": 35,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.sine_line_06",
+  "type": "Yukti.Katapayadi.ofMalayalam \"ഛന്നഭോഗാശയാംബികാ\" = some 13153407"
+ },
+ {
+  "doc": "Line 7 of Mādhava's sine table, *mr̥gāhārō narēśōyaṁ*, reads `15202835`: 1520′ 28″ 35‴, the R-sine of 26.25°.",
+  "line": 39,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.sine_line_07",
+  "type": "Yukti.Katapayadi.ofMalayalam \"മൃഗാഹാരോ നരേശോയം\" = some 15202835"
+ },
+ {
+  "doc": "Line 8 of Mādhava's sine table, *vīrō raṇajayōtsukaḥ*, reads `17185224`: 1718′ 52″ 24‴, the R-sine of 30°.",
+  "line": 43,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.sine_line_08",
+  "type": "Yukti.Katapayadi.ofMalayalam \"വീരോ രണജയോത്സുകഃ\" = some 17185224"
+ },
+ {
+  "doc": "Line 9 of Mādhava's sine table, *mūlaṁ viśuddhaṁ nāḷasya*, reads `19095435`: 1909′ 54″ 35‴, the R-sine of 33.75°.",
+  "line": 47,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.sine_line_09",
+  "type": "Yukti.Katapayadi.ofMalayalam \"മൂലം വിശുദ്ധം നാളസ്യ\" = some 19095435"
+ },
+ {
+  "doc": "Line 10 of Mādhava's sine table, *gānēṣu viraḷā narāḥ*, reads `20924603`: 2092′ 46″ 03‴, the R-sine of 37.5°.",
+  "line": 51,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.sine_line_10",
+  "type": "Yukti.Katapayadi.ofMalayalam \"ഗാനേഷു വിരളാ നരാഃ\" = some 20924603"
+ },
+ {
+  "doc": "Line 11 of Mādhava's sine table, *aśuddhiguptā cōraśrīḥ*, reads `22663950`: 2266′ 39″ 50‴, the R-sine of 41.25°.",
+  "line": 55,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.sine_line_11",
+  "type": "Yukti.Katapayadi.ofMalayalam \"അശുദ്ധിഗുപ്താ ചോരശ്രീഃ\" = some 22663950"
+ },
+ {
+  "doc": "Line 12 of Mādhava's sine table, *śaṅkukarṇō nagēśvaraḥ*, reads `24305115`: 2430′ 51″ 15‴, the R-sine of 45°.",
+  "line": 59,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.sine_line_12",
+  "type": "Yukti.Katapayadi.ofMalayalam \"ശങ്കുകർണോ നഗേശ്വരഃ\" = some 24305115"
+ },
+ {
+  "doc": "Line 13 of Mādhava's sine table, *tanujō garbhajō mitraṁ*, reads `25843806`: 2584′ 38″ 06‴, the R-sine of 48.75°.",
+  "line": 63,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.sine_line_13",
+  "type": "Yukti.Katapayadi.ofMalayalam \"തനുജോ ഗർഭജോ മിത്രം\" = some 25843806"
+ },
+ {
+  "doc": "Line 14 of Mādhava's sine table, *śrīmānatra sukhī sakhē*, reads `27272052`: 2727′ 20″ 52‴, the R-sine of 52.5°.",
+  "line": 67,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.sine_line_14",
+  "type": "Yukti.Katapayadi.ofMalayalam \"ശ്രീമാനത്ര സുഖീ സഖേ\" = some 27272052"
+ },
+ {
+  "doc": "Line 15 of Mādhava's sine table, *śaśī rātrau himāhārau*, reads `28582255`: 2858′ 22″ 55‴, the R-sine of 56.25°.",
+  "line": 71,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.sine_line_15",
+  "type": "Yukti.Katapayadi.ofMalayalam \"ശശീ രാത്രൗ ഹിമാഹാരൗ\" = some 28582255"
+ },
+ {
+  "doc": "Line 16 of Mādhava's sine table, *vēgajñaḥ pathi sindhuraḥ*, reads `29771034`: 2977′ 10″ 34‴, the R-sine of 60°.",
+  "line": 75,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.sine_line_16",
+  "type": "Yukti.Katapayadi.ofMalayalam \"വേഗജ്ഞഃ പഥി സിന്ധുരഃ\" = some 29771034"
+ },
+ {
+  "doc": "Line 17 of Mādhava's sine table, *chāyā layō gajō nīlō*, reads `30831317`: 3083′ 13″ 17‴, the R-sine of 63.75°.",
+  "line": 79,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.sine_line_17",
+  "type": "Yukti.Katapayadi.ofMalayalam \"ഛായാ ലയോ ഗജോ നീലോ\" = some 30831317"
+ },
+ {
+  "doc": "Line 18 of Mādhava's sine table, *nirmalō nāsti satkulē*, reads `31760350`: 3176′ 03″ 50‴, the R-sine of 67.5°.",
+  "line": 83,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.sine_line_18",
+  "type": "Yukti.Katapayadi.ofMalayalam \"നിർമലോ നാസ്തി സത്കുലേ\" = some 31760350"
+ },
+ {
+  "doc": "Line 19 of Mādhava's sine table, *rātrau darpaṇamabhrāṅgaṁ*, reads `32551822`: 3255′ 18″ 22‴, the R-sine of 71.25°.",
+  "line": 87,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.sine_line_19",
+  "type": "Yukti.Katapayadi.ofMalayalam \"രാത്രൗ ദർപണമഭ്രാംഗം\" = some 32551822"
+ },
+ {
+  "doc": "Line 20 of Mādhava's sine table, *nāgastuṅganakhō balī*, reads `33203630`: 3320′ 36″ 30‴, the R-sine of 75°.",
+  "line": 91,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.sine_line_20",
+  "type": "Yukti.Katapayadi.ofMalayalam \"നാഗസ്തുംഗനഖോ ബലീ\" = some 33203630"
+ },
+ {
+  "doc": "Line 21 of Mādhava's sine table, *dhīrō yuvā kathālōlaḥ*, reads `33714129`: 3371′ 41″ 29‴, the R-sine of 78.75°.",
+  "line": 95,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.sine_line_21",
+  "type": "Yukti.Katapayadi.ofMalayalam \"ധീരോ യുവാ കഥാലോലഃ\" = some 33714129"
+ },
+ {
+  "doc": "Line 22 of Mādhava's sine table, *pūjyō nārījanairbhagaḥ*, reads `34082011`: 3408′ 20″ 11‴, the R-sine of 82.5°.",
+  "line": 99,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.sine_line_22",
+  "type": "Yukti.Katapayadi.ofMalayalam \"പൂജ്യോ നാരീജനൈർഭഗഃ\" = some 34082011"
+ },
+ {
+  "doc": "Line 23 of Mādhava's sine table, *kanyāgārē nāgavallī*, reads `34302311`: 3430′ 23″ 11‴, the R-sine of 86.25°.",
+  "line": 103,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.sine_line_23",
+  "type": "Yukti.Katapayadi.ofMalayalam \"കന്യാഗാരേ നാഗവല്ലീ\" = some 34302311"
+ },
+ {
+  "doc": "Line 24 of Mādhava's sine table, *dēvō viśvasthalī bhr̥guḥ*, reads `34374448`: 3437′ 44″ 48‴, the R-sine of 90°.",
+  "line": 107,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.sine_line_24",
+  "type": "Yukti.Katapayadi.ofMalayalam \"ദേവോ വിശ്വസ്ഥലീ ഭൃഗുഃ\" = some 34374448"
+ },
+ {
+  "doc": "Entry 1 of the *Laghuvivṛti*'s arcsine table, *lavaṇaṃ nindyaṃ*, reads `10543`: 105′ 43″, the sine of the arc that exceeds it by 1″.",
+  "line": 111,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.arcsin_line_01",
+  "type": "Yukti.Katapayadi.ofMalayalam \"ലവണം നിന്ദ്യം\" = some 10543"
+ },
+ {
+  "doc": "Entry 2 of the *Laghuvivṛti*'s arcsine table, *kapilā gopī*, reads `13311`: 133′ 11″, the sine of the arc that exceeds it by 2″.",
+  "line": 115,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.arcsin_line_02",
+  "type": "Yukti.Katapayadi.ofMalayalam \"കപിലാ ഗോപീ\" = some 13311"
+ },
+ {
+  "doc": "Entry 3 of the *Laghuvivṛti*'s arcsine table, *cararāśaya*, reads `15226`: 152′ 26″, the sine of the arc that exceeds it by 3″.",
+  "line": 119,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.arcsin_line_03",
+  "type": "Yukti.Katapayadi.ofMalayalam \"ചരരാശയ\" = some 15226"
+ },
+ {
+  "doc": "Entry 4 of the *Laghuvivṛti*'s arcsine table, *stavārthitayā*, reads `16746`: 167′ 46″, the sine of the arc that exceeds it by 4″.",
+  "line": 123,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.arcsin_line_04",
+  "type": "Yukti.Katapayadi.ofMalayalam \"സ്തവാർഥിതയാ\" = some 16746"
+ },
+ {
+  "doc": "Entry 5 of the *Laghuvivṛti*'s arcsine table, *laghunoddiṣṭo*, reads `18043`: 180′ 43″, the sine of the arc that exceeds it by 5″.",
+  "line": 127,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.arcsin_line_05",
+  "type": "Yukti.Katapayadi.ofMalayalam \"ലഘുനോദ്ദിഷ്ടോ\" = some 18043"
+ },
+ {
+  "doc": "Entry 6 of the *Laghuvivṛti*'s arcsine table, *rājñaḥ praḷayo*, reads `19202`: 192′ 02″, the sine of the arc that exceeds it by 6″.",
+  "line": 131,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.arcsin_line_06",
+  "type": "Yukti.Katapayadi.ofMalayalam \"രാജ്ഞഃ പ്രളയോ\" = some 19202"
+ },
+ {
+  "doc": "Entry 7 of the *Laghuvivṛti*'s arcsine table, *dhāmnāṃ trinetra*, reads `20209`: 202′ 09″, the sine of the arc that exceeds it by 7″.",
+  "line": 135,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.arcsin_line_07",
+  "type": "Yukti.Katapayadi.ofMalayalam \"ധാമ്നാം ത്രിനേത്ര\" = some 20209"
+ },
+ {
+  "doc": "Entry 8 of the *Laghuvivṛti*'s arcsine table, *narakapuram*, reads `21120`: 211′ 20″, the sine of the arc that exceeds it by 8″.",
+  "line": 139,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.arcsin_line_08",
+  "type": "Yukti.Katapayadi.ofMalayalam \"നരകപുരം\" = some 21120"
+ },
+ {
+  "doc": "Entry 9 of the *Laghuvivṛti*'s arcsine table, *savadhūṭīndro*, reads `21947`: 219′ 47″, the sine of the arc that exceeds it by 9″.",
+  "line": 143,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.arcsin_line_09",
+  "type": "Yukti.Katapayadi.ofMalayalam \"സവധൂടീന്ദ്രോ\" = some 21947"
+ },
+ {
+  "doc": "Entry 10 of the *Laghuvivṛti*'s arcsine table, *jalasūradrī*, reads `22738`: 227′ 38″, the sine of the arc that exceeds it by 10″.",
+  "line": 147,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.arcsin_line_10",
+  "type": "Yukti.Katapayadi.ofMalayalam \"ജലസൂരദ്രീ\" = some 22738"
+ },
+ {
+  "doc": "Entry 11 of the *Laghuvivṛti*'s arcsine table, *himavān guru*, reads `23458`: 234′ 58″, the sine of the arc that exceeds it by 11″.",
+  "line": 151,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.arcsin_line_11",
+  "type": "Yukti.Katapayadi.ofMalayalam \"ഹിമവാൻ ഗുരു\" = some 23458"
+ },
+ {
+  "doc": "Entry 12 of the *Laghuvivṛti*'s arcsine table, *striśaṅkuvaraḥ*, reads `24152`: 241′ 52″, the sine of the arc that exceeds it by 12″.",
+  "line": 155,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.arcsin_line_12",
+  "type": "Yukti.Katapayadi.ofMalayalam \"സ്ത്രിശങ്കുവരഃ\" = some 24152"
+ },
+ {
+  "doc": "Entry 13 of the *Laghuvivṛti*'s arcsine table, *varado vajrī*, reads `24824`: 248′ 24″, the sine of the arc that exceeds it by 13″.",
+  "line": 159,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.arcsin_line_13",
+  "type": "Yukti.Katapayadi.ofMalayalam \"വരദോ വജ്രീ\" = some 24824"
+ },
+ {
+  "doc": "Entry 14 of the *Laghuvivṛti*'s arcsine table, *tilabhūrmeruḥ*, reads `25436`: 254′ 36″, the sine of the arc that exceeds it by 14″.",
+  "line": 163,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.arcsin_line_14",
+  "type": "Yukti.Katapayadi.ofMalayalam \"തിലഭൂർമേരുഃ\" = some 25436"
+ },
+ {
+  "doc": "Entry 15 of the *Laghuvivṛti*'s arcsine table, *kālena tatra*, reads `26031`: 260′ 31″, the sine of the arc that exceeds it by 15″.",
+  "line": 167,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.arcsin_line_15",
+  "type": "Yukti.Katapayadi.ofMalayalam \"കാലേന തത്ര\" = some 26031"
+ },
+ {
+  "doc": "Entry 16 of the *Laghuvivṛti*'s arcsine table, *nṛpaticaraḥ*, reads `26610`: 266′ 10″, the sine of the arc that exceeds it by 16″.",
+  "line": 171,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.arcsin_line_16",
+  "type": "Yukti.Katapayadi.ofMalayalam \"നൃപതിചരഃ\" = some 26610"
+ },
+ {
+  "doc": "Entry 17 of the *Laghuvivṛti*'s arcsine table, *tilakaṃ sāndraṃ*, reads `27136`: 271′ 36″, the sine of the arc that exceeds it by 17″.",
+  "line": 175,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.arcsin_line_17",
+  "type": "Yukti.Katapayadi.ofMalayalam \"തിലകം സാന്ദ്രം\" = some 27136"
+ },
+ {
+  "doc": "Entry 18 of the *Laghuvivṛti*'s arcsine table, *dhāvatisarit*, reads `27649`: 276′ 49″, the sine of the arc that exceeds it by 18″.",
+  "line": 179,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.arcsin_line_18",
+  "type": "Yukti.Katapayadi.ofMalayalam \"ധാവതിസരിത്\" = some 27649"
+ },
+ {
+  "doc": "Entry 19 of the *Laghuvivṛti*'s arcsine table, *na me kuñjaro*, reads `28150`: 281′ 50″, the sine of the arc that exceeds it by 19″.",
+  "line": 183,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.arcsin_line_19",
+  "type": "Yukti.Katapayadi.ofMalayalam \"ന മേ കുഞ്ജരോ\" = some 28150"
+ },
+ {
+  "doc": "Entry 20 of the *Laghuvivṛti*'s arcsine table, *nivṛttajaraḥ*, reads `28640`: 286′ 40″, the sine of the arc that exceeds it by 20″.",
+  "line": 187,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.arcsin_line_20",
+  "type": "Yukti.Katapayadi.ofMalayalam \"നിവൃത്തജരഃ\" = some 28640"
+ },
+ {
+  "doc": "Entry 21 of the *Laghuvivṛti*'s arcsine table, *śreṣṭhakaḷatra*, reads `29122`: 291′ 22″, the sine of the arc that exceeds it by 21″.",
+  "line": 191,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.arcsin_line_21",
+  "type": "Yukti.Katapayadi.ofMalayalam \"ശ്രേഷ്ഠകളത്ര\" = some 29122"
+ },
+ {
+  "doc": "Entry 22 of the *Laghuvivṛti*'s arcsine table, *mamāśādhātrī*, reads `29555`: 295′ 55″, the sine of the arc that exceeds it by 22″.",
+  "line": 195,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.arcsin_line_22",
+  "type": "Yukti.Katapayadi.ofMalayalam \"മമാശാധാത്രീ\" = some 29555"
+ },
+ {
+  "doc": "Entry 23 of the *Laghuvivṛti*'s arcsine table, *dhūpo'gnīnāmbu*, reads `30019`: 300′ 19″, the sine of the arc that exceeds it by 23″.",
+  "line": 199,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.arcsin_line_23",
+  "type": "Yukti.Katapayadi.ofMalayalam \"ധൂപോഽഗ്നീനാംബു\" = some 30019"
+ },
+ {
+  "doc": "Entry 24 of the *Laghuvivṛti*'s arcsine table, *tilavanagaḥ*, reads `30436`: 304′ 36″, the sine of the arc that exceeds it by 24″.",
+  "line": 203,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.arcsin_line_24",
+  "type": "Yukti.Katapayadi.ofMalayalam \"തിലവനഗഃ\" = some 30436"
+ },
+ {
+  "doc": "Word 1 of the sine-coefficient verse, *vidvān*, reads `44`.",
+  "line": 207,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.vidvan_word_1",
+  "type": "Yukti.Katapayadi.ofMalayalam \"വിദ്വാൻ\" = some 44"
+ },
+ {
+  "doc": "Word 2 of the sine-coefficient verse, *tunnabala*, reads `3306`.",
+  "line": 211,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.vidvan_word_2",
+  "type": "Yukti.Katapayadi.ofMalayalam \"തുന്നബല\" = some 3306"
+ },
+ {
+  "doc": "Word 3 of the sine-coefficient verse, *kavīśanicaya*, reads `160541`.",
+  "line": 215,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.vidvan_word_3",
+  "type": "Yukti.Katapayadi.ofMalayalam \"കവീശനിചയ\" = some 160541"
+ },
+ {
+  "doc": "Word 4 of the sine-coefficient verse, *sarvārthaśīlasthiro*, reads `2735747`.",
+  "line": 219,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.vidvan_word_4",
+  "type": "Yukti.Katapayadi.ofMalayalam \"സർവാർഥശീലസ്ഥിരോ\" = some 2735747"
+ },
+ {
+  "doc": "Word 5 of the sine-coefficient verse, *nirviddhāṅganarendraruṅ*, reads `22203940`.",
+  "line": 223,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.vidvan_word_5",
+  "type": "Yukti.Katapayadi.ofMalayalam \"നിർവിദ്ധാംഗനരേന്ദ്രരുങ്\" = some 22203940"
+ },
+ {
+  "doc": "Word 1 of the cosine-coefficient verse, *stena*, reads `6`.",
+  "line": 227,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.stena_word_1",
+  "type": "Yukti.Katapayadi.ofMalayalam \"സ്തേന\" = some 6"
+ },
+ {
+  "doc": "Word 2 of the cosine-coefficient verse, *strīpiśuna*, reads `512`.",
+  "line": 231,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.stena_word_2",
+  "type": "Yukti.Katapayadi.ofMalayalam \"സ്ത്രീപിശുന\" = some 512"
+ },
+ {
+  "doc": "Word 3 of the cosine-coefficient verse, *sugandhinaganud*, reads `30937`.",
+  "line": 235,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.stena_word_3",
+  "type": "Yukti.Katapayadi.ofMalayalam \"സുഗന്ധിനഗനുദ്\" = some 30937"
+ },
+ {
+  "doc": "Word 4 of the cosine-coefficient verse, *bhadrāṅgabhavyāsana*, reads `714324`.",
+  "line": 239,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.stena_word_4",
+  "type": "Yukti.Katapayadi.ofMalayalam \"ഭദ്രാംഗഭവ്യാസന\" = some 714324"
+ },
+ {
+  "doc": "Word 5 of the cosine-coefficient verse, *mīnāṅgonarasiṃha*, reads `8720305`.",
+  "line": 243,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.stena_word_5",
+  "type": "Yukti.Katapayadi.ofMalayalam \"മീനാംഗോനരസിംഹ\" = some 8720305"
+ },
+ {
+  "doc": "Word 6 of the cosine-coefficient verse, *unadhanakṛdbhureva*, reads `42410900`.",
+  "line": 247,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.stena_word_6",
+  "type": "Yukti.Katapayadi.ofMalayalam \"ഉനധനകൃദ്ഭുരേവ\" = some 42410900"
+ },
+ {
+  "doc": "Śaṅkaravarman's line, *bhadrāmbudhisiddhajanmagaṇitaśraddhā sma yad bhūpagīḥ*, reads `314159265358979324`.",
+  "line": 251,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.sadratna_line",
+  "type": "Yukti.Katapayadi.ofMalayalam \"ഭദ്രാംബുധിസിദ്ധജന്മഗണിതശ്രദ്ധാ സ്മ യദ് ഭൂപഗീഃ\" = some 314159265358979324"
+ },
+ {
+  "doc": "The *Nārāyaṇīyam*'s last words, *āyurārogyasaukhyam*, read `1712210`.",
+  "line": 255,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.narayaniyam_line",
+  "type": "Yukti.Katapayadi.ofMalayalam \"ആയുരാരോഗ്യസൗഖ്യം\" = some 1712210"
+ },
+ {
+  "doc": "The *Karaṇapaddhati*'s diameter word reads `10000000000`.",
+  "line": 259,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.karana_diameter_line",
+  "type": "Yukti.Katapayadi.ofMalayalam \"അനൂനനൂന്നാനനനുന്നനിത്യൈ\" = some 10000000000"
+ },
+ {
+  "doc": "The *Karaṇapaddhati*'s circumference word reads `31415926536`.",
+  "line": 263,
+  "module": "Yukti.Verses.Lines",
+  "name": "Yukti.Verses.Lines.karana_circumference_line",
+  "type": "Yukti.Katapayadi.ofMalayalam \"ചണ്ഡാംശുചന്ദ്രാധമകുംഭിപാലൈർ\" = some 31415926536"
+ },
+ {
   "doc": "Read in romanisation, every line gives the number the source prints.",
   "line": 27,
   "module": "Yukti.Verses.SineTable",

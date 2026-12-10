@@ -4,6 +4,7 @@ import Theorems from "../components/Theorems.astro";
 import Nm from "../components/Nm.astro";
 import V from "../data/verses.json";
 import * as D from "../lib/decoder.js";
+import Verse from "../components/Verse.astro";
 const R = 10800 / Math.PI; // arcminutes
 // exact sine m* of the arc s with s − R sin(s/R) = k″ (Newton's method, for display only;
 // the theorems compare the verse with this value rigorously)
@@ -19,6 +20,18 @@ const rows = V.arcsin.rows.map((w, i) => {
   return { k, mal: V.arcsin.mal[i], iast: w, v: fmt(v), pr: fmt(pr), diff: v !== pr, err: vs - ex, perr: ps - ex };
 });
 const A = [1, 1, 3, 12, 55, 273, 1428, 7752];
+const p2 = (k: number) => String(k).padStart(2, "0");
+const aLines = [0, 1, 2, 3, 4, 5].map((l) => ({ units: [1, 2, 3, 4].map((j) => `arcsin_line_${p2(4 * l + j)}`), end: l % 2 ? "॥" : "।" }));
+const aWhat: Record<string, string> = {}, aAcc: Record<string, { text: string; thm: string; red?: boolean }> = {};
+rows.forEach((r) => {
+  const key = `arcsin_line_${p2(r.k)}`;
+  aWhat[key] = `${r.v}, the sine of the arc that exceeds it by ${r.k}″`;
+  const e = (r.err >= 0 ? "+" : "−") + Math.abs(r.err).toFixed(2);
+  const printed = r.diff ? ` Krishnachandran's printed table has ${r.pr}, one second less${Math.abs(r.perr) >= 0.5 ? ", which is not the nearest" : ""}.` : "";
+  aAcc[key] = Math.abs(r.err) < 0.5
+    ? { text: `the exact value to the nearest second (verse − exact = ${e}″).${printed}`, thm: "table_nearest" }
+    : { text: `${e}″ from the exact value: just over half a second, under 1.2″.${printed}`, thm: "table_low", red: true };
+});
 ---
 <Base title="Arcsine" description="How the Kerala school computed the arc from its sine, checked in Lean 4: the Laghuvivṛti's lookup-table verse read by machine (correcting three entries of a printed table), Śaṅkara Vāriyar's iteration and its ternary-tree numbers, and Nīlakaṇṭha's rule for large sines.">
   <header class="band"><div class="wrap">
@@ -39,6 +52,14 @@ const A = [1, 1, 3, 12, 55, 273, 1428, 7752];
         <tr><td class="n">{r.k}</td><td class="ml" lang="sa-Mlym">{r.mal}</td><td class="n">{r.v}</td><td class={"n" + (r.diff ? " red" : "")}>{r.pr}</td><td class={"n" + (Math.abs(r.err) >= 0.5 ? " red" : "")}>{(r.err >= 0 ? "+" : "−") + Math.abs(r.err).toFixed(2)}″</td></tr>
       ))}</tbody>
     </table></div>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <Verse id="v-arcsin" title="The verse: ലവണം നിന്ദ്യം കപിലാ ഗോപീ …" lines={aLines} what={aWhat} acc={aAcc} />
+    <p class="mute" style="font-size:14.5px">The 24 numbers are cut out of the verse without regard to word boundaries (…<i>dhūpo'gnīnāmbu</i> | <i>tilavanagaḥ</i>), so they carry digits, not phrases. Each has its own theorem in <code>Yukti/Verses/Lines.lean</code>.</p>
+    <div class="two" style="margin-top:10px">
+      <Verse id="v-ts217" title="Tantrasaṅgraha 2.17: the sine of a small arc" lines={[]} what={{}} tail={{ key: "ts217", label: "Somayājī's rule" }} />
+      <Verse id="v-ts214" title="Tantrasaṅgraha 2.14: the difference of two arcs" lines={[]} what={{}} tail={{ key: "ts214", label: "Nīlakaṇṭha's rule for large sines" }} />
+    </div>
   </div></section>
   <section class="band leafband"><div class="wrap two">
     <div>

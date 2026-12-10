@@ -1,0 +1,486 @@
+{
+ "units": {
+  "sine_line_01": {
+   "ml": "ശ്രേഷ്ഠം നാമ വരിഷ്ഠാനാം",
+   "dev": "श्रेष्ठं नाम वरिष्ठानां",
+   "iast": "śrēṣṭhaṁ nāma variṣṭhānāṁ",
+   "value": 2245022,
+   "theorem": "Yukti.Verses.Lines.sine_line_01"
+  },
+  "sine_line_02": {
+   "ml": "ഹിമാദ്രിർവേദഭാവനഃ",
+   "dev": "हिमाद्रिर्वेदभावनः",
+   "iast": "himādrirvēdabhāvanaḥ",
+   "value": 4484258,
+   "theorem": "Yukti.Verses.Lines.sine_line_02"
+  },
+  "sine_line_03": {
+   "ml": "തപനോ ഭാനുസൂക്തജ്ഞോ",
+   "dev": "तपनो भानुसूक्तज्ञो",
+   "iast": "tapanō bhānusūktajñō",
+   "value": 6704016,
+   "theorem": "Yukti.Verses.Lines.sine_line_03"
+  },
+  "sine_line_04": {
+   "ml": "മധ്യമം വിദ്ധി ദോഹനം",
+   "dev": "मध्यमं विद्धि दोहनम्",
+   "iast": "madhyamaṁ viddhi dōhanam",
+   "value": 8894515,
+   "theorem": "Yukti.Verses.Lines.sine_line_04"
+  },
+  "sine_line_05": {
+   "ml": "ധിഗാജ്യോ നാശനം കഷ്ടം",
+   "dev": "धिगाज्यो नाशनं कष्टं",
+   "iast": "dhigājyō nāśanaṁ kaṣṭaṁ",
+   "value": 11050139,
+   "theorem": "Yukti.Verses.Lines.sine_line_05"
+  },
+  "sine_line_06": {
+   "ml": "ഛന്നഭോഗാശയാംബികാ",
+   "dev": "छन्नभोगाशयाम्बिका",
+   "iast": "channabhōgāśayāmbikā",
+   "value": 13153407,
+   "theorem": "Yukti.Verses.Lines.sine_line_06"
+  },
+  "sine_line_07": {
+   "ml": "മൃഗാഹാരോ നരേശോയം",
+   "dev": "मृगाहारो नरेशोयं",
+   "iast": "mr̥gāhārō narēśōyaṁ",
+   "value": 15202835,
+   "theorem": "Yukti.Verses.Lines.sine_line_07"
+  },
+  "sine_line_08": {
+   "ml": "വീരോ രണജയോത്സുകഃ",
+   "dev": "वीरो रणजयोत्सुकः",
+   "iast": "vīrō raṇajayōtsukaḥ",
+   "value": 17185224,
+   "theorem": "Yukti.Verses.Lines.sine_line_08"
+  },
+  "sine_line_09": {
+   "ml": "മൂലം വിശുദ്ധം നാളസ്യ",
+   "dev": "मूलं विशुद्धं नाळस्य",
+   "iast": "mūlaṁ viśuddhaṁ nāḷasya",
+   "value": 19095435,
+   "theorem": "Yukti.Verses.Lines.sine_line_09"
+  },
+  "sine_line_10": {
+   "ml": "ഗാനേഷു വിരളാ നരാഃ",
+   "dev": "गानेषु विरळा नराः",
+   "iast": "gānēṣu viraḷā narāḥ",
+   "value": 20924603,
+   "theorem": "Yukti.Verses.Lines.sine_line_10"
+  },
+  "sine_line_11": {
+   "ml": "അശുദ്ധിഗുപ്താ ചോരശ്രീഃ",
+   "dev": "अशुद्धिगुप्ता चोरश्रीः",
+   "iast": "aśuddhiguptā cōraśrīḥ",
+   "value": 22663950,
+   "theorem": "Yukti.Verses.Lines.sine_line_11"
+  },
+  "sine_line_12": {
+   "ml": "ശങ്കുകർണോ നഗേശ്വരഃ",
+   "dev": "शङ्कुकर्णो नगेश्वरः",
+   "iast": "śaṅkukarṇō nagēśvaraḥ",
+   "value": 24305115,
+   "theorem": "Yukti.Verses.Lines.sine_line_12"
+  },
+  "sine_line_13": {
+   "ml": "തനുജോ ഗർഭജോ മിത്രം",
+   "dev": "तनुजो गर्भजो मित्रं",
+   "iast": "tanujō garbhajō mitraṁ",
+   "value": 25843806,
+   "theorem": "Yukti.Verses.Lines.sine_line_13"
+  },
+  "sine_line_14": {
+   "ml": "ശ്രീമാനത്ര സുഖീ സഖേ",
+   "dev": "श्रीमानत्र सुखी सखे",
+   "iast": "śrīmānatra sukhī sakhē",
+   "value": 27272052,
+   "theorem": "Yukti.Verses.Lines.sine_line_14"
+  },
+  "sine_line_15": {
+   "ml": "ശശീ രാത്രൗ ഹിമാഹാരൗ",
+   "dev": "शशी रात्रौ हिमाहारौ",
+   "iast": "śaśī rātrau himāhārau",
+   "value": 28582255,
+   "theorem": "Yukti.Verses.Lines.sine_line_15"
+  },
+  "sine_line_16": {
+   "ml": "വേഗജ്ഞഃ പഥി സിന്ധുരഃ",
+   "dev": "वेगज्ञः पथि सिन्धुरः",
+   "iast": "vēgajñaḥ pathi sindhuraḥ",
+   "value": 29771034,
+   "theorem": "Yukti.Verses.Lines.sine_line_16"
+  },
+  "sine_line_17": {
+   "ml": "ഛായാ ലയോ ഗജോ നീലോ",
+   "dev": "छाया लयो गजो नीलो",
+   "iast": "chāyā layō gajō nīlō",
+   "value": 30831317,
+   "theorem": "Yukti.Verses.Lines.sine_line_17"
+  },
+  "sine_line_18": {
+   "ml": "നിർമലോ നാസ്തി സത്കുലേ",
+   "dev": "निर्मलो नास्ति सत्कुले",
+   "iast": "nirmalō nāsti satkulē",
+   "value": 31760350,
+   "theorem": "Yukti.Verses.Lines.sine_line_18"
+  },
+  "sine_line_19": {
+   "ml": "രാത്രൗ ദർപണമഭ്രാംഗം",
+   "dev": "रात्रौ दर्पणमभ्राङ्गं",
+   "iast": "rātrau darpaṇamabhrāṅgaṁ",
+   "value": 32551822,
+   "theorem": "Yukti.Verses.Lines.sine_line_19"
+  },
+  "sine_line_20": {
+   "ml": "നാഗസ്തുംഗനഖോ ബലീ",
+   "dev": "नागस्तुङ्गनखो बली",
+   "iast": "nāgastuṅganakhō balī",
+   "value": 33203630,
+   "theorem": "Yukti.Verses.Lines.sine_line_20"
+  },
+  "sine_line_21": {
+   "ml": "ധീരോ യുവാ കഥാലോലഃ",
+   "dev": "धीरो युवा कथालोलः",
+   "iast": "dhīrō yuvā kathālōlaḥ",
+   "value": 33714129,
+   "theorem": "Yukti.Verses.Lines.sine_line_21"
+  },
+  "sine_line_22": {
+   "ml": "പൂജ്യോ നാരീജനൈർഭഗഃ",
+   "dev": "पूज्यो नारीजनैर्भगः",
+   "iast": "pūjyō nārījanairbhagaḥ",
+   "value": 34082011,
+   "theorem": "Yukti.Verses.Lines.sine_line_22"
+  },
+  "sine_line_23": {
+   "ml": "കന്യാഗാരേ നാഗവല്ലീ",
+   "dev": "कन्यागारे नागवल्ली",
+   "iast": "kanyāgārē nāgavallī",
+   "value": 34302311,
+   "theorem": "Yukti.Verses.Lines.sine_line_23"
+  },
+  "sine_line_24": {
+   "ml": "ദേവോ വിശ്വസ്ഥലീ ഭൃഗുഃ",
+   "dev": "देवो विश्वस्थली भृगुः",
+   "iast": "dēvō viśvasthalī bhr̥guḥ",
+   "value": 34374448,
+   "theorem": "Yukti.Verses.Lines.sine_line_24"
+  },
+  "arcsin_line_01": {
+   "ml": "ലവണം നിന്ദ്യം",
+   "dev": "लवणं निन्द्यं",
+   "iast": "lavaṇaṃ nindyaṃ",
+   "value": 10543,
+   "theorem": "Yukti.Verses.Lines.arcsin_line_01"
+  },
+  "arcsin_line_02": {
+   "ml": "കപിലാ ഗോപീ",
+   "dev": "कपिला गोपी",
+   "iast": "kapilā gopī",
+   "value": 13311,
+   "theorem": "Yukti.Verses.Lines.arcsin_line_02"
+  },
+  "arcsin_line_03": {
+   "ml": "ചരരാശയ",
+   "dev": "चरराशय",
+   "iast": "cararāśaya",
+   "value": 15226,
+   "theorem": "Yukti.Verses.Lines.arcsin_line_03"
+  },
+  "arcsin_line_04": {
+   "ml": "സ്തവാർഥിതയാ",
+   "dev": "स्तवार्थितया",
+   "iast": "stavārthitayā",
+   "value": 16746,
+   "theorem": "Yukti.Verses.Lines.arcsin_line_04"
+  },
+  "arcsin_line_05": {
+   "ml": "ലഘുനോദ്ദിഷ്ടോ",
+   "dev": "लघुनोद्दिष्टो",
+   "iast": "laghunoddiṣṭo",
+   "value": 18043,
+   "theorem": "Yukti.Verses.Lines.arcsin_line_05"
+  },
+  "arcsin_line_06": {
+   "ml": "രാജ്ഞഃ പ്രളയോ",
+   "dev": "राज्ञः प्रळयो",
+   "iast": "rājñaḥ praḷayo",
+   "value": 19202,
+   "theorem": "Yukti.Verses.Lines.arcsin_line_06"
+  },
+  "arcsin_line_07": {
+   "ml": "ധാമ്നാം ത്രിനേത്ര",
+   "dev": "धाम्नां त्रिनेत्र",
+   "iast": "dhāmnāṃ trinetra",
+   "value": 20209,
+   "theorem": "Yukti.Verses.Lines.arcsin_line_07"
+  },
+  "arcsin_line_08": {
+   "ml": "നരകപുരം",
+   "dev": "नरकपुरम्",
+   "iast": "narakapuram",
+   "value": 21120,
+   "theorem": "Yukti.Verses.Lines.arcsin_line_08"
+  },
+  "arcsin_line_09": {
+   "ml": "സവധൂടീന്ദ്രോ",
+   "dev": "सवधूटीन्द्रो",
+   "iast": "savadhūṭīndro",
+   "value": 21947,
+   "theorem": "Yukti.Verses.Lines.arcsin_line_09"
+  },
+  "arcsin_line_10": {
+   "ml": "ജലസൂരദ്രീ",
+   "dev": "जलसूरद्री",
+   "iast": "jalasūradrī",
+   "value": 22738,
+   "theorem": "Yukti.Verses.Lines.arcsin_line_10"
+  },
+  "arcsin_line_11": {
+   "ml": "ഹിമവാൻ ഗുരു",
+   "dev": "हिमवान् गुरु",
+   "iast": "himavān guru",
+   "value": 23458,
+   "theorem": "Yukti.Verses.Lines.arcsin_line_11"
+  },
+  "arcsin_line_12": {
+   "ml": "സ്ത്രിശങ്കുവരഃ",
+   "dev": "स्त्रिशङ्कुवरः",
+   "iast": "striśaṅkuvaraḥ",
+   "value": 24152,
+   "theorem": "Yukti.Verses.Lines.arcsin_line_12"
+  },
+  "arcsin_line_13": {
+   "ml": "വരദോ വജ്രീ",
+   "dev": "वरदो वज्री",
+   "iast": "varado vajrī",
+   "value": 24824,
+   "theorem": "Yukti.Verses.Lines.arcsin_line_13"
+  },
+  "arcsin_line_14": {
+   "ml": "തിലഭൂർമേരുഃ",
+   "dev": "तिलभूर्मेरुः",
+   "iast": "tilabhūrmeruḥ",
+   "value": 25436,
+   "theorem": "Yukti.Verses.Lines.arcsin_line_14"
+  },
+  "arcsin_line_15": {
+   "ml": "കാലേന തത്ര",
+   "dev": "कालेन तत्र",
+   "iast": "kālena tatra",
+   "value": 26031,
+   "theorem": "Yukti.Verses.Lines.arcsin_line_15"
+  },
+  "arcsin_line_16": {
+   "ml": "നൃപതിചരഃ",
+   "dev": "नृपतिचरः",
+   "iast": "nṛpaticaraḥ",
+   "value": 26610,
+   "theorem": "Yukti.Verses.Lines.arcsin_line_16"
+  },
+  "arcsin_line_17": {
+   "ml": "തിലകം സാന്ദ്രം",
+   "dev": "तिलकं सान्द्रं",
+   "iast": "tilakaṃ sāndraṃ",
+   "value": 27136,
+   "theorem": "Yukti.Verses.Lines.arcsin_line_17"
+  },
+  "arcsin_line_18": {
+   "ml": "ധാവതിസരിത്",
+   "dev": "धावतिसरित्",
+   "iast": "dhāvatisarit",
+   "value": 27649,
+   "theorem": "Yukti.Verses.Lines.arcsin_line_18"
+  },
+  "arcsin_line_19": {
+   "ml": "ന മേ കുഞ്ജരോ",
+   "dev": "न मे कुञ्जरो",
+   "iast": "na me kuñjaro",
+   "value": 28150,
+   "theorem": "Yukti.Verses.Lines.arcsin_line_19"
+  },
+  "arcsin_line_20": {
+   "ml": "നിവൃത്തജരഃ",
+   "dev": "निवृत्तजरः",
+   "iast": "nivṛttajaraḥ",
+   "value": 28640,
+   "theorem": "Yukti.Verses.Lines.arcsin_line_20"
+  },
+  "arcsin_line_21": {
+   "ml": "ശ്രേഷ്ഠകളത്ര",
+   "dev": "श्रेष्ठकळत्र",
+   "iast": "śreṣṭhakaḷatra",
+   "value": 29122,
+   "theorem": "Yukti.Verses.Lines.arcsin_line_21"
+  },
+  "arcsin_line_22": {
+   "ml": "മമാശാധാത്രീ",
+   "dev": "ममाशाधात्री",
+   "iast": "mamāśādhātrī",
+   "value": 29555,
+   "theorem": "Yukti.Verses.Lines.arcsin_line_22"
+  },
+  "arcsin_line_23": {
+   "ml": "ധൂപോഽഗ്നീനാംബു",
+   "dev": "धूपोऽग्नीनाम्बु",
+   "iast": "dhūpo'gnīnāmbu",
+   "value": 30019,
+   "theorem": "Yukti.Verses.Lines.arcsin_line_23"
+  },
+  "arcsin_line_24": {
+   "ml": "തിലവനഗഃ",
+   "dev": "तिलवनगः",
+   "iast": "tilavanagaḥ",
+   "value": 30436,
+   "theorem": "Yukti.Verses.Lines.arcsin_line_24"
+  },
+  "vidvan_word_1": {
+   "ml": "വിദ്വാൻ",
+   "dev": "विद्वान्",
+   "iast": "vidvān",
+   "value": 44,
+   "theorem": "Yukti.Verses.Lines.vidvan_word_1"
+  },
+  "vidvan_word_2": {
+   "ml": "തുന്നബല",
+   "dev": "तुन्नबल",
+   "iast": "tunnabala",
+   "value": 3306,
+   "theorem": "Yukti.Verses.Lines.vidvan_word_2"
+  },
+  "vidvan_word_3": {
+   "ml": "കവീശനിചയ",
+   "dev": "कवीशनिचय",
+   "iast": "kavīśanicaya",
+   "value": 160541,
+   "theorem": "Yukti.Verses.Lines.vidvan_word_3"
+  },
+  "vidvan_word_4": {
+   "ml": "സർവാർഥശീലസ്ഥിരോ",
+   "dev": "सर्वार्थशीलस्थिरो",
+   "iast": "sarvārthaśīlasthiro",
+   "value": 2735747,
+   "theorem": "Yukti.Verses.Lines.vidvan_word_4"
+  },
+  "vidvan_word_5": {
+   "ml": "നിർവിദ്ധാംഗനരേന്ദ്രരുങ്",
+   "dev": "निर्विद्धाङ्गनरेन्द्ररुङ्",
+   "iast": "nirviddhāṅganarendraruṅ",
+   "value": 22203940,
+   "theorem": "Yukti.Verses.Lines.vidvan_word_5"
+  },
+  "stena_word_1": {
+   "ml": "സ്തേന",
+   "dev": "स्तेन",
+   "iast": "stena",
+   "value": 6,
+   "theorem": "Yukti.Verses.Lines.stena_word_1"
+  },
+  "stena_word_2": {
+   "ml": "സ്ത്രീപിശുന",
+   "dev": "स्त्रीपिशुन",
+   "iast": "strīpiśuna",
+   "value": 512,
+   "theorem": "Yukti.Verses.Lines.stena_word_2"
+  },
+  "stena_word_3": {
+   "ml": "സുഗന്ധിനഗനുദ്",
+   "dev": "सुगन्धिनगनुद्",
+   "iast": "sugandhinaganud",
+   "value": 30937,
+   "theorem": "Yukti.Verses.Lines.stena_word_3"
+  },
+  "stena_word_4": {
+   "ml": "ഭദ്രാംഗഭവ്യാസന",
+   "dev": "भद्राङ्गभव्यासन",
+   "iast": "bhadrāṅgabhavyāsana",
+   "value": 714324,
+   "theorem": "Yukti.Verses.Lines.stena_word_4"
+  },
+  "stena_word_5": {
+   "ml": "മീനാംഗോനരസിംഹ",
+   "dev": "मीनाङ्गोनरसिंह",
+   "iast": "mīnāṅgonarasiṃha",
+   "value": 8720305,
+   "theorem": "Yukti.Verses.Lines.stena_word_5"
+  },
+  "stena_word_6": {
+   "ml": "ഉനധനകൃദ്ഭുരേവ",
+   "dev": "उनधनकृद्भुरेव",
+   "iast": "unadhanakṛdbhureva",
+   "value": 42410900,
+   "theorem": "Yukti.Verses.Lines.stena_word_6"
+  },
+  "sadratna_line": {
+   "ml": "ഭദ്രാംബുധിസിദ്ധജന്മഗണിതശ്രദ്ധാ സ്മ യദ് ഭൂപഗീഃ",
+   "dev": "भद्राम्बुधिसिद्धजन्मगणितश्रद्धा स्म यद् भूपगीः",
+   "iast": "bhadrāmbudhisiddhajanmagaṇitaśraddhā sma yad bhūpagīḥ",
+   "value": 314159265358979324,
+   "theorem": "Yukti.Verses.Lines.sadratna_line"
+  },
+  "narayaniyam_line": {
+   "ml": "ആയുരാരോഗ്യസൗഖ്യം",
+   "dev": "आयुरारोग्यसौख्यम्",
+   "iast": "āyurārogyasaukhyam",
+   "value": 1712210,
+   "theorem": "Yukti.Verses.Lines.narayaniyam_line"
+  },
+  "karana_diameter_line": {
+   "ml": "അനൂനനൂന്നാനനനുന്നനിത്യൈ",
+   "dev": "अनूननून्नानननुन्ननित्यै",
+   "iast": "anūnanūnnānananunnanityai",
+   "value": 10000000000,
+   "theorem": "Yukti.Verses.Lines.karana_diameter_line"
+  },
+  "karana_circumference_line": {
+   "ml": "ചണ്ഡാംശുചന്ദ്രാധമകുംഭിപാലൈർ",
+   "dev": "चण्डांशुचन्द्राधमकुंभिपालैर्",
+   "iast": "caṇḍāṃśucandrādhamakuṃbhipālair",
+   "value": 31415926536,
+   "theorem": "Yukti.Verses.Lines.karana_circumference_line"
+  }
+ },
+ "sineVerse7": {
+  "ml": "തത്പരാദികലാന്താസ്തു മഹാജ്യാ മാധവോദിതാഃ । സ്വസ്വപൂർവവിശുദ്ധേ തു ശിഷ്ടാസ്തത്ഖണ്ഡമൗർവികാഃ ॥",
+  "dev": "तत्परादिकलान्तास्तु महाज्या माधवोदिताः । स्वस्वपूर्वविशुद्धे तु शिष्टास्तत्खण्डमौर्विकाः ॥",
+  "iast": "tatparādikalāntāstu mahājyā mādhavoditāḥ | svasvapūrvaviśuddhe tu śiṣṭāstatkhaṇḍamaurvikāḥ ||"
+ },
+ "ts214": {
+  "ml": "ജ്യയോരാസന്നയോർഭേദഭക്തസ്തത്കോടിയോഗതഃ । ഛേദസ്തേന ഹൃതാദ്വിഘ്നാ ത്രിജ്യാ തദ്ധനുരന്തരം ॥",
+  "dev": "ज्ययोरासन्नयोर्भेदभक्तस्तत्कोटियोगतः । छेदस्तेन हृताद्विघ्ना त्रिज्या तद्धनुरन्तरम् ॥",
+  "iast": "jyayorāsannayorbhedabhaktastatkoṭiyogataḥ | chedastena hṛtādvighnā trijyā taddhanurantaram ||"
+ },
+ "ts217": {
+  "ml": "ശിഷ്ടചാപഘനഷഷ്ഠഭാഗതോ വിസ്തരാർധകൃതിഭക്തവർജിതം । ശിഷ്ടചാപമിഹ ശിഞ്ജിനീ ഭവേത് സ്പഷ്ടതാ ഭവതി ചാല്പതാവശാത് ॥",
+  "dev": "शिष्टचापघनषष्ठभागतो विस्तरार्धकृतिभक्तवर्जितम् । शिष्टचापमिह शिञ्जिनी भवेत् स्पष्टता भवति चाल्पतावशात् ॥",
+  "iast": "śiṣṭacāpaghanaṣaṣṭhabhāgato vistarārdhakṛtibhaktavarjitam | śiṣṭacāpamiha śiñjinī bhavet spaṣṭatā bhavati cālpatāvaśāt ||"
+ },
+ "arcsinVerse": {
+  "iast": [
+   "lavaṇaṃ nindyaṃ kapilā gopī cararāśayastavārthitayā",
+   "laghunoddiṣṭo rājñaḥ praḷayo dhāmnāṃ trinetra narakapuram",
+   "savadhūṭīndro jalasūradrīhimavān gurustriśaṅkuvaraḥ",
+   "varado vajrī tilabhūrmeruḥ kālena tatra nṛpaticaraḥ",
+   "tilakaṃ sāndraṃ dhāvatisarit na me kuñjaro nivṛttajaraḥ",
+   "śreṣṭhakaḷatramamāśādhātrī dhūpo'gnīnāmbutilavanagaḥ"
+  ],
+  "ml": [
+   "ലവണം നിന്ദ്യം കപിലാ ഗോപീ ചരരാശയസ്തവാർഥിതയാ",
+   "ലഘുനോദ്ദിഷ്ടോ രാജ്ഞഃ പ്രളയോ ധാമ്നാം ത്രിനേത്ര നരകപുരം",
+   "സവധൂടീന്ദ്രോ ജലസൂരദ്രീഹിമവാൻ ഗുരുസ്ത്രിശങ്കുവരഃ",
+   "വരദോ വജ്രീ തിലഭൂർമേരുഃ കാലേന തത്ര നൃപതിചരഃ",
+   "തിലകം സാന്ദ്രം ധാവതിസരിത് ന മേ കുഞ്ജരോ നിവൃത്തജരഃ",
+   "ശ്രേഷ്ഠകളത്രമമാശാധാത്രീ ധൂപോഽഗ്നീനാംബുതിലവനഗഃ"
+  ],
+  "dev": [
+   "लवणं निन्द्यं कपिला गोपी चरराशयस्तवार्थितया",
+   "लघुनोद्दिष्टो राज्ञः प्रळयो धाम्नां त्रिनेत्र नरकपुरम्",
+   "सवधूटीन्द्रो जलसूरद्रीहिमवान् गुरुस्त्रिशङ्कुवरः",
+   "वरदो वज्री तिलभूर्मेरुः कालेन तत्र नृपतिचरः",
+   "तिलकं सान्द्रं धावतिसरित् न मे कुञ्जरो निवृत्तजरः",
+   "श्रेष्ठकळत्रममाशाधात्री धूपोऽग्नीनाम्बुतिलवनगः"
+  ]
+ }
+}

@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import Nm from "../components/Nm.astro";
 import Theorems from "../components/Theorems.astro";
 import Leaf from "../components/Leaf.astro";
+import Verse from "../components/Verse.astro";
 ---
 <Base title="π in verse" description="Three values of π hidden in Kerala verses, read by machine and checked in Lean 4: Mādhava's (two units high), the Karaṇapaddhati's, and Śaṅkaravarman's, exact to eighteen digits.">
   <header class="band"><div class="wrap">
@@ -30,6 +31,10 @@ import Leaf from "../components/Leaf.astro";
         <tr><td>√12 series, 22 terms</td><td class="n">1</td><td class="n">3.1415926535879</td><td>rounds to …359</td></tr>
       </tbody>
     </table></div>
+  </div></section>
+  <section class="band leafband"><div class="wrap two">
+    <Verse id="v-sadratna" title="Sadratnamālā 4.2: സദ്രത്നമാല" lines={[{ units: ["sadratna_line"], end: "॥" }]} what={{ sadratna_line: "the circumference, in units, of a circle of diameter 10¹⁷: π to seventeen places" }} acc={{ sadratna_line: { text: "the nearest whole number to 10¹⁷·π, and exactly what the √12 series gives with every fraction dropped", thm: "sadratna_by_truncation" } }} />
+    <Verse id="v-karana" title="Karaṇapaddhati: കരണപദ്ധതി" lines={[{ units: ["karana_diameter_line"] }, { units: ["karana_circumference_line"] }]} what={{ karana_diameter_line: "the diameter, 10¹⁰", karana_circumference_line: "its circumference" }} acc={{ karana_circumference_line: { text: "the nearest whole number to 10¹⁰·π", thm: "karana_nearest" } }} />
   </div></section>
   <section class="band"><div class="wrap">
     <Theorems names={["madhava_words", "nava_nikharva", "madhava_ratio_close", "madhava_eleven_places", "madhava_circumference_high", "forty_terms_floor", "karana_words", "karana_nearest", "sadratna_words", "sadratna_nearest", "sadratna_by_truncation", "sqrt12_hasSum", "sqrt12_err21", "sqrt12_round21", "sqrt12_round22"]} />

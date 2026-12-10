@@ -127,13 +127,25 @@ IAST_CONS = {"kh": "ഖ", "gh": "ഘ", "ch": "ഛ", "jh": "ഝ", "ṭh": "ഠ", 
              "ṭ": "ട", "ḍ": "ഡ", "ṇ": "ണ", "t": "ത", "d": "ദ", "n": "ന", "p": "പ", "b": "ബ",
              "m": "മ", "y": "യ", "r": "ര", "l": "ല", "v": "വ", "ś": "ശ", "ṣ": "ഷ", "s": "സ",
              "h": "ഹ", "ḷ": "ള", "ḻ": "ഴ", "ṟ": "റ"}
-IAST_VOW = {"ai": ("ഐ", "ൈ"), "au": ("ഔ", "ൗ"), "ā": ("ആ", "ാ"), "ī": ("ഈ", "ീ"), "ū": ("ഊ", "ൂ"),
+IAST_VOW = {"ai": ("ഐ", "ൈ"), "au": ("ഔ", "\u0d4c"), "ā": ("ആ", "ാ"), "ī": ("ഈ", "ീ"), "ū": ("ഊ", "ൂ"),
             "ṝ": ("ൠ", "ൄ"), "ṛ": ("ഋ", "ൃ"), "r̥": ("ഋ", "ൃ"), "e": ("ഏ", "േ"), "ē": ("ഏ", "േ"),
             "o": ("ഓ", "ോ"), "ō": ("ഓ", "ോ"), "a": ("അ", ""), "i": ("ഇ", "ി"), "u": ("ഉ", "ു")}
 IAST_OTHER = {"ṃ": "ം", "ṁ": "ം", "ḥ": "ഃ", "'": "ഽ", "’": "ഽ"}
 
 def iast_to_malayalam(t):
-    """Sanskrit in IAST to Malayalam script (Sanskrit e and o are long), then modern spelling."""
+    """Sanskrit in IAST to Malayalam script (Sanskrit e and o are long), in modern spelling."""
+    return modern_malayalam(iast_to_malayalam_raw(t)).replace("||", "॥").replace("|", "।")
+
+def iast_to_devanagari(t):
+    """Sanskrit in IAST to Devanagari, through the parallel Unicode layout."""
+    out = []
+    for ch in iast_to_malayalam_raw(t):
+        u = ord(ch)
+        out.append(chr(u - 0x400) if 0x0D00 <= u <= 0x0D7F else ch)
+    return "".join(out).replace("||", "॥").replace("|", "।")
+
+def iast_to_malayalam_raw(t):
+    """Sanskrit in IAST to Malayalam script, letter for letter, before modern spelling."""
     t = nfc(t)
     keys = sorted(list(IAST_CONS) + list(IAST_VOW) + list(IAST_OTHER), key=len, reverse=True)
     out, i, prev_cons = [], 0, False
@@ -156,7 +168,14 @@ def iast_to_malayalam(t):
             out.append(t[i]); prev_cons = False; k = t[i]
         i += len(k)
     if prev_cons: out.append(VIRAMA)
-    return modern_malayalam("".join(out))
+    return "".join(out)
+
+# The seventh verse of the sine table (no numbers): what the table is. Wikipedia, as for the table.
+SINE_VERSE7_DEV = "तत्परादिकलान्तास्तु महाज्या माधवोदिताः । स्वस्वपूर्वविशुद्धे तु शिष्टास्तत्खण्डमौर्विकाः ॥"
+SINE_VERSE7_IAST = "tatparādikalāntāstu mahājyā mādhavoditāḥ | svasvapūrvaviśuddhe tu śiṣṭāstatkhaṇḍamaurvikāḥ ||"
+# Tantrasangraha 2.14 and 2.17, as quoted in IAST by Krishnachandran, arXiv:2411.08296, sections 7.1 and 4.1.
+TS_2_14 = "jyayorāsannayorbhedabhaktastatkoṭiyogataḥ | chedastena hṛtādvighnā trijyā taddhanurantaram ||"
+TS_2_17 = "śiṣṭacāpaghanaṣaṣṭhabhāgato vistarārdhakṛtibhaktavarjitam | śiṣṭacāpamiha śiñjinī bhavet spaṣṭatā bhavati cālpatāvaśāt ||"
 
 def lean_str(s): return '"' + nfc(s).replace("\\", "\\\\").replace('"', '\\"') + '"'
 def lean_list(xs, indent="  "):
@@ -277,3 +296,48 @@ end Yukti.Verses
 """
 pathlib.Path("Yukti/Verses/Text.lean").write_text(out)
 print("wrote Yukti/Verses/Text.lean")
+
+
+# ---- one theorem per line, and the display data for the website ----------------------------
+import json as _json
+def sexa(n): return f"{n // 10000}′ {n // 100 % 100:02d}″ {n % 100:02d}‴"
+units = []   # (theorem name, malayalam, iast, value, docstring)
+for k, (ml, ia, v) in enumerate(zip(mal, iast, SINE_RAW), 1):
+    deg = f"{k * 3.75:.2f}".rstrip("0").rstrip(".")
+    units.append((f"sine_line_{k:02d}", ml, ia, v, f"Line {k} of Mādhava's sine table, *{ia}*, reads `{v}`: {sexa(v)}, the R-sine of {deg}°."))
+arc_vals = [10543, 13311, 15226, 16746, 18043, 19202, 20209, 21120, 21947, 22738, 23458, 24152,
+            24824, 25436, 26031, 26610, 27136, 27649, 28150, 28640, 29122, 29555, 30019, 30436]
+for k, (row, v) in enumerate(zip(ARCSIN_ROWS, arc_vals), 1):
+    units.append((f"arcsin_line_{k:02d}", iast_to_malayalam(row), row, v, f"Entry {k} of the *Laghuvivṛti*'s arcsine table, *{row}*, reads `{v}`: {v // 100}′ {v % 100:02d}″, the sine of the arc that exceeds it by {k}″."))
+sine_c = [44, 3306, 160541, 2735747, 22203940]; cos_c = [6, 512, 30937, 714324, 8720305, 42410900]
+for j, (w, v) in enumerate(zip(SINE_COEFF_WORDS, sine_c)):
+    units.append((f"vidvan_word_{j + 1}", iast_to_malayalam(w), w, v, f"Word {j + 1} of the sine-coefficient verse, *{w}*, reads `{v}`."))
+for j, (w, v) in enumerate(zip(COS_COEFF_WORDS, cos_c)):
+    units.append((f"stena_word_{j + 1}", iast_to_malayalam(w), w, v, f"Word {j + 1} of the cosine-coefficient verse, *{w}*, reads `{v}`."))
+units.append(("sadratna_line", modern_malayalam(to_malayalam(nfc(SADRATNA_DEV))), SADRATNA_IAST, 314159265358979324, "Śaṅkaravarman's line, *" + SADRATNA_IAST + "*, reads `314159265358979324`."))
+units.append(("narayaniyam_line", modern_malayalam(to_malayalam(nfc(NARAYANIYAM_DEV))), NARAYANIYAM_IAST, 1712210, "The *Nārāyaṇīyam*'s last words, *" + NARAYANIYAM_IAST + "*, read `1712210`."))
+units.append(("karana_diameter_line", iast_to_malayalam(KARANA_DIAMETER), KARANA_DIAMETER, 10**10, "The *Karaṇapaddhati*'s diameter word reads `10000000000`."))
+units.append(("karana_circumference_line", iast_to_malayalam(KARANA_CIRCUMFERENCE), KARANA_CIRCUMFERENCE, 31415926536, "The *Karaṇapaddhati*'s circumference word reads `31415926536`."))
+
+lines = ["import Yukti.Numerals.Katapayadi", "", "/-!", "# One theorem per line", "",
+         "Generated by `tools/gen_verses.py`; do not edit by hand. Each theorem is one line or word of a",
+         "verse, written in Malayalam script, read by machine: the kernel itself checks the number. The",
+         "website links every line to its theorem here.", "-/", "", "namespace Yukti.Verses.Lines", "",
+         "open Yukti.Katapayadi", ""]
+for name, ml, ia, v, doc in units:
+    lines += [f"/-- {doc} -/", f"theorem {name} : ofMalayalam {lean_str(ml)} = some {v} := by", "  decide +kernel", ""]
+lines += ["end Yukti.Verses.Lines", ""]
+pathlib.Path("Yukti/Verses/Lines.lean").write_text("\n".join(lines))
+
+disp = {
+  "units": {name: {"ml": ml, "dev": iast_to_devanagari(ia), "iast": nfc(ia), "value": v, "theorem": "Yukti.Verses.Lines." + name} for name, ml, ia, v, doc in units},
+  "sineVerse7": {"ml": modern_malayalam(to_malayalam(nfc(SINE_VERSE7_DEV))), "dev": nfc(SINE_VERSE7_DEV), "iast": nfc(SINE_VERSE7_IAST)},
+  "ts214": {"ml": iast_to_malayalam(TS_2_14), "dev": iast_to_devanagari(TS_2_14), "iast": nfc(TS_2_14)},
+  "ts217": {"ml": iast_to_malayalam(TS_2_17), "dev": iast_to_devanagari(TS_2_17), "iast": nfc(TS_2_17)},
+  "arcsinVerse": {"iast": [nfc(x) for x in ARCSIN_VERSE], "ml": [iast_to_malayalam(x) for x in ARCSIN_VERSE], "dev": [iast_to_devanagari(x) for x in ARCSIN_VERSE]},
+}
+# Devanagari for the sine rows comes from the source, not from transliteration
+for k, d in enumerate(dev, 1):
+    disp["units"][f"sine_line_{k:02d}"]["dev"] = d
+pathlib.Path("website/src/data/verse-display.json").write_text(_json.dumps(disp, ensure_ascii=False, indent=1))
+print("wrote Yukti/Verses/Lines.lean (", len(units), "theorems ) and website/src/data/verse-display.json")

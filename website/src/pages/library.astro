@@ -1,13 +1,16 @@
 ---
 import Base from "../layouts/Base.astro";
 import { allTheorems, renderDoc, shortName, filePath, sourceUrl } from "../lib/theorems";
-const all = allTheorems();
+const everything = allTheorems();
+// One-line theorems (one per verse line) are linked from each verse instead of listed here.
+const all = everything.filter((t) => t.module !== "Yukti.Verses.Lines");
+const perLine = everything.length - all.length;
 const groups = [...new Set(all.map((t) => t.module))].map((m) => ({ m, list: all.filter((t) => t.module === m) }));
 ---
 <Base title="The library" description="Every documented theorem of the Yukti Lean 4 library, with its statement as Lean prints it.">
   <header class="band"><div class="wrap">
     <h1>The library</h1>
-    <p class="lede">All {all.length} documented theorems, exported from Lean when this site was built: each with its explanation and its statement exactly as Lean prints it. <code>Findings.lean</code> restates every claim this site makes.</p>
+    <p class="lede">All {all.length} documented theorems, exported from Lean when this site was built: each with its explanation and its statement exactly as Lean prints it. <code>Findings.lean</code> restates every claim this site makes. A further {perLine} theorems, one for each line of each verse, are linked from the verses themselves.</p>
     <div style="margin-top:16px;max-width:560px"><input type="search" id="q" placeholder="Search names and explanations, e.g. sthaulya, Malayalam, π" aria-label="Search theorems" /></div>
     <p class="mute" id="count" style="margin-top:8px"></p>
   </div></header>

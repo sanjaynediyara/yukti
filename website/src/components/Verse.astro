@@ -1,0 +1,117 @@
+---
+// A whole verse in Malayalam (or Devanagari, or IAST). Every numbered unit is clickable and opens
+// its syllables, digits, value, accuracy, rough sense and the two proofs behind it.
+import display from "../data/verse-display.json";
+import glosses from "../data/glosses.json";
+import * as D from "../lib/decoder.js";
+import { thm, sourceUrl } from "../lib/theorems";
+
+type Script = { ml: string; dev: string; iast: string };
+interface Line { units: string[]; end?: string }
+interface Props {
+  id: string;
+  title: string;
+  lines: Line[];
+  what: Record<string, string>;
+  acc?: Record<string, { text: string; thm: string; red?: boolean }>;
+  tail?: { key: string; label: string };
+}
+const { id, title, lines, what, acc = {}, tail } = Astro.props;
+const U = display.units as Record<string, Script & { value: number; theorem: string }>;
+const G = glosses as Record<string, string>;
+const link = (name: string) => { try { return sourceUrl(thm(name)); } catch { return null; } };
+const info: Record<string, unknown> = {};
+for (const l of lines) for (const k of l.units) {
+  const u = U[k];
+  const r = D.read(u.ml, "malayalam", "last");
+  info[k] = {
+    ml: u.ml, dev: u.dev, iast: u.iast, value: String(u.value),
+    syl: (r.syllables || []).map((s: { text: string; key: string; digit: number }) => [s.text, s.key, s.digit]),
+    what: what[k] ?? "", gloss: G[k] ?? "",
+    acc: acc[k] ? { text: acc[k].text, red: !!acc[k].red, name: acc[k].thm, url: link(acc[k].thm) } : null,
+    line: { name: k, url: link(k) },
+  };
+}
+const T = tail ? (display as unknown as Record<string, Script>)[tail.key] : null;
+---
+<div class="verse-box panel" id={id} data-script="ml">
+  <div class="vhead">
+    <h3>{title}</h3>
+    <div class="vtog" role="group" aria-label="Script">
+      <button data-s="ml" aria-pressed="true">മലയാളം</button><button data-s="dev" aria-pressed="false">देवनागरी</button><button data-s="iast" aria-pressed="false">IAST</button>
+    </div>
+  </div>
+  <div class="vlines">
+    {lines.map((l) => (
+      <div class="vline">
+        {l.units.map((k) => (
+          <button class="u" data-k={k} data-ml={U[k].ml} data-dev={U[k].dev} data-iast={U[k].iast}><span class="ml" lang="sa-Mlym">{U[k].ml}</span></button>
+        ))}
+        {l.end && <span class="vend">{l.end}</span>}
+      </div>
+    ))}
+    {T && (
+      <div class="vtail">
+        <span class="t" data-ml={T.ml} data-dev={T.dev} data-iast={T.iast}><span class="ml" lang="sa-Mlym">{T.ml}</span></span>
+        <div class="mute">{tail!.label}{G[tail!.key] && <>: <i>{G[tail!.key]}</i></>}</div>
+      </div>
+    )}
+  </div>
+  <div class="vdetail" aria-live="polite"><p class="mute">Click a line to see how it reads, what it means, and its proof.</p></div>
+  <script type="application/json" class="vdata" set:html={JSON.stringify(info)} />
+</div>
+
+<script>
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+  const cls = (s: string) => (s === "ml" ? "ml" : s === "dev" ? "dv" : "ia");
+  document.querySelectorAll<HTMLElement>(".verse-box").forEach((box) => {
+    const data = JSON.parse(box.querySelector(".vdata")!.textContent || "{}");
+    const detail = box.querySelector<HTMLElement>(".vdetail")!;
+    const setScript = (s: string) => {
+      box.dataset.script = s;
+      box.querySelectorAll<HTMLElement>("[data-ml]").forEach((e) => { e.innerHTML = `<span class="${cls(s)}">${esc(e.dataset[s] || "")}</span>`; });
+      box.querySelectorAll<HTMLElement>(".vtog button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.s === s)));
+    };
+    box.querySelectorAll<HTMLElement>(".vtog button").forEach((b) => b.addEventListener("click", () => setScript(b.dataset.s!)));
+    box.querySelectorAll<HTMLElement>(".u").forEach((u) => u.addEventListener("click", () => {
+      box.querySelectorAll(".u").forEach((x) => x.classList.toggle("on", x === u));
+      const d = data[u.dataset.k!];
+      const syl = d.syl.map(([t, k, g]: [string, string, number]) => `<span class="sy"><span class="t ml">${esc(t || "·")}</span><span class="k">${esc(k || "vowel")}</span><span class="g">${g}</span></span>`).join("");
+      const proof = (p: { name: string; url: string | null }, label: string) => p.url ? `<a href="${p.url}">${label} →</a>` : `<code>${esc(p.name)}</code>`;
+      detail.innerHTML = `
+        <div class="vd-head"><span class="ml big-ml">${esc(d.ml)}</span><span class="dv">${esc(d.dev)}</span><i>${esc(d.iast)}</i></div>
+        ${d.gloss ? `<p><b>Sense:</b> ${esc(d.gloss)}</p>` : ""}
+        <div class="syls">${syl}</div>
+        <p>Read right to left: <b class="mono">${esc(d.value)}</b>${d.what ? ` = ${esc(d.what)}` : ""}</p>
+        ${d.acc ? `<p class="${d.acc.red ? "red" : ""}"><b>Accuracy:</b> ${esc(d.acc.text)}</p>` : ""}
+        <p class="vlinks">${proof(d.line, "Proof that this line reads " + d.value)}${d.acc ? " · " + proof({ name: d.acc.name, url: d.acc.url }, "Proof of its accuracy") : ""}</p>`;
+    }));
+  });
+</script>
+
+<style>
+  .verse-box{margin:8px 0 18px}
+  .vhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-bottom:10px}
+  .vhead h3{margin:0}
+  .vtog{display:flex;gap:6px}
+  .vtog button{min-height:36px;padding:4px 10px;font-size:14px}
+  .vlines{display:grid;gap:6px;font-size:clamp(18px,2.2vw,23px);line-height:1.5}
+  .vline{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 4px}
+  .u{all:unset;cursor:pointer;padding:1px 6px;border-radius:6px;border-bottom:2px dotted var(--leaf2)}
+  .u:hover,.u:global(.on){background:var(--leaf);color:var(--leafink)}
+  .u:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+  .vend{color:var(--mute);padding:0 4px}
+  .vtail{margin-top:10px;border-top:1px dashed var(--rule);padding-top:8px}
+  .vtail .mute{font-size:15px}
+  .vdetail{margin-top:14px;border-top:1px solid var(--rule);padding-top:12px;font-size:16px}
+  .vdetail :global(.vd-head){display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-bottom:6px}
+  .vdetail :global(.big-ml){font-size:22px}
+  .vdetail :global(.syls){display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+  .vdetail :global(.sy){border:1px solid var(--rule);border-radius:8px;padding:4px 7px 2px;text-align:center;min-width:42px;background:var(--bg)}
+  .vdetail :global(.sy .t){display:block;font-size:17px}
+  .vdetail :global(.sy .k){display:block;font-size:12px;color:var(--mute)}
+  .vdetail :global(.sy .g){display:block;font:700 18px "JetBrains Mono",monospace}
+  .vdetail :global(.vlinks){font-size:15px}
+  :global(.dv){font-family:"Tiro Devanagari Sanskrit","Noto Sans",serif}
+  :global(.ia){font-style:italic}
+</style>

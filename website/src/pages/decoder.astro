@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Nm from "../components/Nm.astro";
 import Theorems from "../components/Theorems.astro";
+import Verse from "../components/Verse.astro";
 const grid = [["1", "ka", "ṭa", "pa", "ya"], ["2", "kha", "ṭha", "pha", "ra"], ["3", "ga", "ḍa", "ba", "la"], ["4", "gha", "ḍha", "bha", "va"], ["5", "ṅa", "ṇa", "ma", "śa"], ["6", "ca", "ta", "", "ṣa"], ["7", "cha", "tha", "", "sa"], ["8", "ja", "da", "", "ha"], ["9", "jha", "dha", "", "ḷa"], ["0", "ña", "na", "", ""]];
 ---
 <Base title="Kaṭapayādi decoder" description="Read kaṭapayādi number-verses in Malayalam, Devanagari, Kannada, Telugu or romanised Sanskrit, with the same reader as the Lean proofs.">
@@ -32,6 +33,7 @@ const grid = [["1", "ka", "ṭa", "pa", "ya"], ["2", "kha", "ṭha", "pha", "ra"
     </table></div>
   </div></section>
   <section class="band" style="padding-top:0"><div class="wrap">
+    <Verse id="v-nar" title="The last words of the Nārāyaṇīyam: നാരായണീയം" lines={[{ units: ["narayaniyam_line"], end: "॥" }]} what={{ narayaniyam_line: "Kali day 1 712 210" }} acc={{ narayaniyam_line: { text: "28 November 1586 in the Julian calendar, counting day 0 from the Kali epoch JD 588465.5", thm: "narayaniyam_date" } }} />
     <Theorems names={["sine_rows_iast", "malayalam_chillu_spellings", "lla_is_nine", "narayaniyam_day", "narayaniyam_date", "melakarta_by_rule", "melakarta_first_consonant", "simhendramadhyamam"]} />
   </div></section>
 </Base>

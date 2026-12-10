@@ -3,6 +3,26 @@ import Base from "../layouts/Base.astro";
 import Nm from "../components/Nm.astro";
 import Theorems from "../components/Theorems.astro";
 import V from "../data/verses.json";
+import Verse from "../components/Verse.astro";
+const pad = (k: number) => String(k).padStart(2, "0");
+const sexa = (t: number) => `${Math.floor(t / 3600)}′ ${String(Math.floor((t % 3600) / 60)).padStart(2, "0")}″ ${String(t % 60).padStart(2, "0")}‴`;
+const Rt = (3600 * 10800) / Math.PI;
+const verseLines = [1, 2, 3, 4, 5, 6].flatMap((v) => [
+  { units: [`sine_line_${pad(4 * v - 3)}`, `sine_line_${pad(4 * v - 2)}`], end: "।" },
+  { units: [`sine_line_${pad(4 * v - 1)}`, `sine_line_${pad(4 * v)}`], end: `॥ ${v} ॥` },
+]);
+const what: Record<string, string> = {}, acc: Record<string, { text: string; thm: string; red?: boolean }> = {};
+V.table.forEach((t, i) => {
+  const k = i + 1, key = `sine_line_${pad(k)}`, deg = (k * 3.75).toFixed(2).replace(/\.?0+$/, "");
+  const tru = Rt * Math.sin((k * Math.PI) / 48);
+  what[key] = `${sexa(t)}, the R-sine of ${deg}°`;
+  acc[key] = k === 4
+    ? { text: "one third low: the true value is 889′ 45″ 15.61‴, so 16‴ is nearest", thm: "sineTable_fifteen_low", red: true }
+    : { text: `the nearest third to the true value (${(tru % 60).toFixed(2)}‴ in the last place)`, thm: "sineTable_nearest" };
+});
+const cw: Record<string, string> = {}, cacc: Record<string, { text: string; thm: string; red?: boolean }> = {};
+[11, 9, 7, 5, 3].forEach((j, i) => { const k = `vidvan_word_${i + 1}`; cw[k] = `${sexa(V.sineCoeffs[4 - i])}, the sine coefficient R(π/2)^${j}/${j}!`; cacc[k] = j === 11 ? { text: "one third low (true 44.54‴); with it the sine rule gives R exactly at 90°", thm: "vidvan_low", red: true } : { text: "the nearest third", thm: "sineCoeffs_nearest" }; });
+[12, 10, 8, 6, 4, 2].forEach((j, i) => { const k = `stena_word_${i + 1}`; cw[k] = `${sexa(V.cosineCoeffs[5 - i])}, the cosine coefficient R(π/2)^${j}/${j}!`; cacc[k] = j === 4 ? { text: "one third low (true 5.51‴); with it the cosine rule gives 0 exactly at 90°", thm: "cosine_four_low", red: true } : { text: "the nearest third", thm: "cosineCoeffs_nearest" }; });
 const R = (3600 * 10800) / Math.PI;
 const fmt = (x: number) => `${Math.floor(x / 3600)}′ ${String(Math.floor((x % 3600) / 60)).padStart(2, "0")}″ ${String(x % 60).padStart(2, "0")}‴`;
 const rows = V.table.map((v, k) => {
@@ -16,6 +36,10 @@ const rows = V.table.map((v, k) => {
     <h1>Mādhava's sine table: 23 of 24 exact</h1>
     <p class="lede">Six verses give R·sin at every 3¾°, each quarter-line eight syllables in kaṭapayādi: arcminutes, seconds and thirds (sixtieths of a second). Read by machine in all three scripts they are the table, and 23 of the 24 values are the true value rounded to the nearest third. The exception is <b>R sin 15°</b>, written 889′45″15‴, whose truth is 15.61‴.</p>
   </div></header>
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <Verse id="v-sine" title="The verse: ശ്രേഷ്ഠം നാമ വരിഷ്ഠാനാം" lines={verseLines} what={what} acc={acc} tail={{ key: "sineVerse7", label: "Verse 7, which says what the table is" }} />
+    <p class="mute" style="font-size:14.5px">Sanskrit, written in Malayalam script as Kerala wrote it. Each line has its own theorem in <code>Yukti/Verses/Lines.lean</code>. The "sense" given for a line is a rough literal reading of ours; kaṭapayādi phrases were chosen for their digits, so the sense is often loose, and uncertain readings are marked (?).</p>
+  </div></section>
   <section class="band" style="padding-top:0"><div class="wrap two">
     <div>
       <h2>Some by a hair</h2>
@@ -36,6 +60,11 @@ const rows = V.table.map((v, k) => {
         <tr><td class="n">{r.deg}°</td><td><span class="v-mal ml" lang="sa-Mlym">{r.mal}</span><span class="v-dev" lang="sa-Deva" hidden>{r.dev}</span><span class="v-iast" hidden><i>{r.iast}</i></span></td><td class="n">{r.val}</td><td class="n">{r.tru}</td><td class={r.off ? "red" : ""}>{r.off ? "one third low" : "nearest"}</td></tr>
       ))}</tbody>
     </table></div>
+  </div></section>
+  <section class="band leafband"><div class="wrap">
+    <h2>The coefficient verses</h2>
+    <p>Mādhava's rules for the sine and cosine of any arc use these numbers, smallest first. Two of them are one third below the nearest value, and exactly those two make the rules return R and 0 at 90°.</p>
+    <Verse id="v-coef" title="വിദ്വാൻ തുന്നബലഃ … · സ്തേന സ്ത്രീപിശുന …" lines={[{ units: ["vidvan_word_1", "vidvan_word_2", "vidvan_word_3", "vidvan_word_4", "vidvan_word_5"], end: "।" }, { units: ["stena_word_1", "stena_word_2", "stena_word_3", "stena_word_4", "stena_word_5", "stena_word_6"], end: "॥" }]} what={cw} acc={cacc} />
   </div></section>
   <section class="band"><div class="wrap">
     <Theorems names={["sine_verse_gives_table", "sine_rows_malayalam", "sineTable_nearest", "sineTable_fifteen_low", "radius_nearest", "lla_is_nine", "vidvan_low", "cosine_four_low", "sineRule_quadrant", "cosineRule_quadrant", "sineRule_nearest_quadrant", "sineRule_accurate"]} />
