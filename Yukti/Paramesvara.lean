@@ -14,11 +14,13 @@ to give the radius of the circle through the four corners of a cyclic quadrilate
 The rule was later attributed to Simon L'Huilier (1782). See R. C. Gupta, *Parameshvara's rule
 for the circumradius of a cyclic quadrilateral*, Historia Mathematica 4 (1977) 67–74.
 
-The rule is built from older facts about the cyclic quadrilateral: Ptolemy's theorem for the
-product of the diagonals, the rule for each diagonal (known to Brahmagupta, and used in later
-Indian and Kerala texts), and Brahmagupta's formula for the area. These are classical, and
-Mathlib already has a geometric Ptolemy; they are proved again here, in the same setting, because
-Parameśvara's rule is assembled from them.
+The rule is classically derived from older facts about the cyclic quadrilateral: Ptolemy's
+theorem for the product of the diagonals, the rule for each diagonal (known to Brahmagupta, and
+used in later Indian and Kerala texts), and Brahmagupta's formula for the area. These are
+classical, and Mathlib already has a geometric Ptolemy; they are proved again here, in the same
+setting, alongside the rule. The Lean proof of the rule does not go through Ptolemy or the
+diagonal rules: they and the rule are parallel consequences of the same sine identities, and only
+Brahmagupta's formula is a step in it.
 
 ## The setting
 
@@ -35,7 +37,9 @@ and diagonals are distances, and the area is the shoelace sum `½ ∑ Im(conj P�
    up to `π` (`arcs_sum`), and the diagonals are `2R sin(α+β)` and `2R sin(β+γ)`.
 2. **Five identities** for four angles adding up to `π` (`sides_ab_cd` … `sines_sq`). Each is
    checked by expanding the sines and cosines of sums and using `sin² + cos² = 1`.
-3. **Assembling.** Ptolemy, the diagonals, Brahmagupta and Parameśvara follow by algebra.
+3. **Assembling.** Ptolemy, the diagonals and Brahmagupta's formula each follow from the
+   identities by algebra; Parameśvara's rule follows from the identities and Brahmagupta's
+   formula.
 -/
 
 namespace Yukti.Paramesvara

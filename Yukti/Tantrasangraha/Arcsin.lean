@@ -16,44 +16,56 @@ and mathematics*, arXiv:2411.08296 (2024), which sets out all four with their ve
 Arcs and sines are in arcminutes on Mādhava's circle of radius `R = 10800/π` (`3437′44″48‴`).
 
 * **A table in verse** (*Laghuvivṛti* on *Tantrasaṅgraha* 2; Krishnachandran §6). For
-  `k = 1, …, 24`, the sine of the arc that exceeds its sine by `k` seconds, in six lines of
-  kaṭapayādi (*lavaṇaṃ nindyaṃ kapilā gopī …*).
-  - Read by machine (`table_verse_iast`, `table_verse_malayalam`), the verse gives 24 values; at
-    `k = 7, 18, 23` they are one second higher than the printed table, and each of those three
-    words begins with *dh*, which kaṭapayādi counts as 9 (`printed_differs`, `dh_words`). The
+  `k = 1, …, 24`, the sine of the arc that exceeds its sine by `k` seconds, in six lines (three
+  verses) of kaṭapayādi (*lavaṇaṃ nindyaṃ kapilā gopī …*).
+  - Read by machine from the romanisation (`table_verse_iast`; `table_verse_malayalam` runs the
+    Malayalam reader on our transliteration of it), the verse gives 24 values; at `k = 7, 18, 23`
+    they are one second higher than the printed table (`printed_differs`). Those three words are
+    exactly the ones that begin with *dh*, which kaṭapayādi counts as 9; where *dh* stands inside
+    a word (`k = 9, 22`) the printed values agree with the verse (`dh_words`, `dh_positions`). The
     printed table is Ramasubramanian and Sriram's (*Tantrasaṅgraha*, 2011, Table 2.2, p. 94, "as
     given in Laghu-vivṛti"), reproduced as Table 1 of Krishnachandran's paper. Whether the lower
     values go back further, to a manuscript or an earlier edition, we cannot say. The machine
     reading is ours, and so is the division of the end of the verse into its last two entries
     (`word_division`).
-  - Checked against the exact relation "arc − sine = `k` seconds", 21 of the 24 verse values are
-    the exact sine to the nearest second (`table_nearest`); the other three are low by between half
-    a second and 1.2″ (`table_low`). At `k = 7` and `18` the verse value is the nearest and the
-    printed one is not (`printed_low`). This makes precise the editors' remark that the table is
+  - Checked against the exact relation "arc − sine = `k` seconds" (that arc exists and is unique,
+    `exists_arc`), 21 of the 24 verse values are the exact sine to the nearest second
+    (`table_nearest`); the other three are low by more than half a second and less than 1.2″
+    (`table_low`). At `k = 7` and `18` the verse value is the nearest and the printed one is not
+    (`printed_low`), but at `k = 7` the exact sine lies within one third of arc of the midpoint
+    between the two (`entry7_tie`), so there the arithmetic hardly separates them and the reading
+    rests on the letter. This makes precise the editors' remark that the table is
     remarkably accurate. The cube-root rule offered as its rationale, `(kR²/10)^{1/3}`, gives the
     *arc* to within 3″ (`cubic_is_arc`), as the 2011 edition computes it; read as giving the sine,
     as Krishnachandran writes it, it is over 20″ off at `k = 24` (`cubic_rule_off`). The rule is a
     rationale for the table, not necessarily how it was computed.
-* **Somayājī's small-arc rule** (*Tantrasaṅgraha* 2.17; §4). `jyā s ≈ s − s³/(6R²)`, with error at
-  most `s⁵/(120R⁴)` (`small_arc_rule`), so the arc of a small sine `m` is about `m + m³/(6R²)`:
-  on the unit circle `arcsin x = x + x³/6` within `x⁵/9` for `0 ≤ x ≤ ½` (`inverse_small_arc`).
-* **Śaṅkara Vāriyar's iteration** (§5). `Δᵢ = (m + Δᵢ₋₁)³/(6R²)`, `sᵢ = m + Δᵢ`. Lean redoes his
-  two worked examples to the third of arc (`variyar_example_one`, `variyar_example_two`). With
-  `u = x²/(6R²)` the iterates are `x · gᵢ(u)`, `gᵢ₊₁ = 1 + u gᵢ³`, and their coefficients settle to
-  `1, 1, 3, 12, 55, 273, 1428, 7752`, the ternary-tree numbers `(3j)!/(j!(2j+1)!)` (OEIS A001764),
-  as Krishnachandran found (`variyar_coefficients`, `a001764`); every coefficient he lists is right
-  (`variyar_paper_coefficients`). The limit has his closed form
-  `(2/√(3t)) sin(⅓ arcsin(3√(3t) x/2))`
-  (`variyar_closed_form`).
+* **Nīlakaṇṭha's small-arc rule** (*Tantrasaṅgraha* 2.17; §4). `jyā s ≈ s − s³/(6R²)`, with error
+  at most `s⁵/(120R⁴)` (`small_arc_rule`). Run backwards (*Tantrasaṅgraha* 2.37, as Śaṅkara Vāriyar
+  explains it; §4.2), the arc of a small sine `m` is about `m + m³/(6R²)`: on the unit circle
+  `arcsin x = x + x³/6` within `x⁵/9` for `0 ≤ x ≤ ½` (`inverse_small_arc`). This is the first
+  step of the iteration below.
+* **Śaṅkara Vāriyar's iteration** (§5). `Δᵢ = (m + Δᵢ₋₁)³/(6R²)`, `sᵢ = m + Δᵢ`. Lean redoes
+  Krishnachandran's two worked examples of it to the third of arc (`variyar_example_one`,
+  `variyar_example_two`). With `u = x²/(6R²)` the iterates are `x · gᵢ(u)`, `gᵢ₊₁ = 1 + u gᵢ³`, and
+  from the seventh iterate on their first eight coefficients are `1, 1, 3, 12, 55, 273, 1428, 7752`,
+  the ternary-tree numbers `(3j)!/(j!(2j+1)!)` (OEIS A001764), as Krishnachandran found
+  (`variyar_coefficients`, `g_settled`, `a001764`, `a001764_exact`); every coefficient he lists is
+  right (`variyar_paper_coefficients`, `variyar_s2`). His closed form
+  `(2/√(3t)) sin(⅓ arcsin(3√(3t) x/2))` is a root of `s = x + t s³`, the equation the iteration
+  iterates (`variyar_closed_form`); that the iterates converge to this root is not proved here.
 * **Nīlakaṇṭha's rule for large sines** (*Tantrasaṅgraha* 2.14; §7). Between two nearby arcs,
   `s₂ − s₁ ≈ 2R (jyā s₂ − jyā s₁)/(kojyā s₂ + kojyā s₁)`. Exactly, the right side is
-  `2R tan((s₂ − s₁)/2R)` (`large_arc_identity`); for a step of `225′` the excess is `4″49‴`, between
-  `4″48‴` and `4″50‴` (`large_arc_error`). Krishnachandran's worked example, the arc of the sine
-  `3000′` from Mādhava's table, is reproduced (`large_arc_example`) and is within one third of arc
-  of the truth (`large_arc_example_accurate`).
-* **The *Yuktibhāṣā*'s circumference** (§8). In Rāmavarma (Maru) Tampurān's worked example for a
-  diameter of `1400′`, the true circumference is `4398′13″47‴` to the nearest third, and his hand
-  computation's `4398′14″24‴` is 37 thirds high (`tampuran_example`).
+  `2R tan((s₂ − s₁)/2R)` (`large_arc_identity`); for a step of `225′` the excess is between 289
+  and 289½ thirds, so `4″49‴` as Krishnachandran gives it (`large_arc_error`). His worked example,
+  the arc of the sine `3000′` from Mādhava's table, is reproduced (`large_arc_example`): the arc
+  found, `3646′11″14‴`, has a sine within one third of `3000′` (`large_arc_example_accurate`), and
+  is itself between one and two thirds above the true arc (`large_arc_example_arc`).
+* **The *Yuktibhāṣā*'s circumference** (§8). In the worked example Krishnachandran attributes to
+  Rāmavarma (Maru) Tampurān, for a diameter of `1400′` and starting from `22/7`, the true
+  circumference is `4398′13″47‴` to the nearest third, and the computation as printed (his
+  Figure 4) ends at `4398′14″24‴`, 37 thirds high (`tampuran_example`). By the figure's own
+  intermediate values its correction `Δ` should be `26″34‴`, not the `26″24‴` written there; with
+  it the result would be `4398′13″44‴` (`tampuran_delta`).
 -/
 
 namespace Yukti.Arcsin
@@ -75,7 +87,9 @@ kaṭapayādi in romanisation, are the values `verseValues`. -/
 theorem table_verse_iast : arcsinRows.map ofIAST = verseValues.map some := by
   decide +kernel
 
-/-- The same verse written in Malayalam script gives the same 24 numbers. -/
+/-- The same 24 parts, transliterated into Malayalam script from the romanisation (by
+`tools/gen_verses.py`), read to the same 24 numbers. This checks the Malayalam reader; it is not a
+second text of the verse. -/
 theorem table_verse_malayalam : arcsinRowsMalayalam.map ofMalayalam = verseValues.map some := by
   decide +kernel
 
@@ -86,8 +100,9 @@ theorem rows_are_verse :
   decide +kernel
 
 /-- **Three entries differ from the printed table.** The machine reading differs from the table
-printed in Ramasubramanian and Sriram's edition (2011, Table 2.2) and reproduced in Krishnachandran's
-paper at exactly three places, `k = 7, 18, 23`, and there the verse is one second higher. -/
+printed in Ramasubramanian and Sriram's edition (2011, Table 2.2) and reproduced in
+Krishnachandran's paper at exactly three places, `k = 7, 18, 23`, and there the verse is one second
+higher. -/
 theorem printed_differs :
     (List.range 24).filter (fun i => verseValues.getD i 0 != arcsinPrinted.getD i 0) =
         [6, 17, 22] ∧
@@ -105,12 +120,26 @@ theorem word_division :
   decide +kernel
 
 /-- Each of the three words where the readings differ (*dhāmnāṃ*, *dhāvatisarit*, *dhūpo'gnīnāmbu*)
-begins with *dh*, which kaṭapayādi counts as 9; reading it as 8 gives the printed values. -/
+begins with *dh*, a consonant kaṭapayādi counts as 9. Where else *dh* stands, and what the printed
+table has there, is `dh_positions`. -/
 theorem dh_words : ∀ i ∈ [6, 17, 22],
     (Script.iast (arcsinRows.getD i "")).bind List.head? = some (Tok.cons .dh) := by
   decide +kernel
 
-/-! ## 2. Somayājī's small-arc rule -/
+/-- **Where *dh* stands.** The words that begin with *dh* are exactly the three where the readings
+differ (`k = 7, 18, 23`). There *dh* gives the units of the seconds, and the printed values are one
+lower (`printed_differs`). *dh* also stands inside two other words, *savadhūṭīndro* (`k = 9`) and
+*mamāśādhātrī* (`k = 22`), and there the printed values agree with the verse, that is, with
+*dh* = 9. -/
+theorem dh_positions :
+    (List.range 24).filter (fun i =>
+        (Script.iast (arcsinRows.getD i "")).bind List.head? = some (Tok.cons .dh)) = [6, 17, 22] ∧
+      (List.range 24).filter (fun i =>
+        Tok.cons .dh ∈ (Script.iast (arcsinRows.getD i "")).getD []) = [6, 8, 17, 21, 22] ∧
+      ∀ i ∈ [8, 21], verseValues.getD i 0 = arcsinPrinted.getD i 0 := by
+  decide +kernel
+
+/-! ## 2. Nīlakaṇṭha's small-arc rule -/
 
 /-- **The sine of a small arc** (*Tantrasaṅgraha* 2.17): `jyā s = s − s³/(6R²)` within
 `s⁵/(120R⁴)`, for every radius `R > 0` and arc `s ≥ 0`. -/
@@ -146,15 +175,17 @@ def variyar (m : Nat) : Nat → Nat
   | 0 => 0
   | i + 1 => variyarStep m (variyar m i)
 
-/-- **Vāriyar's first example** (Krishnachandran §5.2.1): from `m = 224′50″22‴` (Mādhava's first
-sine), the corrections are `577‴, 578‴, 578‴`, and the arc is `810000‴ = 225′` exactly. -/
+/-- **First worked example of Vāriyar's iteration** (Krishnachandran §5.2.1): from
+`m = 224′50″22‴` (Mādhava's first sine), the corrections are `577‴, 578‴, 578‴`, and the arc is
+`810000‴ = 225′` exactly. -/
 theorem variyar_example_one :
     [variyar 809422 1, variyar 809422 2, variyar 809422 3] = [577, 578, 578] ∧
       809422 + variyar 809422 3 = 225 * 3600 := by
   decide
 
-/-- **Vāriyar's second example** (§5.2.2): from `m = 448′42″58‴`, the corrections are
-`4587‴, 4626‴, 4626‴`, and the arc comes out `450′0″4‴`, four thirds above the true `450′`. -/
+/-- **Second worked example of Vāriyar's iteration** (Krishnachandran §5.2.2): from
+`m = 448′42″58‴` (Mādhava's second sine), the corrections are `4587‴, 4626‴, 4626‴`, and the arc
+comes out `450′0″4‴`, four thirds above the true `450′`. -/
 theorem variyar_example_two :
     [variyar 1615378 1, variyar 1615378 2, variyar 1615378 3] = [4587, 4626, 4626] ∧
       1615378 + variyar 1615378 3 = 450 * 3600 + 4 := by
@@ -173,26 +204,52 @@ def g : Nat → List Nat
 /-- The ternary-tree numbers, OEIS A001764. -/
 def a001764List : List Nat := [1, 1, 3, 12, 55, 273, 1428, 7752]
 
-/-- They are `(3j)!/(j!(2j+1)!)`. -/
+/-- The eight numbers of `a001764List` are the ternary-tree numbers `(3j)!/(j!(2j+1)!)` for
+`j = 0, …, 7`. (The division here is on whole numbers; that it is exact is `a001764_exact`.) -/
 theorem a001764 : ∀ j < 8,
     a001764List.getD j 0 = (3 * j).factorial / (j.factorial * (2 * j + 1).factorial) := by
   decide
 
-/-- **The iteration's coefficients settle to A001764** (Krishnachandran §5.3): the `i`-th iterate
-already has the first `i + 1` coefficients right, and from the 7th on all eight are
-`1, 1, 3, 12, 55, 273, 1428, 7752`. -/
+/-- The division in `a001764` is exact: each of the eight numbers, times `j!(2j+1)!`, is `(3j)!`. -/
+theorem a001764_exact : ∀ j < 8,
+    a001764List.getD j 0 * (j.factorial * (2 * j + 1).factorial) = (3 * j).factorial := by
+  decide
+
+/-- **The iteration's coefficients settle to A001764** (Krishnachandran §5.3): for `i ≤ 7` the
+`i`-th iterate has the first `i + 1` coefficients right (at `i = 8` the clause adds nothing, since
+eight coefficients are kept), and the 7th and 8th iterates have all eight,
+`1, 1, 3, 12, 55, 273, 1428, 7752`. That every later iterate has them too is `g_settled`. -/
 theorem variyar_coefficients :
     (∀ i ≤ 8, (g i).take (i + 1) = a001764List.take (i + 1)) ∧ g 7 = a001764List ∧
       g 8 = a001764List := by
   decide
 
-/-- Every coefficient Krishnachandran lists for the iterates is right: `s₂` is exactly
-`x + t x³ + 3t²x⁵ + 3t³x⁷ + t⁴x⁹`, and `s₃, …, s₆` begin as he prints them. -/
+/-- **From the 7th iterate on, the eight coefficients no longer change**: `gᵢ` is
+`1, 1, 3, 12, 55, 273, 1428, 7752` for every `i ≥ 7`. -/
+theorem g_settled : ∀ i, 7 ≤ i → g i = a001764List := by
+  intro i hi
+  induction i, hi using Nat.le_induction with
+  | base => decide
+  | succ n _ ih =>
+    show (1 :: pmul 8 (pmul 8 (g n) (g n)) (g n)).take 8 = _
+    rw [ih]; decide
+
+/-- In the coefficient-list model `g` (`sᵢ = x · gᵢ(t x²)`, with Krishnachandran's `t = 1/(6R²)`),
+every coefficient he lists for the iterates (arXiv:2411.08296, §5.3) is right: `g₂` gives
+`s₂ = x + t x³ + 3t²x⁵ + 3t³x⁷ + t⁴x⁹` exactly (stated directly in `variyar_s2`), and
+`s₃, …, s₆` begin as he prints them. -/
 theorem variyar_paper_coefficients :
     g 2 = [1, 1, 3, 3, 1, 0, 0, 0] ∧ (g 3).take 7 = [1, 1, 3, 12, 28, 57, 96] ∧
       (g 4).take 7 = [1, 1, 3, 12, 55, 192, 618] ∧ (g 5).take 7 = [1, 1, 3, 12, 55, 273, 1185] ∧
       (g 6).take 7 = [1, 1, 3, 12, 55, 273, 1428] := by
   decide
+
+/-- `s₂` directly: two steps of `s ↦ x + t s³` from `s₀ = x` give exactly
+`x + t x³ + 3t²x⁵ + 3t³x⁷ + t⁴x⁹`, in any commutative ring. -/
+theorem variyar_s2 {α : Type*} [CommRing α] (x t : α) :
+    x + t * (x + t * x ^ 3) ^ 3 =
+      x + t * x ^ 3 + 3 * t ^ 2 * x ^ 5 + 3 * t ^ 3 * x ^ 7 + t ^ 4 * x ^ 9 := by
+  ring
 
 /-- **The closed form** (Krishnachandran §5.3): `s = (2/√(3t)) · sin(⅓ · arcsin(3√(3t) x/2))`
 solves `s = x + t s³`, the equation Vāriyar's iteration is iterating. -/
@@ -218,7 +275,7 @@ theorem variyar_closed_form {t x : ℝ} (ht : 0 < t) (hy : |3 * √(3 * t) * x /
 
 /-! ## 4. Nīlakaṇṭha's rule for large sines -/
 
-/-- **The rule is a tangent.** *Tantrasaṅgraha* 2.14: divide the sum of the cosines (*kojyā*) by
+/-- **The rule is a tangent.** *Tantrasaṅgraha* 2.14: divide the sum of the cosines (*koṭi*) by
 the difference of the sines to get the *cheda*, and twice the radius over the *cheda* is the
 difference of the arcs. Exactly, that quantity is `2R tan((θ₂ − θ₁)/2)`, so it approximates the
 arc difference `R(θ₂ − θ₁)` because `tan x ≈ x` for small `x`. -/
@@ -233,18 +290,18 @@ theorem large_arc_identity (R θ₁ θ₂ : ℝ) (h : cos θ₂ + cos θ₁ ≠ 
   · field_simp
 
 /-- **The rule's error for a step of `225′`.** With Mādhava's radius `r = 3437′44″48‴` and a step of
-`225′` (one step of his sine table), the excess `2r tan(225′/2r) − 225′` is between `4″48‴` and
-`4″50‴` (288 and 290 thirds); Krishnachandran gives `4″49‴`. -/
+`225′` (one step of his sine table), the excess `2r tan(225′/2r) − 225′` is between 289 and
+289½ thirds, so `4″49‴` both cut down and rounded to the third, as Krishnachandran gives it. -/
 theorem large_arc_error :
-    288 < 24751776 * tan ((810000 / 24751776 : ℚ) : ℝ) - 810000 ∧
-      24751776 * tan ((810000 / 24751776 : ℚ) : ℝ) - 810000 < 290 := by
+    289 < 24751776 * tan ((810000 / 24751776 : ℚ) : ℝ) - 810000 ∧
+      24751776 * tan ((810000 / 24751776 : ℚ) : ℝ) - 810000 < 289 + 1 / 2 := by
   -- rational brackets: sin between two partial sums, cos within `x⁴·5/96` of `1 − x²/2`
-  have k1 : (288 : ℚ) < 24751776 * (sinSum (2 * 1) (810000 / 24751776) /
+  have k1 : (289 : ℚ) < 24751776 * (sinSum (2 * 1) (810000 / 24751776) /
       (1 - (810000 / 24751776 : ℚ) ^ 2 / 2 + (810000 / 24751776 : ℚ) ^ 4 * (5 / 96))) - 810000 := by
     decide +kernel
   have k2 : 24751776 * (sinSum (2 * 1 + 1) (810000 / 24751776) /
       (1 - (810000 / 24751776 : ℚ) ^ 2 / 2 - (810000 / 24751776 : ℚ) ^ 4 * (5 / 96))) - 810000 <
-      (290 : ℚ) := by
+      (289 + 1 / 2 : ℚ) := by
     decide +kernel
   generalize hxq : (810000 / 24751776 : ℚ) = xq at k1 k2 ⊢
   have hx0 : (0 : ℝ) ≤ (xq : ℝ) := by rw [← hxq]; push_cast; norm_num
@@ -269,10 +326,12 @@ theorem large_arc_error :
   have hs0 : (0 : ℝ) < ((sinSum (2 * 1) xq : ℚ) : ℝ) := by
     have : (0 : ℚ) < sinSum (2 * 1) xq := by rw [← hxq]; decide +kernel
     exact_mod_cast this
-  have k1' : (288 : ℝ) < 24751776 * (((sinSum (2 * 1) xq : ℚ) : ℝ) / (cHi : ℝ)) - 810000 := by
+  have k1' : (289 : ℝ) < 24751776 * (((sinSum (2 * 1) xq : ℚ) : ℝ) / (cHi : ℝ)) - 810000 := by
     exact_mod_cast k1
-  have k2' : 24751776 * (((sinSum (2 * 1 + 1) xq : ℚ) : ℝ) / (cLo : ℝ)) - 810000 < (290 : ℝ) := by
-    exact_mod_cast k2
+  have k2' : 24751776 * (((sinSum (2 * 1 + 1) xq : ℚ) : ℝ) / (cLo : ℝ)) - 810000 <
+      (289 + 1 / 2 : ℝ) := by
+    have := Rat.cast_lt (K := ℝ) |>.mpr k2
+    push_cast at this; linarith
   rw [Real.tan_eq_sin_div_cos]
   have tLo : ((sinSum (2 * 1) xq : ℚ) : ℝ) / (cHi : ℝ) ≤ sin xq / cos xq :=
     div_le_div₀ (by linarith) sLo hcos cosHi
@@ -292,8 +351,9 @@ theorem large_arc_example :
       3600 * 3600 + 166274 = 3646 * 3600 + 11 * 60 + 14 := by
   decide
 
-/-- **And it is accurate.** The true sine of `3646′11″14‴` (on the circle of radius `10800/π`) is
-within one third of arc of `3000′`. -/
+/-- **Its sine is within a third of `3000′`.** The true sine of `3646′11″14‴` (on the circle of
+radius `10800/π`) is within one third of arc of `3000′`. The arc itself is a little further off:
+between one and two thirds above the true arc (`large_arc_example_arc`). -/
 theorem large_arc_example_accurate :
     |Rth * sin (13126274 * π / 38880000) - 10800000| < 1 := by
   have hlo := piLo_lt_pi
@@ -338,6 +398,75 @@ theorem large_arc_example_accurate :
           gcongr; linarith
     linarith
 
+/-- Rational brackets for `Rth · sin(aπ/38880000)`, the sine (in thirds) of an arc of `a` thirds,
+for `0 ≤ a ≤ 19000000` (arcs up to about `88°`). -/
+theorem rthSin_bounds {a : ℚ} (h0 : 0 ≤ a) (h1 : a ≤ 19000000) :
+    ((38880000 * sinSum (2 * 4) (a * piLo / 38880000) / piHi : ℚ) : ℝ) ≤
+        Rth * sin (a * π / 38880000) ∧
+      Rth * sin (a * π / 38880000) ≤
+        ((38880000 * sinSum (2 * 4 + 1) (a * piHi / 38880000) / piLo : ℚ) : ℝ) := by
+  have hlo := piLo_lt_pi
+  have hhi := pi_lt_piHi
+  have hpi0 : 0 < π := Real.pi_pos
+  have hpi2 := Real.pi_gt_d2
+  have ha0 : (0 : ℝ) ≤ a := by exact_mod_cast h0
+  have ha1 : (a : ℝ) ≤ 19000000 := by exact_mod_cast h1
+  set x : ℝ := a * π / 38880000 with hx
+  have exl : (((a * piLo / 38880000 : ℚ)) : ℝ) = a * (piLo : ℝ) / 38880000 := by push_cast; ring
+  have exh : (((a * piHi / 38880000 : ℚ)) : ℝ) = a * (piHi : ℝ) / 38880000 := by push_cast; ring
+  have hloq : (3 : ℝ) ≤ piLo := by simp only [piLo]; norm_num
+  have hhiq : (piHi : ℝ) ≤ 16 / 5 := by simp only [piHi]; norm_num
+  have ahi : (a : ℝ) * piHi ≤ 19000000 * (16 / 5) := by
+    have : (0 : ℝ) ≤ piHi := by linarith
+    nlinarith
+  have l0 : (0 : ℝ) ≤ ((a * piLo / 38880000 : ℚ) : ℝ) := by rw [exl]; positivity
+  have l2 : ((a * piLo / 38880000 : ℚ) : ℝ) ≤ 2 := by rw [exl]; nlinarith
+  have h0' : (0 : ℝ) ≤ ((a * piHi / 38880000 : ℚ) : ℝ) := by rw [exh]; nlinarith
+  have h2 : ((a * piHi / 38880000 : ℚ) : ℝ) ≤ 2 := by rw [exh]; nlinarith
+  have hsl := sinSum_le_sin l0 l2 4
+  have hsh := sin_le_sinSum h0' h2 4
+  have m1 : sin ((a * piLo / 38880000 : ℚ) : ℝ) ≤ sin x :=
+    Real.sin_le_sin_of_le_of_le_pi_div_two (by nlinarith) (by rw [hx]; nlinarith)
+      (by rw [exl, hx]; gcongr)
+  have m2 : sin x ≤ sin ((a * piHi / 38880000 : ℚ) : ℝ) :=
+    Real.sin_le_sin_of_le_of_le_pi_div_two (by rw [hx]; nlinarith) (by rw [exh]; linarith)
+      (by rw [exh, hx]; gcongr)
+  have hsx : 0 ≤ sin x :=
+    Real.sin_nonneg_of_nonneg_of_le_pi (by positivity) (by rw [hx]; nlinarith)
+  rw [Rth_mul_sin]
+  push_cast
+  constructor
+  · calc 38880000 * ((sinSum (2 * 4) (a * piLo / 38880000) : ℚ) : ℝ) / (piHi : ℝ)
+        ≤ 38880000 * sin x / (piHi : ℝ) := by gcongr; all_goals push_cast at hsl m1 ⊢; linarith
+      _ ≤ 38880000 * sin x / π := by gcongr
+  · calc 38880000 * sin x / π ≤ 38880000 * sin x / (piLo : ℝ) := by gcongr
+      _ ≤ 38880000 * ((sinSum (2 * 4 + 1) (a * piHi / 38880000) : ℚ) : ℝ) / (piLo : ℝ) := by
+        gcongr; push_cast at hsh m2 ⊢; linarith
+
+/-- **The arc found is between one and two thirds too long.** The true arc whose sine is `3000′`
+lies between `13126272‴` and `13126273‴` (`3646′11″12‴` and `3646′11″13‴`): the first has a sine
+below `3000′`, the second one above. So the rule's `3646′11″14‴` is between one and two thirds above
+the true arc; its sine is closer, within one third of `3000′` (`large_arc_example_accurate`),
+because the sine there grows only about half as fast as the arc. -/
+theorem large_arc_example_arc :
+    Rth * sin (13126272 * π / 38880000) < 10800000 ∧
+      10800000 < Rth * sin (13126273 * π / 38880000) := by
+  have c1 : 38880000 * sinSum (2 * 4 + 1) (13126272 * piHi / 38880000) / piLo <
+      (10800000 : ℚ) := by
+    decide +kernel
+  have c2 : (10800000 : ℚ) <
+      38880000 * sinSum (2 * 4) (13126273 * piLo / 38880000) / piHi := by
+    decide +kernel
+  have b1 := (rthSin_bounds (a := 13126272) (by norm_num) (by norm_num)).2
+  have b2 := (rthSin_bounds (a := 13126273) (by norm_num) (by norm_num)).1
+  have c1' : ((38880000 * sinSum (2 * 4 + 1) (13126272 * piHi / 38880000) / piLo : ℚ) : ℝ) <
+      10800000 := by exact_mod_cast c1
+  have c2' : (10800000 : ℝ) <
+      ((38880000 * sinSum (2 * 4) (13126273 * piLo / 38880000) / piHi : ℚ) : ℝ) := by
+    exact_mod_cast c2
+  push_cast at b1 b2 c1' c2'
+  constructor <;> linarith
+
 /-! ## 5. How accurate is the table? -/
 
 /-- Mādhava's radius `R = 10800/π`, in arcminutes. -/
@@ -376,6 +505,28 @@ theorem h_strictMono {s₁ s₂ : ℝ} (h1 : 0 ≤ s₁) (h12 : s₁ < s₂) (h2
   have := mul_lt_mul_of_pos_left key hR
   rw [mul_sub, mul_sub, e1, e2] at this
   linarith
+
+/-- **The arc of each entry exists and is unique.** For every excess `K` from `0` to `2400′` (so for
+each `k″`, `k = 1, …, 24`) there is exactly one arc `s` in `[0, 6000′]` that exceeds its sine by
+`K`. The theorems below are stated for that arc. -/
+theorem exists_arc {K : ℝ} (hK0 : 0 ≤ K) (hK : K ≤ 2400) :
+    ∃! s, 0 ≤ s ∧ s ≤ 6000 ∧ h s = K := by
+  have hc : Continuous h := by unfold h; fun_prop
+  have h0 : h 0 = 0 := by simp [h]
+  have h6 : 2400 ≤ h 6000 := by
+    have hR : R ≤ 3600 := by
+      unfold R; rw [div_le_iff₀ Real.pi_pos]; linarith [Real.pi_gt_three]
+    have := Real.sin_le_one (6000 / R)
+    have hR0 := R_pos
+    unfold h; nlinarith
+  obtain ⟨s, ⟨hs0, hs1⟩, hs⟩ :=
+    intermediate_value_Icc (by norm_num : (0 : ℝ) ≤ 6000) hc.continuousOn
+      (show K ∈ Set.Icc (h 0) (h 6000) by rw [h0]; exact ⟨hK0, by linarith⟩)
+  refine ⟨s, ⟨hs0, hs1, hs⟩, fun t ⟨ht0, ht1, ht⟩ => ?_⟩
+  by_contra hne
+  rcases lt_or_gt_of_ne hne with hlt | hlt
+  · have := h_strictMono ht0 hlt hs1; linarith
+  · have := h_strictMono hs0 hlt ht1; linarith
 
 /-- A rational lower bound for `h s` (arcminutes), from `sin x ≤ x − x³/6 + x⁵/120`. -/
 def hLowQ (s : ℚ) : ℚ :=
@@ -522,8 +673,8 @@ theorem nearest_checks : ∀ i ∈ goodIdx,
   decide +kernel
 
 /-- **21 of the 24 are exact to the second.** For every `k` except `20, 21, 23`: if `s` is the arc
-that exceeds its sine by exactly `k` seconds, its sine `s − k″` is within half a second of the
-verse's value. (Entry `i` is `k = i + 1`.) -/
+that exceeds its sine by exactly `k` seconds (it exists and is unique, `exists_arc`), its sine
+`s − k″` is within half a second of the verse's value. (Entry `i` is `k = i + 1`.) -/
 theorem table_nearest (i : ℕ) (hi : i ∈ goodIdx)
     {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 6000) (hs : h s = ((i + 1 : ℕ) : ℝ) / 60) :
     |(s - ((i + 1 : ℕ) : ℝ) / 60) - (mins (verseValues.getD i 0) : ℝ)| < 1 / 120 := by
@@ -553,10 +704,11 @@ theorem low_checks : ∀ i ∈ [19, 20, 22],
   decide +kernel
 
 /-- **The other three are low, but by less than 1.2″.** At `k = 20, 21, 23` the exact sine is
-at least half a second above the verse's value, and less than `1.2″` above it. -/
+more than half a second above the verse's value, so the verse's value is not the nearest second,
+and less than `1.2″` above it (numerically, by `1.10″`, `0.53″` and `0.57″`). -/
 theorem table_low (i : ℕ) (hi : i ∈ [19, 20, 22])
     {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 6000) (hs : h s = ((i + 1 : ℕ) : ℝ) / 60) :
-    1 / 120 ≤ (s - ((i + 1 : ℕ) : ℝ) / 60) - (mins (verseValues.getD i 0) : ℝ) ∧
+    1 / 120 < (s - ((i + 1 : ℕ) : ℝ) / 60) - (mins (verseValues.getD i 0) : ℝ) ∧
       (s - ((i + 1 : ℕ) : ℝ) / 60) - (mins (verseValues.getD i 0) : ℝ) < 1 / 50 := by
   obtain ⟨c0, c1, c2, c3⟩ := low_checks i hi
   generalize hb : mins (verseValues.getD i 0) + ((i + 1 : ℕ) : ℚ) / 60 + 1 / 120 = b at c0 c2
@@ -569,7 +721,7 @@ theorem table_low (i : ℕ) (hi : i ∈ [19, 20, 22])
     rw [← hb]; push_cast; ring
   have ec : (c : ℝ) = (mins (verseValues.getD i 0) : ℝ) + ((i + 1 : ℕ) : ℝ) / 60 + 1 / 50 := by
     rw [← hc]; push_cast; ring
-  have sb := le_of_hUpQ_le b0.le (by linarith) c2'.le hs0 hs
+  have sb := lt_of_hUpQ b0.le (by linarith) c2' hs0 hs
   have sc := lt_of_hLowQ (by linarith) c1'.le c3' hs1 hs
   constructor <;> linarith
 
@@ -581,12 +733,17 @@ theorem printed_checks : ∀ i ∈ [6, 17],
         ((i + 1 : ℕ) : ℚ) / 60 := by
   decide +kernel
 
-/-- **Where the readings differ, the verse is right.** At `k = 7` and `k = 18` the printed values
-are at least half a second below the exact sine, while the verse's values are the nearest second
-(`table_nearest`). -/
+/-- **At `k = 7` and `18` the printed values are not the nearest second.** There the printed
+values are more than half a second below the exact sine, while the verse's values are the nearest
+second (`table_nearest`). At `k = 7` this is nearly a tie: the exact sine is within one third of
+arc of the midpoint `202′08½″` (`entry7_tie`), so the verse's `09″` and the printed `08″` are
+about `0.48″` and `0.52″` away, and the case for 9 rests on the letter (*dh*, `dh_positions`),
+not on the arithmetic. At `k = 18` the verse is clearly the closer (about `0.34″` against
+`0.66″`). At `k = 23` neither is the nearest; the printed value, one second below the verse's, is
+then more than `1.5″` low (`table_low`). -/
 theorem printed_low (i : ℕ) (hi : i ∈ [6, 17])
     {s : ℝ} (hs0 : 0 ≤ s) (hs : h s = ((i + 1 : ℕ) : ℝ) / 60) :
-    1 / 120 ≤ (s - ((i + 1 : ℕ) : ℝ) / 60) - (mins (arcsinPrinted.getD i 0) : ℝ) := by
+    1 / 120 < (s - ((i + 1 : ℕ) : ℝ) / 60) - (mins (arcsinPrinted.getD i 0) : ℝ) := by
   obtain ⟨c0, c1, c2⟩ := printed_checks i hi
   generalize hb : mins (arcsinPrinted.getD i 0) + ((i + 1 : ℕ) : ℚ) / 60 + 1 / 120 = b at c0 c1 c2
   have b0 : (0 : ℝ) < (b : ℝ) := Rat.cast_pos.mpr c0
@@ -594,8 +751,33 @@ theorem printed_low (i : ℕ) (hi : i ∈ [6, 17])
   have c2' : (hUpQ b : ℝ) < ((i + 1 : ℕ) : ℝ) / 60 := by rw [← kcast]; exact Rat.cast_lt.mpr c2
   have eb : (b : ℝ) = (mins (arcsinPrinted.getD i 0) : ℝ) + ((i + 1 : ℕ) : ℝ) / 60 + 1 / 120 := by
     rw [← hb]; push_cast; ring
-  have sb := le_of_hUpQ_le b0.le b1.le c2'.le hs0 hs
+  have sb := lt_of_hUpQ b0.le b1.le c2' hs0 hs
   linarith
+
+/-- **Entry 7 is nearly a tie.** At `k = 7` the exact sine exceeds the printed `202′08″` by more
+than half a second plus half a third, and by less than half a second plus one third: it lies just
+above the midpoint between the printed `08″` and the verse's `09″`. -/
+theorem entry7_tie {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 6000) (hs : h s = 7 / 60) :
+    1 / 120 + 1 / 7200 < (s - 7 / 60) - (mins 20208 : ℝ) ∧
+      (s - 7 / 60) - (mins 20208 : ℝ) < 1 / 120 + 1 / 3600 := by
+  have c2 : hUpQ (mins 20208 + 7 / 60 + 1 / 120 + 1 / 7200) < 7 / 60 := by decide +kernel
+  have c3 : 7 / 60 < hLowQ (mins 20208 + 7 / 60 + 1 / 120 + 1 / 3600) := by decide +kernel
+  generalize hb : mins 20208 + 7 / 60 + 1 / 120 + 1 / 7200 = b at c2
+  generalize hc : mins 20208 + 7 / 60 + 1 / 120 + 1 / 3600 = c at c3
+  have hm : (mins 20208 : ℝ) = 202 + 8 / 60 := by simp only [mins]; push_cast; norm_num
+  have eb : (b : ℝ) = (mins 20208 : ℝ) + 7 / 60 + 1 / 120 + 1 / 7200 := by
+    rw [← hb]; push_cast; ring
+  have ec : (c : ℝ) = (mins 20208 : ℝ) + 7 / 60 + 1 / 120 + 1 / 3600 := by
+    rw [← hc]; push_cast; ring
+  have c2' : (hUpQ b : ℝ) < 7 / 60 := by
+    have := Rat.cast_lt (K := ℝ) |>.mpr c2
+    push_cast at this; linarith
+  have c3' : 7 / 60 < (hLowQ c : ℝ) := by
+    have := Rat.cast_lt (K := ℝ) |>.mpr c3
+    push_cast at this; linarith
+  have sb := lt_of_hUpQ (by rw [eb, hm]; norm_num) (by rw [eb, hm]; norm_num) c2' hs0 hs
+  have sc := lt_of_hLowQ (by rw [ec, hm]; norm_num) (by rw [ec, hm]; norm_num) c3' hs1 hs
+  constructor <;> linarith
 
 /-- The comparison behind `cubic_rule_off`. -/
 theorem cubic_check :
@@ -637,9 +819,6 @@ theorem cubic_rule_off {mc s : ℝ} (hmc : 0 ≤ mc) (hcube : mc ^ 3 = 24 * R ^ 
   push_cast at hn'
   rw [hm] at hn'
   linarith
-
-/-! ## 6. The Yuktibhāṣā's circumference, an example -/
-
 
 /-- **The cube root is the arc, to within 3″.** Under the same hypotheses as `cubic_rule_off`, the
 cube root `(24R²/10)^{1/3}` lies between `s − 3″` and the exact arc `s` (it is `304′58.03″`; the arc
@@ -683,9 +862,13 @@ theorem cubic_is_arc {mc s : ℝ} (hmc : 0 ≤ mc) (hcube : mc ^ 3 = 24 * R ^ 2 
     rw [hmp] at this
     norm_num at this
 
-/-- **Tampurān's example** (Krishnachandran §8.2). For a diameter of `1400′` the true
-circumference `1400π` is `4398′13″47‴` to the nearest third; the hand computation he reports gives
-`4398′14″24‴`, 37 thirds high. -/
+/-! ## 6. The Yuktibhāṣā's circumference, an example -/
+
+/-- **Tampurān's example** (Krishnachandran, arXiv:2411.08296, §8.2 and Figure 4, which attribute
+it to Rāmavarma (Maru) Tampurān). For a diameter of `1400′` the true circumference `1400π` is
+`4398′13″47‴` to the nearest third. The worked computation, which starts from `22/7` (`4400′`)
+and is carried out in sexagesimal, ends at `4398′14″24‴`, 37 thirds high. Where that comes from is
+`tampuran_delta`. -/
 theorem tampuran_example :
     round ((1400 * 3600 : ℝ) * π) = 15833627 ∧ 15833627 = 4398 * 3600 + 13 * 60 + 47 ∧
       4398 * 3600 + 14 * 60 + 24 = 15833627 + 37 := by
@@ -695,11 +878,26 @@ theorem tampuran_example :
   rw [round_eq, Int.floor_eq_iff]
   constructor <;> push_cast <;> norm_num <;> linarith
 
+/-- **Where the 37 thirds come from**, in thirds of arc. In Krishnachandran's Figure 4 the
+correction `Δ` is the difference of `700′13″17‴` and `699′46″43‴`, which is `26″34‴`, but the
+figure writes `26″24‴`. The step from `Δ` to `δ = Δ + Δ³/(6D²)` adds less than a third. From
+`4400′`, four times `26″24‴` gives the figure's `4398′14″24‴`; four times `26″34‴` would give
+`4398′13″44‴`, 3 thirds low. (The figure's result also equals `1400 × 3.1416` exactly.) Whether
+`26″24‴` is a slip in the computation or in its printing, we cannot say. -/
+theorem tampuran_delta :
+    (700 * 3600 + 13 * 60 + 17) - (699 * 3600 + 46 * 60 + 43) = 26 * 60 + 34 ∧
+      1594 ^ 3 < 6 * (1400 * 3600) ^ 2 ∧
+      4400 * 3600 - 4 * (26 * 60 + 24) = 4398 * 3600 + 14 * 60 + 24 ∧
+      4400 * 3600 - 4 * (26 * 60 + 34) = 4398 * 3600 + 13 * 60 + 44 ∧
+      ((4398 * 3600 + 14 * 60 + 24 : ℕ) : ℚ) = 1400 * 3600 * (31416 / 10000) := by
+  norm_num
+
 /-! ## 7. The small-arc rule, run backwards -/
 
-/-- **The arc of a small sine** (*Tantrasaṅgraha* 2.37, as Śaṅkara Vāriyar explains it):
-`arc ≈ jyā + jyā³/(6R²)`. On the unit circle, for `0 ≤ x ≤ ½`, `arcsin x` is `x + x³/6` within
-`x⁵/9`. -/
+/-- **The arc of a small sine** (*Tantrasaṅgraha* 2.37, as Śaṅkara Vāriyar explains it;
+Krishnachandran §4.2): `arc ≈ jyā + jyā³/(6R²)`. On the unit circle, for `0 ≤ x ≤ ½`, `arcsin x`
+is `x + x³/6` within `x⁵/9`. This is the rule applied once, the first step of Vāriyar's iteration
+(section 3), which repeats it. -/
 theorem inverse_small_arc {x : ℝ} (hx0 : 0 ≤ x) (hx : x ≤ 1 / 2) :
     |arcsin x - (x + x ^ 3 / 6)| ≤ x ^ 5 / 9 := by
   set θ := arcsin x with hθdef

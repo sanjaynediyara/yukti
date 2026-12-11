@@ -17,7 +17,16 @@ const text = readFileSync("Yukti/Verses/Text.lean", "utf8");
 const strings = [...text.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((m) => m[1]);
 const extra = ["ഹിമാദ്രിര്‍വേദഭാവനഃ", "ഹിമാദ്രിർവേദഭാവനഃ", "മധ്യമം വിദ്ധി ദോഹനം", "cakravākam", "divyamaṇi",
   "viśvambharī", "citrāmbarī", "sūryakāntam", "siṃhendramadhyamam", "kanakāṅgī", "ratnāṅgī", "vidvān",
-  "ಶ್ರೇಷ್ಠಂ ನಾಮ ವರಿಷ್ಠಾನಾಂ", "శ్రేష్ఠం నామ వరిష్ఠానాం", "māyāmāḻavagauḷa", "x", "", "kṣa", "jña"];
+  "ಶ್ರೇಷ್ಠಂ ನಾಮ ವರಿಷ್ಠಾನಾಂ", "శ్రేష్ఠం నామ వరిష్ఠానాం", "māyāmāḻavagauḷa", "x", "", "kṣa", "jña",
+  // the other melakarta names read in Yukti/Verses/Chronograms.lean
+  "jhaṅkāradhvani", "gāṅgeyabhūṣaṇī", "ṣaḍvidhamārgiṇī", "dharmavatī", "kāntāmaṇi", "śyāmalāṅgī",
+  "jyotisvarūpiṇī", "māyāmāḷavagauḷa", "kharaharapriyā", "harikāmbhojī", "dhīraśaṅkarābharaṇam",
+  "mecakalyāṇī", "rasikapriyā",
+  // other strings read in Lean theorems: the dot reph, the letter-for-letter nasals, the unsplit
+  // Nārāyaṇīyam words, two variant sine lines and the proposed arcsine half-line
+  "ഹിമാദ്രിൎവേദഭാവനഃ", "ഛന്നഭോഗാശയാമ്ബികാ", "രാത്രൌ ദര്പണമഭ്രാങ്ഗം", "നാഗസ്തുങ്ഗനഖോ ബലീ",
+  "മായുരാരോഗ്യസൌഖ്യം", "śaśī rātrau himāhārō", "chāyālayō gajō nīlō",
+  "śreṣṭhakaḷatramamāśādhātrī dhūpo'gnināmbutilavanagaḥ"];
 const base = [...new Set([...strings, ...extra])];
 
 // Spoil each string three ways, deterministically.

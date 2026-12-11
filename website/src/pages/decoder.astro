@@ -10,7 +10,7 @@ const grid = [["1", "ka", "ṭa", "pa", "ya"], ["2", "kha", "ṭha", "pha", "ra"
   <header class="band"><div class="wrap">
     <span class="kicker"><span class="ml">കടപയാദി</span> · kaṭapayādi</span>
     <h1>Read a verse yourself</h1>
-    <p class="lede">Type or paste a verse in Malayalam, Devanagari, Kannada, Telugu or romanised Sanskrit. This is the same reader as the Lean, written again in JavaScript; the two agree on all {agree.readings.toLocaleString("en")} test readings, including {agree.refused.toLocaleString("en")} spoiled ones both refuse.</p>
+    <p class="lede">Type or paste a verse in Malayalam, Devanagari, Kannada, Telugu or romanised Sanskrit. This is the same reader as the Lean, written again in JavaScript; the two agree on all {agree.readings.toLocaleString("en")} test readings: the verses and spoiled copies of them, each given to the readers for all five scripts, under both conjunct rules. Of these, {agree.refused.toLocaleString("en")} are refused by both, nearly all because the text was read as the wrong script.</p>
   </div></header>
   <section class="band leafband"><div class="wrap">
     <div class="panel" style="display:grid;gap:14px">
@@ -25,8 +25,8 @@ const grid = [["1", "ka", "ṭa", "pa", "ya"], ["2", "kha", "ṭha", "pha", "ra"
   <section class="band"><div class="wrap two">
     <div>
       <h2>The rule</h2>
-      <p>As <Nm k="sankaravarman" /> put it in 1823: <i>na</i>, <i>ña</i> and the vowels are zero; the consonants count from <i>ka</i>, <i>ṭa</i>, <i>pa</i> and <i>ya</i>; in a conjunct only the last consonant counts; a consonant without a vowel counts for nothing. And the digits are read leftward (<i>aṅkānāṃ vāmato gatiḥ</i>): the first syllable is the units.</p>
-      <p>The rule is not quite universal. The names of the Carnatic <i>melakarta</i> rāgas carry their number in the first two syllables, but <i>Cakravākam</i> (16), <i>Divyamaṇi</i> (48), <i>Viśvambharī</i> (54) and <i>Citrāmbarī</i> (66) take the <i>first</i> consonant of a conjunct, and <i>Siṃhendramadhyamam</i> (57) needs its anusvāra sounded as m (<i>simha</i>) and the first consonant. The <Nm k="narayaniyam" />'s last words, <span class="ml">ആയുരാരോഗ്യസൗഖ്യം</span> (āyurārogyasaukhyam), are the day it was finished: Kali day 1 712 210. Counting the first day of the Kali age as day 0, that is Monday 28 November 1586 (Julian); counting it as day 1, Sunday 27 November. Kerala keeps the completion on 28 Vṛścikam, a Sunday by one published reckoning, and Charles Whish, who collected a palm-leaf copy before 1833, wrote "27th November 1586" on its cover board. <a href="/manuscripts/">See the manuscript.</a></p>
+      <p>As <Nm k="sankaravarman" /> put it in the <Nm k="sadratnamala" /> (c. 1820): <i>na</i>, <i>ña</i> and the vowels are zero; the consonants count from <i>ka</i>, <i>ṭa</i>, <i>pa</i> and <i>ya</i>; in a conjunct only the last consonant counts; a consonant without a vowel counts for nothing. And the digits are read leftward (<i>aṅkānāṃ vāmato gatiḥ</i>): the first syllable is the units.</p>
+      <p>The rule is not universal. The names of the Carnatic <i>melakarta</i> rāgas carry their number in the first two syllables, and where those hold a conjunct the names go both ways: <i>Ratnāṅgī</i> (2) and <i>Sūryakāntam</i> (17) count its last consonant, but <i>Cakravākam</i> (16), <i>Divyamaṇi</i> (48), <i>Viśvambharī</i> (54), <i>Śyāmalāṅgī</i> (55), <i>Citrāmbarī</i> (66) and <i>Jyotisvarūpiṇī</i> (68) take the <i>first</i>, and <i>Siṃhendramadhyamam</i> (57) needs its anusvāra sounded as m (<i>simha</i>) and the first consonant. The <Nm k="narayaniyam" />'s last words, <span class="ml">ആയുരാരോഗ്യസൗഖ്യം</span> (āyurārogyasaukhyam), are the day it was finished: Kali day 1 712 210. Counting the first day of the Kali age as day 0, that is Monday 28 November 1586 (Julian); counting it as day 1, Sunday 27 November. Kerala keeps the completion on 28 Vṛścikam, a Sunday by one published reckoning, and the palm-leaf copy that Charles Whish collected by 1833 carries a note in ink on its cover board, taken to be his, giving "27th November 1586". <a href="/manuscripts/">See the manuscript.</a></p>
     </div>
     <div class="scroll"><table>
       <thead><tr><th class="n">digit</th><th>ka-row</th><th>ṭa-row</th><th>pa-row</th><th>ya-row</th></tr></thead>
@@ -52,7 +52,7 @@ const grid = [["1", "ka", "ṭa", "pa", "ya"], ["2", "kha", "ṭha", "pha", "ra"
   const $ = (id: string) => document.getElementById(id)!;
   const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
   let rule = "last";
-  const presets: [string, string][] = [["7½° (IAST)", V.iast[1]], ["7½° (Malayalam)", V.mal[1]], ["15°, one third low", V.mal[3]], ["33¾°, with ḷa", V.iast[8]], ["Sadratnamālā π", V.sadratna.iast], ["Karaṇapaddhati π", V.karana.circumference], ["Nārāyaṇīyam", "ആയുരാരോഗ്യസൗഖ്യം"], ["vidvān", "vidvān"], ["cakra·vākam, rāga 16: try both rules", "cakra"], ["Devanagari", V.dev[0]]];
+  const presets: [string, string][] = [["7½° (roman letters)", V.iast[1]], ["7½° (Malayalam)", V.mal[1]], ["15°, one third low", V.mal[3]], ["33¾°, with ḷa", V.iast[8]], ["Sadratnamālā π", V.sadratna.iast], ["Karaṇapaddhati π", V.karana.circumference], ["Nārāyaṇīyam", "ആയുരാരോഗ്യസൗഖ്യം"], ["vidvān", "vidvān"], ["cakra·vākam, rāga 16: try both rules", "cakra"], ["Devanagari", V.dev[0]]];
   $("presets").innerHTML = presets.map(([l], i) => `<button class="chip" data-p="${i}">${esc(l)}</button>`).join("");
   $("presets").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>(".chip"); if (b) { ($("kin") as HTMLInputElement).value = presets[+b.dataset.p!][1]; read(); } });
   function read() {

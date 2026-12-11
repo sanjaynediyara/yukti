@@ -34,7 +34,7 @@ export function octant(box, Wd, H, n) {
   box.innerHTML = `<svg viewBox="0 0 ${Wd} ${H}">${g}</svg>`;
   let L = 0, U = 0;
   for (let i = 0; i < n; i++) { L += 1 / n / (1 + ((i + 1) / n) ** 2); U += 1 / n / (1 + (i / n) ** 2); }
-  return { L, U, up: U + 1 / (6 * n * n) };
+  return { L, U };
 }
 
 /** The k-th convergent of 1/(x + 2²/(x + 4²/(x + ⋯))); F_k(n) = K(k, 4n). */
@@ -117,6 +117,15 @@ export function cyclicQuad(box, Wd, H, th) {
   let g = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${css("--rule")}" stroke-width="2"/>`;
   g += `<polygon points="${P.map((q) => q.join(",")).join(" ")}" fill="${css("--leaf")}" fill-opacity=".35" stroke="${ink}" stroke-width="2"/>`;
   g += `<line x1="${P[0][0]}" y1="${P[0][1]}" x2="${P[2][0]}" y2="${P[2][1]}" stroke="${leaf2}" stroke-dasharray="5 5"/><line x1="${P[1][0]}" y1="${P[1][1]}" x2="${P[3][0]}" y2="${P[3][1]}" stroke="${leaf2}" stroke-dasharray="5 5"/>`;
+  // Name the diagonals p (P0–P2) and q (P1–P3) a third of the way along from P0 and from P3, beside
+  // the line on the side away from the centre, so the two names stay apart and clear of R.
+  const diag = (i, j, name) => {
+    const [x1, y1] = P[i], [x2, y2] = P[j], x = x1 + (x2 - x1) / 3, y = y1 + (y2 - y1) / 3, l = Math.hypot(x2 - x1, y2 - y1) || 1;
+    let nx = (y1 - y2) / l, ny = (x2 - x1) / l;
+    if (nx * (x - cx) + ny * (y - cy) < 0) { nx = -nx; ny = -ny; }
+    return `<text x="${x + nx * 13}" y="${y + ny * 13 + 4}" text-anchor="middle" fill="${leaf2}">${name}</text>`;
+  };
+  g += diag(0, 2, "p") + diag(3, 1, "q");
   g += `<line x1="${cx}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="${red}"/><text x="${cx + r / 2}" y="${cy - 8}" text-anchor="middle" fill="${red}">R</text>`;
   ["a", "b", "c", "d"].forEach((n, i) => { const A = P[i], B = P[(i + 1) % 4], mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2, ox = mx - cx, oy = my - cy, l = Math.hypot(ox, oy) || 1; g += `<text x="${mx + ox / l * 16}" y="${my + oy / l * 16 + 4}" text-anchor="middle">${n}</text>`; });
   P.forEach((q, i) => { g += `<circle cx="${q[0]}" cy="${q[1]}" r="12" fill="${ink}" data-q="${i}" style="cursor:grab"/>`; });

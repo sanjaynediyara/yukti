@@ -8,22 +8,22 @@ import Theorems from "../components/Theorems.astro";
   <header class="band"><div class="wrap">
     <span class="kicker"><span class="ml">യുക്തിഭാഷ</span> · chapter 7 · <span class="ml">ജ്യാനയനം</span> (jyānayana)</span>
     <h1>The sine series, by second differences</h1>
-    <p class="lede"><Nm k="madhava" />'s <b>sin s = s − s³/3! + s⁵/5! − ⋯</b>, three centuries before Newton, derived in the <Nm k="yuktibhasa" /> from differences of sines, summed twice. Lean proves each step, and the series, without Mathlib's own proof of it or its Taylor bounds: a check on every build walks all {deps.sine.dependencies.toLocaleString("en")} declarations the proof rests on.</p>
-    <p class="mute" style="font-size:15px"><b>What Lean borrows.</b> The proof is not free of calculus. Two helper facts use the derivative of the sine, which the <i>Yuktibhāṣā</i> does not have: sin x ≤ x, and n·sin(s/n) → s as the pieces shrink. The handling of limits is modern too. Taken from Mathlib directly: {deps.sine.takenFromMathlib.map((n: string) => <><code>{n}</code> </>)}</p>
+    <p class="lede"><Nm k="madhava" />'s <b>sin s = s − s³/3! + s⁵/5! − ⋯</b>, found more than two centuries before Newton's, is derived in the <Nm k="yuktibhasa" /> (c. 1530) from differences of sines, summed twice. Lean follows the argument step by step, steps 2 and 4 below by a modern route instead of the text's. It proves the series without the proof of it in Mathlib, Lean's library of mathematics, and without Mathlib's Taylor bounds for the sine: a check on every build walks all {deps.sine.dependencies.toLocaleString("en")} declarations the proof rests on and fails if Mathlib's sine series or those bounds are among them.</p>
+    <p class="mute" style="font-size:15px"><b>What Lean borrows.</b> The proof is not free of calculus. Two helper facts use the derivative of the sine, which the <i>Yuktibhāṣā</i> does not have: sin x ≤ x, and n·sin(s/n) → s as the pieces shrink. The handling of limits is modern too. Mathlib defines the sine through the exponential series, and proves that its derivative is the cosine from a bound on that series; what the check ensures is that no theorem expanding the sine as a series is used. Taken from Mathlib directly: {deps.sine.takenFromMathlib.map((n: string) => <><code>{n}</code> </>)}</p>
   </div></header>
   <section class="band" style="padding-top:0"><div class="wrap two">
     <div>
       <h2>The argument</h2>
       <p><b>1. Cut the arc.</b> Divide the arc s into n equal pieces h = s/n, and look at the sines of kh.</p>
-      <p><b>2. Second differences.</b> The second difference of the sines is proportional to the sine itself: sin((k+1)h) − 2 sin(kh) + sin((k−1)h) = −(2 sin(h/2))² · sin(kh). This is exact.</p>
-      <p><b>3. Repeated summation (<Nm k="varasankalita" />).</b> Summing twice gives, exactly for every N: sin(Nh) = N sin h − (2 sin(h/2))² · Σ (N−k) sin(kh).</p>
-      <p><b>4. Feed the answer back in.</b> First take "the sine is about the arc", sin(kh) ≈ kh: the sum becomes a sum of powers, and in the limit gives s³/3!. Put s − s³/3! back in and get s⁵/5!, and so on.</p>
-      <p><b>5. The limit, with bounds.</b> Each substitution flips the side: partial sums with an odd number of terms lie above sin s, those with an even number below, as the figure shows. Carrying these inequalities through the limit is modern rigour, not the text's, and is marked so in the Lean.</p>
+      <p><b>2. Second differences.</b> The second difference of the sines is proportional to the sine itself: sin((k+1)h) − 2 sin(kh) + sin((k−1)h) = −(2 sin(h/2))² · sin(kh). This is exact. The text gets it from similar triangles; Lean, from the addition formula.</p>
+      <p><b>3. Summing twice.</b> Adding up the second differences gives the differences of the sines, and adding those up gives the sines themselves; exactly, for every N: sin(Nh) = N sin h − (2 sin(h/2))² · Σ (N−k) sin(kh).</p>
+      <p><b>4. Feed the answer back in.</b> First take "the sine is about the arc", sin(kh) ≈ kh, and let n grow: the subtracted sum gives s³/3!. Put s − s³/3! back in and get s⁵/5!, and so on. In the text the sums that arise are repeated sums of 1, 2, …, n (<Nm k="varasankalita" />), and it works back and forth between the sine and the versine (<i>śara</i>); Lean reaches the same terms through sums of powers instead.</p>
+      <p><b>5. The limit, with bounds.</b> Each substitution flips the side: for s ≥ 0, partial sums with an odd number of terms lie above sin s, those with an even number below, as the figure shows. Carrying these inequalities through the limit is modern rigour, not the text's, and is marked so in the Lean.</p>
     </div>
     <div>
       <div class="fig" id="bracket" style="min-height:380px" role="img" aria-label="The sine curve with Mādhava's partial sums alternating above and below it"></div>
       <div class="ctl"><label for="t">Terms of the series: <b id="tval">4</b></label><input type="range" id="t" min="1" max="9" value="4" /></div>
-      <p class="mute" style="font-size:15px">After m terms the error is at most the next term, u²ᵐ⁺¹/(2m+1)!.</p>
+      <p class="mute" style="font-size:15px">For s ≥ 0, after m terms the error is at most the next term, s²ᵐ⁺¹/(2m+1)!.</p>
     </div>
   </div></section>
   <section class="band"><div class="wrap">

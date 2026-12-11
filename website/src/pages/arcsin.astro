@@ -6,18 +6,20 @@ import V from "../data/verses.json";
 import * as D from "../lib/decoder.js";
 import Verse from "../components/Verse.astro";
 import SC from "../data/scansion.json";
-import { exactSine as exact, fmtMinSec as fmt } from "../lib/arcsin.js";
+import { exactSine as exact, fmtMinSec as fmt, fmtSeconds as fmtS } from "../lib/arcsin.js";
 const rows = V.arcsin.rows.map((w, i) => {
   const r = D.read(w, "iast", "last"), v = Number(r.value), k = i + 1, ex = exact(k);
   const vs = Math.floor(v / 100) * 60 + (v % 100), pr = V.arcsin.printed[i], ps = Math.floor(pr / 100) * 60 + (pr % 100);
-  return { k, mal: V.arcsin.mal[i], iast: w, v: fmt(v), pr: fmt(pr), diff: v !== pr, err: vs - ex, perr: ps - ex };
+  return { k, mal: V.arcsin.mal[i], iast: w, v: fmt(v), pr: fmt(pr), diff: v !== pr, ex, err: vs - ex, perr: ps - ex };
 });
+const r7 = rows[6], r18 = rows[17];
+const d2 = (x: number) => Math.abs(x).toFixed(2);
 const A = [1, 1, 3, 12, 55, 273, 1428, 7752];
 const p2 = (k: number) => String(k).padStart(2, "0");
 const aLines = [0, 1, 2, 3, 4, 5].map((l) => ({ units: [1, 2, 3, 4].map((j) => `arcsin_line_${p2(4 * l + j)}`), end: l % 2 ? "॥" : "।", scan: SC.arcsin[l].scan as string, note: SC.arcsin[l].morae === 30 ? "30 morae" : `${SC.arcsin[l].morae} morae: one too many` }));
 const aEmend = {
-  arcsin_line_20: { text: "the nearest second would be 286′ 41″: one syllable would do it, the first (ni, digit 0 → a digit-1 syllable such as ki or pi).", thm: "arcsin_emendations" },
-  arcsin_line_21: { text: "the nearest second would be 291′ 23″: one syllable would do it, the first (śre, digit 2 → a digit-3 consonant).", thm: "arcsin_emendations" },
+  arcsin_line_20: { text: "the nearest second would be 286′ 41″: one syllable would do it, the first (ni, digit 0 → a digit-1 syllable such as ki or pi). But nivṛttajaraḥ is a Sanskrit compound, while kivṛttajaraḥ, pivṛttajaraḥ and the like are not words that we know of, so a copying slip is unlikely.", thm: "arcsin_emendations" },
+  arcsin_line_21: { text: "the nearest second would be 291′ 23″: one syllable would do it, the first (śre, digit 2 → a syllable whose last consonant counts 3, as in śleṣṭha- or geṣṭha-). But śreṣṭhakaḷatra is a Sanskrit compound, while these are not words that we know of, so a copying slip is unlikely.", thm: "arcsin_emendations" },
   arcsin_line_23: { text: "the nearest second would be 300′ 20″: no single-syllable change gives it (two digits would have to change), so a one-syllable slip does not explain it.", thm: "arcsin_emendations" },
 };
 const aWhat: Record<string, string> = {}, aAcc: Record<string, { text: string; thm: string; red?: boolean }> = {};
@@ -25,25 +27,25 @@ rows.forEach((r) => {
   const key = `arcsin_line_${p2(r.k)}`;
   aWhat[key] = `${r.v}, the sine of the arc that exceeds it by ${r.k}″`;
   const e = (r.err >= 0 ? "+" : "−") + Math.abs(r.err).toFixed(2);
-  const printed = r.diff ? ` The printed table (Ramasubramanian and Sriram 2011, reproduced by Krishnachandran 2024) has ${r.pr}, one second less${Math.abs(r.perr) >= 0.5 ? ", which is not the nearest" : ""}.` : "";
+  const printed = r.diff ? ` The printed table (Ramasubramanian and Sriram 2011, reproduced by Krishnachandran 2024) has ${r.pr}, one second less${Math.abs(r.perr) >= 0.5 ? `, which is not the nearest${Math.abs(r.perr) < 0.6 ? `, though only just: the exact value is ${(Math.abs(r.perr) - 0.5).toFixed(2)}″ past the midpoint between the two readings` : ""}` : ""}.` : "";
   aAcc[key] = Math.abs(r.err) < 0.5
     ? { text: `the exact value to the nearest second (verse − exact = ${e}″).${printed}`, thm: "table_nearest" }
-    : { text: `${e}″ from the exact value: just over half a second, under 1.2″.${printed}`, thm: "table_low", red: true };
+    : { text: `${e}″ from the exact value: more than half a second low, so not the nearest second, but under 1.2″.${printed}`, thm: "table_low", red: true };
 });
 ---
 <Base title="Arcsine" description="How the Kerala school computed the arc from its sine, checked in Lean 4: the Laghuvivṛti's lookup-table verse read by machine (one second from the printed table in three entries), Śaṅkara Vāriyar's iteration and its ternary-tree numbers, and Nīlakaṇṭha's rule for large sines.">
   <header class="band"><div class="wrap">
     <span class="kicker"><span class="ml">തന്ത്രസംഗ്രഹം · ലഘുവിവൃതി</span> · the arc from its sine</span>
     <h1>The verse and the printed table differ</h1>
-    <p class="lede">Given a sine (<Nm k="jya" />), find the arc: the problem behind the Moon's true position. V. N. Krishnachandran (2024) collects four ways the Kerala school did it, all in <Nm k="nilakantha" />'s <Nm k="tantrasangraha" /> and <Nm k="sankara" />'s commentaries. Lean checks each, and the machine reading of one verse disagrees with the printed decoding of it.</p>
+    <p class="lede">Given a sine (<Nm k="jya" />), find the arc: the problem behind the Moon's true position. V. N. Krishnachandran (2024, <a href="https://arxiv.org/abs/2411.08296">arXiv:2411.08296</a>) collects four ways the Kerala school did it, all in <Nm k="nilakantha" />'s <Nm k="tantrasangraha" /> and <Nm k="sankara" />'s commentaries. Lean checks each, and the machine reading of one verse disagrees with the printed decoding of it.</p>
   </div></header>
   <section class="band" style="padding-top:0"><div class="wrap two">
     <div>
       <h2>The lookup table</h2>
-      <p>The <Nm k="laghuvivrti" /> gives, in two kaṭapayādi verses, the sines of the arcs that exceed their sine by 1, 2, …, 24 seconds. Read by machine, in IAST and Malayalam, the verse's words encode values that differ from the printed table in exactly three entries, each <b>one second higher</b>. The printed table is the one in Ramasubramanian and Sriram's edition and translation of the <i>Tantrasaṅgraha</i> (2011, Table 2.2, p. 94, "as given in Laghu-vivṛti"), which Krishnachandran's paper reproduces. All three words begin with <i>dh</i> (<span class="ml">ധ</span>), which kaṭapayādi counts as 9; the printed values correspond to 8. We have not seen a manuscript, so we cannot say whether the lower values go back further than 2011.</p>
-      <p>At entries 7 and 18 the verse's value is the correctly rounded one and the printed value is not. At entry 23 the verse (300′ 19″) is closer than the printed 300′ 18″, but the nearest second is 300′ 20″. Against the exact relation (arc minus sine equals k seconds), 21 of the 24 verse values are the exact sine to the nearest second. The cube-root rule offered to explain the table, (kR²/10)^⅓, gives the <i>arc</i> to within 3″ at k = 24, as the 2011 edition computes it; read as giving the sine instead, as the 2024 paper writes it, it is more than 20″ off. The verse's sines are within 1.2″ throughout.</p>
+      <p>The <Nm k="laghuvivrti" /> gives, in three kaṭapayādi verses (six half-lines), the sines of the arcs that exceed their sine by 1, 2, …, 24 seconds. Read by machine from the romanisation, the verse's words encode values that differ from the printed table in exactly three entries, each <b>one second higher</b>. (The Malayalam shown is our transliteration of the romanisation; Lean reads it to the same numbers, which checks the reader, not the text.) The printed table is the one in Ramasubramanian and Sriram's edition and translation of the <i>Tantrasaṅgraha</i> (2011, Table 2.2, p. 94, "as given in Laghu-vivṛti"), which Krishnachandran's paper reproduces. The three words are exactly the ones that begin with <i>dh</i> (<span class="ml">ധ</span>), which kaṭapayādi counts as 9 and which there gives the units of the seconds; the printed values have 8 in that place. Where <i>dh</i> stands inside a word, in <i>savadhūṭīndro</i> (entry 9) and <i>mamāśādhātrī</i> (entry 22), the printed values agree with the verse, that is, with 9. We have not seen a manuscript, so we cannot say whether the lower values go back further than 2011.</p>
+      <p>At entries 7 and 18 the verse's value is the correctly rounded one and the printed value is not. At entry 7 that is nearly a tie: the exact sine is {fmtS(r7.ex)}, so the verse's 09″ and the printed 08″ are {d2(r7.err)}″ and {d2(r7.perr)}″ away, and the reading 9 rests on the letter rather than on the arithmetic. At entry 18 the verse is clearly the closer ({d2(r18.err)}″ against {d2(r18.perr)}″). At entry 23 the verse (300′ 19″) is closer than the printed 300′ 18″, but the nearest second is 300′ 20″. Against the exact relation (arc minus sine equals k seconds), 21 of the 24 verse values are the exact sine to the nearest second. The cube-root rule offered to explain the table, (kR²/10)^⅓, gives the <i>arc</i> to within 3″ at k = 24, as the 2011 edition computes it; read as giving the sine instead, as the 2024 paper writes it, it is more than 20″ off. The verse's sines are within 1.2″ throughout.</p>
       <p><b>One editorial choice is ours.</b> The paper prints the last two entries as <i>dhūpo'gnīnā</i> | <i>mbutilavanagaḥ</i>. Read that way they give 19 and 304363, which cannot be sines of this table. We divide one syllable later, <i>dhūpo'gnīnāmbu</i> | <i>tilavanagaḥ</i>, which gives 300′ 19″ and 304′ 36″. Lean proves both readings.</p>
-      <p class="mute" style="font-size:15px">The nearest-second theorems are stated for the exact arc, which they take as given.</p>
+      <p class="mute" style="font-size:15px">The nearest-second theorems are stated for the exact arc, the one that exceeds its sine by exactly k seconds; Lean proves that this arc exists and is unique (<code>exists_arc</code>).</p>
     </div>
     <div class="scroll"><table>
       <thead><tr><th class="n">k″</th><th>verse</th><th class="n">reads</th><th class="n">printed</th><th class="n">verse − exact</th></tr></thead>
@@ -53,27 +55,27 @@ rows.forEach((r) => {
     </table></div>
   </div></section>
   <section class="band" style="padding-top:0"><div class="wrap">
-    <Verse id="v-arcsin" title="The verse: ലവണം നിന്ദ്യം കപിലാ ഗോപീ …" lines={aLines} what={aWhat} acc={aAcc} emend={aEmend} meter="Metre: gīti, of the āryā family, counted in morae (a light syllable one, a heavy two): each half-verse 30, with a break after 12. Five half-lines fit; the last, as quoted, has 31, which flags a probable variant or slip in that line. It is recorded here, not corrected." />
-    <p class="mute" style="font-size:14.5px">The 24 numbers are cut out of the verse without regard to word boundaries (…<i>dhūpo'gnīnāmbu</i> | <i>tilavanagaḥ</i>), so they carry digits, not phrases. Each has its own theorem in <code>Yukti/Verses/Lines.lean</code>.</p>
+    <Verse id="v-arcsin" title="The verse: ലവണം നിന്ദ്യം കപിലാ ഗോപീ …" lines={aLines} what={aWhat} acc={aAcc} emend={aEmend} meter="Metre: gīti, of the āryā family, counted in morae (a light syllable one, a heavy two): each half-verse is seven feet of four morae and a final heavy syllable, 30 morae in all, with the sixth foot light–heavy–light or four lights. Five half-lines fit; the last, as quoted, has 31, which flags a probable variant or slip in that line. Reading agninā (short i) for agnīnām, that is dhūpo'gnināmbu, would make it scan without changing the number; that is a proposal, not applied to the text." />
+    <p class="mute" style="font-size:14.5px">The 24 numbers are cut out of the verse without regard to word boundaries (…<i>dhūpo'gnīnāmbu</i> | <i>tilavanagaḥ</i>), so they carry digits, not phrases; where entries 23 and 24 divide is our choice (see above). Each has its own theorem in <code>Yukti/Verses/Lines.lean</code>.</p>
     <div class="two" style="margin-top:10px">
-      <Verse id="v-ts217" title="Tantrasaṅgraha 2.17: the sine of a small arc" lines={[]} what={{}} meter="Metre: rathoddhatā, all four quarters scan." tail={{ key: "ts217", label: "Somayājī's rule", scans: SC.ts217 as string[] }} />
+      <Verse id="v-ts217" title="Tantrasaṅgraha 2.17: the sine of a small arc" lines={[]} what={{}} meter="Metre: rathoddhatā, all four quarters scan." tail={{ key: "ts217", label: "Nīlakaṇṭha's rule for small arcs", scans: SC.ts217 as string[] }} />
       <Verse id="v-ts214" title="Tantrasaṅgraha 2.14: the difference of two arcs" lines={[]} what={{}} meter="Metre: anuṣṭubh, all four quarters scan." tail={{ key: "ts214", label: "Nīlakaṇṭha's rule for large sines", scans: SC.ts214 as string[] }} />
     </div>
   </div></section>
   <section class="band leafband"><div class="wrap two">
     <div>
       <h2>Śaṅkara Vāriyar's iteration</h2>
-      <p>For a small arc, the arc s exceeds its sine m by about s³/(6r²). So start with s = m, compute the excess, add it, and repeat. Lean replays both of Krishnachandran's worked examples to the third: from Mādhava's first table entry the iteration lands on 225′ exactly; from the second, on 450′ and 4‴, four thirds high, because the iteration converges to the root of s = m + s³/(6r²), not to the true arc.</p>
+      <p>For a small arc, the arc s exceeds its sine m by about s³/(6r²). So start with s = m, compute the excess, add it, and repeat. Lean replays both of Krishnachandran's worked examples to the third: from Mādhava's first table entry the iteration lands on 225′ exactly; from the second, on 450′ and 4‴, four thirds high, because what the iteration settles on satisfies s = m + s³/(6r²) to the third, and that is not the true arc.</p>
       <p>Written as a power series, the iterates settle on the coefficients <b>{A.join(", ")}</b>: the ternary-tree numbers (3j)!/(j!(2j+1)!), entry A001764 in the Online Encyclopedia of Integer Sequences. Krishnachandran's closed form, (2/√(3t))·sin(⅓ arcsin(3√(3t)x/2)), is proved to solve s = x + t s³.</p>
     </div>
     <div>
       <h2>Nīlakaṇṭha's rule for large sines</h2>
-      <p>For two nearby arcs, the verse (<Nm k="tantrasangraha" only /> 2.14) says the difference of the arcs is twice the radius divided by (sum of the cosines ÷ difference of the sines). Lean proves this is exactly 2r·tan(Δθ/2): a little more than the true difference, by between 4″48‴ and 4″50‴ for a 225′ step. On Krishnachandran's example, finding the arc whose sine is 3000′ from Mādhava's table, the rule gives 3646′11″14‴, whose sine is within one third of 3000′.</p>
+      <p>For two nearby arcs, the verse (<Nm k="tantrasangraha" only /> 2.14) says the difference of the arcs is twice the radius divided by (sum of the cosines ÷ difference of the sines). Lean proves this is exactly 2r·tan(Δθ/2): a little more than the true difference, for a 225′ step by 4″49‴ (between 289 and 289½ thirds), as Krishnachandran gives it. On his example, finding the arc whose sine is 3000′ from Mādhava's table, the rule gives 3646′11″14‴. Its sine is within one third of 3000′; the arc itself is between one and two thirds above the true arc, since there the sine grows only about half as fast as the arc.</p>
       <h2 style="margin-top:20px">Small arcs</h2>
-      <p>Somayājī's rule sin ≈ s − s³/(6r²) errs by at most s⁵/(120r⁴); its inverse, arcsin x ≈ x + x³/6, by at most x⁵/9 for x up to ½.</p>
+      <p>Nīlakaṇṭha's rule (<Nm k="tantrasangraha" only /> 2.17) sin ≈ s − s³/(6r²) errs by at most s⁵/(120r⁴). Run backwards, as Śaṅkara Vāriyar explains verse 2.37, it gives arcsin x ≈ x + x³/6, within x⁵/9 for 0 ≤ x ≤ ½; that is the first step of his iteration.</p>
     </div>
   </div></section>
   <section class="band"><div class="wrap">
-    <Theorems names={["arcsin_verse_meter", "arcsin_emendations", "ts214_scans", "ts217_scans", "table_verse_malayalam", "rows_are_verse", "printed_differs", "dh_words", "word_division", "cubic_is_arc", "table_nearest", "table_low", "printed_low", "cubic_rule_off", "variyar_example_one", "variyar_example_two", "variyar_coefficients", "a001764", "variyar_closed_form", "large_arc_identity", "large_arc_error", "large_arc_example", "large_arc_example_accurate", "small_arc_rule", "inverse_small_arc", "tampuran_example"]} />
+    <Theorems names={["arcsin_verse_meter", "arcsin_agnina", "arcsin_emendations", "ts214_scans", "ts217_scans", "table_verse_malayalam", "rows_are_verse", "printed_differs", "dh_words", "word_division", "cubic_is_arc", "table_nearest", "table_low", "printed_low", "cubic_rule_off", "variyar_example_one", "variyar_example_two", "variyar_coefficients", "a001764", "variyar_closed_form", "large_arc_identity", "large_arc_error", "large_arc_example", "large_arc_example_accurate", "small_arc_rule", "inverse_small_arc", "tampuran_example"]} />
   </div></section>
 </Base>

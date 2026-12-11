@@ -10,26 +10,26 @@ const proof = (name: string | null) => {
 };
 const rows = W.map((w: any) => ({ ...w, proof: proof(w.theorem) }));
 const items = [
-  { id: "raswhish140-142", what: "Nārāyaṇīyam (copy 1)", pages: 104, status: "Date verse found and read (draft); every digit-bearing syllable agrees with our text." },
+  { id: "raswhish140-142", what: "Nārāyaṇīyam (copy 1)", pages: 104, status: "Date verse found and read (draft); once the date words are split from the word before them, the draft reading agrees with our text, but three digit-bearing syllables (യു, ഗ്യ, സൌ) are still unsure." },
   { id: "raswhish140-142_0", what: "Nārāyaṇīyam (copy 2)", pages: 103, status: "The verse is probably on image 99, which is too faded in the archive's PDF to read; it needs the full-quality image or a reader with the leaf." },
   { id: "raswhishNA-131", what: "\"Tantrasaṅgraha with its commentary\" (Whish's label)", pages: 207, status: "The leaves sampled are continuous Malayalam prose in the order of topics of the Yuktibhāṣā; no Tantrasaṅgraha verses found yet." },
   { id: "raswhishNA-124", what: "Yuktibhāṣā", pages: 100, status: "The Yuktibhāṣā names the coefficient sequences (vidvān, tunnabalaḥ …; stena …) without quoting the verse. The passage is probably near images 66–75; not yet found." },
   { id: "raswhishNA-138", what: "Yuktibhāṣā", pages: 153, status: "Leaves are numbered in the margin; the passage is probably near images 100–115, which are underexposed. Not yet found." },
 ];
 ---
-<Base title="Manuscripts" description="Checking the verses against palm-leaf manuscripts: each independent copy is a witness, and Lean reads the numbers in its own words.">
+<Base title="Manuscripts" description="Checking the verses against palm-leaf manuscripts: each manuscript copy is a witness, and Lean reads the numbers in that copy's own words.">
   <header class="band"><div class="wrap">
     <span class="kicker">Witnesses</span>
     <h1>Checking the verses against the palm leaves</h1>
-    <p class="lede">Every verse on this site reached us through modern books and web pages. Lean proves what those words say; it cannot tell whether the words are the ones the authors wrote. For that we need <b>witnesses</b>: independent copies, above all the palm-leaf manuscripts in which these texts were handed down in Kerala. This page records each copy we have compared, what it says, and what Lean makes of it.</p>
+    <p class="lede">Every verse on this site reached us through modern books and web pages. Lean proves what those words say; it cannot tell whether the words are the ones the authors wrote. For that we need <b>witnesses</b>: copies that do not depend on those books, above all the palm-leaf manuscripts in which these texts were handed down in Kerala. This page records each manuscript we have compared, what it says, and what Lean makes of it. The table also lists values printed in a modern edition; those check our reading of the numbers, not the wording of the verse.</p>
   </div></header>
 
   <section class="band" style="padding-top:0"><div class="wrap two">
     <div>
-      <h2>The first witness: a <i>Nārāyaṇīyam</i> copied before 1833</h2>
+      <h2>The first witness: a <i>Nārāyaṇīyam</i> copied by 1833</h2>
       <p>Charles Whish (1794–1833), a civil servant of the East India Company in Malabar, was the first to describe the Kerala school's series to European scholars, in a paper read in 1832. He collected about 200 palm-leaf manuscripts in south India; they were given to the Royal Asiatic Society in London in 1836, which has <a href="https://archive.org/details/whishcollection">put them online</a> with the Internet Archive.</p>
-      <p>One is a <i>Nārāyaṇīyam</i>. On its <a href="https://archive.org/details/raswhish140-142/page/n101/mode/1up">last written leaf</a> the poem ends <span class="ml">…കുരുതാമായുരാരോഗ്യസൌഖ്യം</span>, followed by <span class="ml">നാരായണീയം സമാപ്തം</span>, "the Nārāyaṇīyam is complete". The scribe spells <span class="ml">സൌഖ്യം</span> the old way, with ൌ; Lean reads the words as written and gets 1 712 210, the same day count as our text.</p>
-      <p>Whish did the same calculation. On the <a href="https://archive.org/details/raswhish140-142/page/n102/mode/1up">cover board</a> he wrote in ink that the completion of the work "is dated 27th November 1586 O.S." That is one day before the date the count gives when the first day of the Kali age is counted as day 0, and exactly what it gives when that day is counted as day 1. How Whish computed it is not recorded. It may simply be the traditional date: Kerala keeps the completion on 28 Vṛścikam 762 of the Malayalam era, and C. Krishnan Namboodiri, deriving that date from the same count, calls the day a Sunday, as 27 November 1586 was.</p>
+      <p>One is a <i>Nārāyaṇīyam</i>. On its <a href="https://archive.org/details/raswhish140-142/page/n101/mode/1up">last written leaf</a> the poem ends <span class="ml">…കുരുതാമായുരാരോഗ്യസൌഖ്യം</span>, followed by <span class="ml">നാരായണീയം സമാപ്തം</span>, "the Nārāyaṇīyam is complete". In our draft reading, the scribe runs the date words into the word before them (<span class="ml">…താമായു…</span>, kurutām āyur…), and spells <span class="ml">സൌഖ്യം</span> the old way, with ൌ. Split off at <span class="ml">ആ</span>, as the chronogram requires, and read as transcribed, the words give 1 712 210, the same day count as our text; three of the syllables that carry digits (<span class="ml">യു</span>, <span class="ml">ഗ്യ</span>, <span class="ml">സൌ</span>) are still unsure until a second reader checks them. The split is part of the reading, not something the leaf shows: run together with <i>kurutām</i>, the date words would begin with <span class="ml">മാ</span> (ma, 5), not <span class="ml">ആ</span> (0).</p>
+      <p>On the <a href="https://archive.org/details/raswhish140-142/page/n102/mode/1up">cover board</a> a note in ink, taken to be Whish's, says that the completion of the work "is dated 27th November 1586 O.S." That is one day before the date the count gives when the first day of the Kali age is counted as day 0, and exactly what it gives when that day is counted as day 1. How the note's date was reckoned is not recorded. It may simply be the traditional date: Kerala keeps the completion on 28 Vṛścikam 762 of the Malayalam era, and C. Krishnan Namboodiri, deriving that date from the same count, calls the day a Sunday, as 27 November 1586 was. K. Kunjunni Raja (1958, p. 130) also gives 27 November 1586, as quoted by C. Vielle on the <a href="https://list.indology.info/pipermail/indology/2014-March/039177.html">INDOLOGY list</a> (27 March 2014).</p>
     </div>
     <div>
       <h2>How a reading is trusted</h2>
@@ -50,7 +50,7 @@ const items = [
             <td>{w.label}{w.holder && <><br /><span class="mute">{w.holder}</span></>}</td>
             <td>{w.url ? <a href={w.url}>{w.where}</a> : w.where}</td>
             <td>{w.text ? <span class="ml">{w.text}</span> : w.values_shown}{w.notes && <><br /><span class="mute" style="font-size:14px">{w.notes}</span></>}</td>
-            <td>{w.proof ? <a href={w.proof.url}>agrees with our text</a> : "not numeric"}</td>
+            <td>{w.proof ? <a href={w.proof.url}>{w.kind === "printed values" ? "values agree with our reading" : "agrees with our text"}</a> : "not numeric"}</td>
             <td>{w.read_by}{w.checked_by ? `; checked by ${w.checked_by}` : <><br /><span class="red">not yet checked</span></>}</td>
           </tr>
         ))}

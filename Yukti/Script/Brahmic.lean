@@ -15,10 +15,12 @@ How a written syllable becomes sounds:
 * a consonant letter followed by anything else carries the inherent `a`;
 * an independent vowel letter is a vowel.
 
-Malayalam also writes bare consonants as *chillu* letters (`ൻ ർ ൽ ൾ ൺ ൿ`), either as one
-character (Unicode 5.1 and later) or as consonant + virāma + zero-width joiner (older text).
-Both become the same bare consonant here, which is why old and new Malayalam text decode alike
-(proved for the verses in `Yukti.Verses`).
+Malayalam also writes bare consonants as *chillu* letters (`ൻ ർ ൽ ൾ ൺ ൿ`), encoded either as
+one character (Unicode 5.1 and later) or as consonant + virāma + zero-width joiner (text encoded
+earlier). Both become the same bare consonant here, as does the consonant with a plain virāma,
+so the three encodings read alike anywhere in a text (`malayalam_chillu_anywhere`, which also
+covers the dot reph `ൎ` for `r`; `Yukti.Verses.malayalam_chillu_sounds` checks a line of the
+sine table).
 -/
 
 namespace Yukti.Script
@@ -97,5 +99,81 @@ def atomsToToks : List Atom → List Tok
 spaces, anusvāra) are removed first, so they never separate a consonant from its vowel sign. -/
 def brahmic (sc : Script) (s : String) : Option (List Tok) :=
   (s.toList.mapM (classify sc)).map fun atoms => atomsToToks (atoms.filter (· != .skip))
+
+/-! ## Chillu letters read as the consonant with *virāma* -/
+
+/-- A bare consonant (a chillu letter) gives the same sounds as the consonant letter followed by
+the *virāma*, wherever it stands. -/
+theorem atomsToToks_bare (x : Consonant) (rest : List Atom) :
+    ∀ pre : List Atom,
+      atomsToToks (pre ++ .bare x :: rest) = atomsToToks (pre ++ .cons x :: .virama :: rest)
+  | [] => rfl
+  | [.cons _] => rfl
+  | [.bare _] => rfl
+  | [.vowelLetter] => rfl
+  | [.vowelSign] => rfl
+  | [.virama] => rfl
+  | [.skip] => rfl
+  | .cons _ :: .cons z :: tl => by
+      have := atomsToToks_bare x rest (.cons z :: tl)
+      simp only [List.cons_append] at this ⊢
+      simp only [atomsToToks]; rw [this]
+  | .cons _ :: .virama :: tl | .cons _ :: .vowelSign :: tl | .cons _ :: .bare _ :: tl
+  | .cons _ :: .vowelLetter :: tl | .cons _ :: .skip :: tl | .bare _ :: tl | .vowelLetter :: tl
+  | .vowelSign :: tl | .virama :: tl | .skip :: tl => by
+      simp only [List.cons_append, atomsToToks]; rw [atomsToToks_bare x rest tl]
+
+/-- In any text, a character read as the bare consonant `x` can be replaced by the letter for `x`
+followed by the *virāma* without changing the reading. -/
+theorem brahmic_bare (sc : Script) (s t : String) (ch c₁ c₂ : Char) (x : Consonant)
+    (h : classify sc ch = some (.bare x)) (h₁ : classify sc c₁ = some (.cons x))
+    (h₂ : classify sc c₂ = some .virama) :
+    brahmic sc (s ++ .singleton ch ++ t) =
+      brahmic sc (s ++ .singleton c₁ ++ .singleton c₂ ++ t) := by
+  unfold brahmic
+  simp only [String.toList_append, String.toList_singleton, List.append_assoc, List.cons_append]
+  rw [List.mapM_append, List.mapM_append]
+  cases s.toList.mapM (classify sc) <;> cases ht : t.toList.mapM (classify sc) <;>
+    simp [List.mapM_cons, h, h₁, h₂, ht, List.filter_append, atomsToToks_bare]
+
+/-- In any text, a character with no sound (a joiner, a space) can be removed without changing
+the reading. -/
+theorem brahmic_skip (sc : Script) (s t : String) (ch : Char) (h : classify sc ch = some .skip) :
+    brahmic sc (s ++ .singleton ch ++ t) = brahmic sc (s ++ t) := by
+  unfold brahmic
+  simp only [String.toList_append, String.toList_singleton, List.append_assoc, List.cons_append]
+  rw [List.mapM_append, List.mapM_append]
+  cases s.toList.mapM (classify sc) <;> cases ht : t.toList.mapM (classify sc) <;>
+    simp [List.mapM_cons, h, ht, List.filter_append]
+
+/-- The Malayalam letters read as bare consonants, each with the consonant letter it stands
+for: the nine chillu letters, and the dot reph `ൎ` for `r`. -/
+def malayalamBare : List (Char × Char × Consonant) :=
+  [('ൺ', 'ണ', nna), ('ൻ', 'ന', n), ('ർ', 'ര', r), ('ൽ', 'ല', l), ('ൾ', 'ള', lla),
+   ('ൿ', 'ക', k), ('ൔ', 'മ', m), ('ൕ', 'യ', y), ('ൖ', 'ഴ', zha), ('ൎ', 'ര', r)]
+
+/-- Each letter of `malayalamBare` is read as the bare consonant, and its consonant letter as
+that consonant. -/
+theorem malayalamBare_classify : ∀ p ∈ malayalamBare,
+    classify .malayalam p.1 = some (.bare p.2.2) ∧
+      classify .malayalam p.2.1 = some (.cons p.2.2) := by
+  decide
+
+/-- **The three encodings of a chillu read alike, anywhere.** In any Malayalam text `s … t`, a
+chillu letter (or the dot reph) written as one character reads as the same sounds as the
+consonant with *candrakkala* (`്`), and as the consonant with *candrakkala* and a zero-width
+joiner (U+200D). -/
+theorem malayalam_chillu_anywhere (s t : String) : ∀ p ∈ malayalamBare,
+    brahmic .malayalam (s ++ .singleton p.1 ++ t) =
+        brahmic .malayalam (s ++ .singleton p.2.1 ++ .singleton '്' ++ t) ∧
+      brahmic .malayalam (s ++ .singleton p.1 ++ t) =
+        brahmic .malayalam
+          (s ++ .singleton p.2.1 ++ .singleton '്' ++ .singleton '\u200D' ++ t) := by
+  intro p hp
+  have hv : classify .malayalam '്' = some .virama := by decide
+  have hj : classify .malayalam '\u200D' = some .skip := by decide
+  have hb := brahmic_bare .malayalam s t _ _ _ _ (malayalamBare_classify p hp).1
+    (malayalamBare_classify p hp).2 hv
+  exact ⟨hb, hb.trans (brahmic_skip _ _ _ _ hj).symm⟩
 
 end Yukti.Script

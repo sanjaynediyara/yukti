@@ -1,8 +1,9 @@
 """Generate Yukti/Verses/*.lean from the verse texts below.
 
-The texts are copied from the sources named beside them. Devanagari is the source text;
-Malayalam is produced from it mechanically (the two Unicode blocks are laid out in parallel,
-U+09xx -> U+0Dxx), and Lean proves that IAST, Devanagari and Malayalam all decode alike.
+The texts are copied from the sources named beside them. Malayalam is generated: from the
+source's Devanagari where there is one (the two Unicode blocks are laid out in parallel,
+U+09xx -> U+0Dxx), otherwise transliterated from the romanisation, and then put into modern
+Malayalam spelling (modern_malayalam). Lean checks that the scripts decode alike.
 Run from the repository root:  python3 tools/gen_verses.py
 """
 import unicodedata, pathlib
@@ -22,7 +23,11 @@ def to_malayalam(dev):
 # Madhava's sine table: (IAST as in ISO 15919, Devanagari), one entry per quarter-verse.
 # Source: Wikipedia, "Madhava's sine table", following C. K. Raju, Cultural Foundations of
 # Mathematics (2007); the table is preserved in Nilakantha's Aryabhatiyabhasya and in
-# Sankara Variyar's Yuktidipika.
+# Sankara Variyar's Laghuvivrti on Tantrasangraha 2 (Trivandrum Sanskrit Series 188, 1958, p. 19,
+# as cited by Bag 1976). The OCR text of that edition (archive.org; page images not checked)
+# reads "himāhārō" in row 15 and "chāyālayō" as one word in row 17. We keep Wikipedia's text and
+# record the two readings in the sineRowsIAST docstring; neither changes a digit or a syllable
+# weight (Yukti.Chandas.sine_variants_agree).
 SINE_ROWS = [
  ("śrēṣṭhaṁ nāma variṣṭhānāṁ", "श्रेष्ठं नाम वरिष्ठानां"),
  ("himādrirvēdabhāvanaḥ", "हिमाद्रिर्वेदभावनः"),
@@ -64,15 +69,22 @@ COS_COEFF_WORDS = ["stenaḥ", "strīpiśunaḥ", "sugandhinaganud", "bhadrāṅ
 
 # Other numbers in verse.
 # Madhava's circumference (bhutasankhya), quoted in Sankara Variyar's Kriyakramakari; word list as
-# in V. N. Krishnachandran, arXiv:2405.11144 (2024).
+# in V. N. Krishnachandran, arXiv:2405.11144 (2024). The two lines agree with the transliteration
+# in Dharmawiki ("Madhava of Sangamagrama"), which gives the verse as quoted by Nilakantha in his
+# Aryabhatiyabhasya and cites C. K. Raju (2007), p. 119.
 MADHAVA_PI_VERSE = ["vibudhanetragajāhihutāśanatriguṇavedabhavāraṇabāhavaḥ",
                     "navanikharvamite vṛtivistare paridhimānam idaṃ jagadur budhāḥ"]
 MADHAVA_PI_WORDS = ["vibudha", "netra", "gaja", "ahi", "hutāśana", "tri", "guṇa", "veda", "bha",
                     "vāraṇa", "bāhu"]
 # Karanapaddhati (Putumana Somayaji): diameter and circumference (Wikipedia, "Katapayadi system").
-KARANA_DIAMETER = "anūnanūnnānananunnanityai"
+# Wikipedia's romanisation breaks the line after "nityai"; its Malayalam (നിത്യൈ-സ്സമാഹതാ) shows the
+# word ends in s before samāhatāḥ, kept here as "pālair" keeps its r. The s carries no digit.
+KARANA_DIAMETER = "anūnanūnnānananunnanityais"
 KARANA_CIRCUMFERENCE = "caṇḍāṃśucandrādhamakuṃbhipālair"
-# Sadratnamala 4.2 (Sankaravarman, 1823): circumference for diameter 10^17
+# Sadratnamala 4.2 (Sankaravarman, c. 1820, for which sources give 1819 or 1823; numbered as in
+# Krishnachandran, arXiv:2405.11144): the number-phrase ending the verse, without the quarter's
+# opening "syād". It is the circumference for a diameter of one parārdha (10^17), which is named
+# earlier in the verse, not in this phrase.
 SADRATNA_IAST = "bhadrāmbudhisiddhajanmagaṇitaśraddhā sma yad bhūpagīḥ"
 SADRATNA_DEV = "भद्राम्बुधिसिद्धजन्मगणितश्रद्धा स्म यद् भूपगीः"
 # Narayaniyam (Melpathur Narayana Bhattathiri), last words: Kali day count of completion.
@@ -81,7 +93,7 @@ NARAYANIYAM_DEV = "आयुरारोग्यसौख्यम्"
 
 # Laghuvivrti (Sankara Variyar) on Tantrasangraha 2: lookup table for small arcs. For k = 1..24, the
 # jya (in arcminutes and seconds, kaṭapayadi, mmm ss) of the arc that exceeds its jya by k seconds.
-# Verse as quoted (IAST) in V. N. Krishnachandran, arXiv:2411.08296 (2024), section 6.2; split into
+# Verse as quoted (IAST) in V. N. Krishnachandran, arXiv:2411.08296v1 (2024), section 6.2; split into
 # the 24 numbers as the reading requires ("dhūpo'gnīnāmbu" | "tilavanagaḥ").
 ARCSIN_VERSE = ["lavaṇaṃ nindyaṃ kapilā gopī cararāśayastavārthitayā",
                 "laghunoddiṣṭo rājñaḥ praḷayo dhāmnāṃ trinetra narakapuram",
@@ -105,8 +117,11 @@ ML_CONS = set(chr(c) for c in range(0x0D15, 0x0D3A))
 
 def modern_malayalam(t):
     """Modern Malayalam spelling of Sanskrit in Malayalam script: ര് before a consonant is ർ;
-    a word-final മ് is ം and a word-final ന് ണ് ര് ല് ള് ക് is the chillu letter; the old ൌ is ൗ.
-    None of this changes a sound, and Lean proves none of it changes a number."""
+    a word-final മ് is ം and a word-final ന് ണ് ര് ല് ള് ക് is the chillu letter; the old ൌ is ൗ;
+    the nasal before ga and ba is ം. The chillu spellings read as the same sounds
+    (malayalam_chillu_sounds). The reader gives ം no sound, so a final മ് written ം drops a bare
+    m: no digit at the end of a line, but a different number before a word that begins with a
+    vowel. No decoded line has that; Lean checks every decoded line against the other scripts."""
     t = t.replace("ൌ", "ൗ")
     out, i, n = [], 0, len(t)
     while i < n:
@@ -173,11 +188,14 @@ def iast_to_malayalam_raw(t):
     if prev_cons: out.append(VIRAMA)
     return "".join(out)
 
-# The seventh verse of the sine table (no numbers): what the table is. Wikipedia, as for the table.
+# The seventh verse of the sine table (no numbers): what the table is. Devanagari as in Wikipedia,
+# "Madhava's sine table" (after Raju), which gives this verse in Devanagari only; the romanisation is
+# ours, in IAST (e, o), not the ISO 15919 (ē, ō) of the table rows.
 SINE_VERSE7_DEV = "तत्परादिकलान्तास्तु महाज्या माधवोदिताः । स्वस्वपूर्वविशुद्धे तु शिष्टास्तत्खण्डमौर्विकाः ॥"
 SINE_VERSE7_IAST = "tatparādikalāntāstu mahājyā mādhavoditāḥ | svasvapūrvaviśuddhe tu śiṣṭāstatkhaṇḍamaurvikāḥ ||"
-# Tantrasangraha 2.14 and 2.17, as quoted in IAST by Krishnachandran, arXiv:2411.08296, sections 7.1 and 4.1.
-TS_2_14 = "jyayorāsannayorbhedabhaktastatkoṭiyogataḥ | chedastena hṛtādvighnā trijyā taddhanurantaram ||"
+# Tantrasangraha 2.14 and 2.17, as quoted in IAST by Krishnachandran, arXiv:2411.08296v1, sections 7.1 and 4.1.
+# The paper prints "hṛtādvighnā" as one word; we write the two words, hṛtā dvighnā.
+TS_2_14 = "jyayorāsannayorbhedabhaktastatkoṭiyogataḥ | chedastena hṛtā dvighnā trijyā taddhanurantaram ||"
 TS_2_17 = "śiṣṭacāpaghanaṣaṣṭhabhāgato vistarārdhakṛtibhaktavarjitam | śiṣṭacāpamiha śiñjinī bhavet spaṣṭatā bhavati cālpatāvaśāt ||"
 
 def lean_str(s): return '"' + nfc(s).replace("\\", "\\\\").replace('"', '\\"') + '"'
@@ -194,15 +212,27 @@ out = f"""/-!
 
 Generated by `tools/gen_verses.py`; do not edit by hand. Every string is in Unicode NFC.
 Sources are named beside each definition and in `docs/sources.md`. Romanisation and Devanagari
-are copied from the sources; Malayalam is produced from the Devanagari letter by letter (the
-two Unicode blocks are laid out in parallel). None of this is checked against a manuscript:
-what Lean checks is what the words, as given, *say*.
+are copied from the sources, except where a definition says otherwise. Malayalam is generated:
+from the source's Devanagari where there is one (the two Unicode blocks are laid out in
+parallel), otherwise transliterated from the romanisation, and then put into modern Malayalam
+spelling (chillu letters, `ൗ` for `ൌ`, and *anusvāra* for a final `m` and for the nasal before
+`g` and `b`). For the coefficient words, the *Karaṇapaddhati*'s words, the arcsine table and
+*Tantrasaṅgraha* 2.14 and 2.17 we use a romanised text only: their Malayalam, here or on the
+website, and their Devanagari on the website are transliterated from it by `tools/gen_verses.py`.
+None of this is checked against a manuscript: what Lean checks is what the words, as given,
+*say*.
 -/
 
 namespace Yukti.Verses
 
 /-- Mādhava's sine table, 24 quarter-lines, in romanisation (ISO 15919, as printed by the
-source: Wikipedia, *Madhava's sine table*, after C. K. Raju 2007). -/
+source: Wikipedia, *Madhava's sine table*, after C. K. Raju 2007).
+
+Variant readings: the OCR text of the 1958 Trivandrum edition of Śaṅkara Vāriyar's
+*Laghuvivṛti* (Trivandrum Sanskrit Series 188, on archive.org; we have not checked the page
+images) reads *śaśī rātrau himāhārō* in line 15, where we have *himāhārau*, and *chāyālayō gajō
+nīlō*, as one word, in line 17, where we have *chāyā layō*. We keep the text above. Neither
+reading changes a digit or the weight of a syllable (`Yukti.Chandas.sine_variants_agree`). -/
 def sineRowsIAST : List String :=
   {lean_list(iast)}
 
@@ -210,7 +240,8 @@ def sineRowsIAST : List String :=
 def sineRowsDevanagari : List String :=
   {lean_list(dev)}
 
-/-- The same 24 quarter-lines in Malayalam script. -/
+/-- The same 24 quarter-lines in Malayalam script, generated from the Devanagari and put into
+modern spelling. -/
 def sineRowsMalayalam : List String :=
   {lean_list(mal)}
 
@@ -218,27 +249,35 @@ def sineRowsMalayalam : List String :=
 def sineRowsPrinted : List Nat :=
   {SINE_RAW}
 
-/-- *vidvān tunnabalaḥ kavīśanicayaḥ sarvārthaśīlasthiraḥ nirviddhāṅganarendraruṅ*: the five
-numbers of Mādhava's rule for the sine, smallest first (Wikipedia, *Madhava series*;
-Yuktidīpikā on Tantrasaṅgraha 2.437–2.443). -/
+/-- *vidvāṃs tunnabalaḥ kavīśanicayaḥ sarvārthaśīlasthiro nirviddhāṅganarendraruṅ*: the five
+numbers of Mādhava's rule for the sine, smallest first, as printed in K. V. Sarma's 1977 edition
+(*Yuktidīpikā* 2.437, p. 117): the first quarter of the verse and the first word of the second.
+Wikipedia (*Madhava series*) and Bag (1976) list the same words as bare stems; endings and sandhi
+carry no digit. -/
 def sineCoeffWords : List String :=
   {lean_list(SINE_COEFF_WORDS)}
 
-/-- The sine coefficient words in Malayalam script. -/
+/-- The sine coefficient words in Malayalam script, transliterated from the romanisation (no
+Devanagari source is used for them). -/
 def sineCoeffWordsMalayalam : List String :=
   {lean_list([iast_to_malayalam(x) for x in SINE_COEFF_WORDS])}
 
-/-- The cosine coefficient words in Malayalam script. -/
+/-- The coefficient words of the versine rule (`cosineCoeffWords`) in Malayalam script,
+transliterated from the romanisation. -/
 def cosineCoeffWordsMalayalam : List String :=
   {lean_list([iast_to_malayalam(x) for x in COS_COEFF_WORDS])}
 
-/-- *stena strīpiśuna sugandhinaganud bhadrāṅgabhavyāsana mīnāṅgonarasiṃha unadhanakṛdbhureva*:
-the six numbers of the rule for the cosine, smallest first. -/
+/-- *stenaḥ strīpiśunaḥ sugandhinaganud bhadrāṅgabhavyāsano mīnāṅgo narasiṃha ūnadhanakṛdbhūreva*:
+the six numbers of the rule for the versine (*śara*, `R − R cos`), smallest first, as printed in
+K. V. Sarma's 1977 edition (*Yuktidīpikā* 2.438, p. 118): the first quarter of the verse and the
+start of the second. They are also the coefficients of the cosine series, hence the name. -/
 def cosineCoeffWords : List String :=
   {lean_list(COS_COEFF_WORDS)}
 
 /-- Mādhava's value of the circumference, in word-numerals (*bhūtasaṅkhyā*), as quoted in
-Śaṅkara Vāriyar's *Kriyākramakarī*. -/
+Śaṅkara Vāriyar's *Kriyākramakarī* (after Krishnachandran, arXiv:2405.11144) and, in this
+wording, by Nīlakaṇṭha in his *Āryabhaṭīyabhāṣya* (C. K. Raju 2007, p. 119, as cited by
+Dharmawiki). -/
 def madhavaPiVerse : List String :=
   {lean_list(MADHAVA_PI_VERSE)}
 
@@ -247,28 +286,32 @@ plural of `bāhu`). Word list as in V. N. Krishnachandran, arXiv:2405.11144 (202
 def madhavaPiWords : List String :=
   {lean_list(MADHAVA_PI_WORDS)}
 
-/-- *Karaṇapaddhati*: the diameter, in kaṭapayādi. -/
+/-- *Karaṇapaddhati*: the diameter word, in kaṭapayādi (Wikipedia, *Katapayadi system*). Wikipedia's
+romanisation ends it at *-nityai*; the final *s*, which its Malayalam shows before *samāhatāḥ*, is
+kept here. It carries no digit. -/
 def karanaDiameter : String := {lean_str(KARANA_DIAMETER)}
 
-/-- The *Karaṇapaddhati*'s two words in Malayalam script. -/
+/-- The *Karaṇapaddhati*'s two words in Malayalam script, transliterated from the romanisation. -/
 def karanaMalayalam : List String :=
   {lean_list([iast_to_malayalam(KARANA_DIAMETER), iast_to_malayalam(KARANA_CIRCUMFERENCE)])}
 
 /-- *Karaṇapaddhati*: the circumference for that diameter, in kaṭapayādi. -/
 def karanaCircumference : String := {lean_str(KARANA_CIRCUMFERENCE)}
 
-/-- Śaṅkaravarman, *Sadratnamālā* 4.2 (1823): the circumference of a circle of diameter
-`10^17`, in kaṭapayādi, in romanisation. -/
+/-- Śaṅkaravarman, *Sadratnamālā* 4.2 (c. 1820), numbered as in Krishnachandran, arXiv:2405.11144:
+the number-phrase that ends the verse, in kaṭapayādi, in romanisation, without the quarter's
+opening *syād*. It is the circumference of a circle whose diameter, one *parārdha* (`10^17`), is
+named earlier in the verse; that part is not read here. -/
 def sadratnaIAST : String := {lean_str(SADRATNA_IAST)}
 
-/-- The same line in Devanagari. -/
+/-- The same phrase in Devanagari. -/
 def sadratnaDevanagari : String := {lean_str(SADRATNA_DEV)}
 
-/-- The same line in Malayalam script. -/
+/-- The same phrase in Malayalam script. -/
 def sadratnaMalayalam : String := {lean_str(modern_malayalam(to_malayalam(nfc(SADRATNA_DEV))))}
 
-/-- The last words of Mēlpattūr Nārāyaṇa Bhaṭṭatiri's *Nārāyaṇīyam*, "long life and health",
-which also give the day it was finished. -/
+/-- The last words of Mēlpattūr Nārāyaṇa Bhaṭṭatiri's *Nārāyaṇīyam*, "long life, health and
+happiness", which also give the day it was finished. -/
 def narayaniyamIAST : String := {lean_str(NARAYANIYAM_IAST)}
 
 /-- The same words in Devanagari. -/
@@ -277,17 +320,20 @@ def narayaniyamDevanagari : String := {lean_str(NARAYANIYAM_DEV)}
 /-- The same words in Malayalam script. -/
 def narayaniyamMalayalam : String := {lean_str(modern_malayalam(to_malayalam(nfc(NARAYANIYAM_DEV))))}
 
-/-- The seventh verse of the sine table, in its four quarter-lines (no numbers). -/
+/-- The seventh verse of the sine table, in its four quarter-lines (no numbers). Wikipedia
+(*Madhava's sine table*, after C. K. Raju 2007) gives it in Devanagari only; this romanisation is
+ours, in IAST (`e`, `o`), not the ISO 15919 (`ē`, `ō`) of the table rows. -/
 def sineVerse7Padas : List String :=
   {lean_list(["tatparādikalāntāstu", "mahājyā mādhavoditāḥ", "svasvapūrvaviśuddhe tu", "śiṣṭāstatkhaṇḍamaurvikāḥ"])}
 
 /-- *Tantrasaṅgraha* 2.14 (Nīlakaṇṭha's rule for large sines), four quarter-lines, as quoted by
-Krishnachandran, arXiv:2411.08296, §7.1. -/
+Krishnachandran, arXiv:2411.08296v1, §7.1, except that the paper prints *hṛtādvighnā* as one word:
+here it is *hṛtā dvighnā*, "divided by that, doubled", both agreeing with *trijyā*. -/
 def ts214Padas : List String :=
-  {lean_list(["jyayorāsannayorbheda", "bhaktastatkoṭiyogataḥ", "chedastena hṛtādvighnā", "trijyā taddhanurantaram"])}
+  {lean_list(["jyayorāsannayorbheda", "bhaktastatkoṭiyogataḥ", "chedastena hṛtā dvighnā", "trijyā taddhanurantaram"])}
 
-/-- *Tantrasaṅgraha* 2.17 (Somayājī's small-arc rule), four quarter-lines, as quoted by
-Krishnachandran, arXiv:2411.08296, §4.1. -/
+/-- *Tantrasaṅgraha* 2.17 (Nīlakaṇṭha's small-arc rule), four quarter-lines, as quoted by
+Krishnachandran, arXiv:2411.08296v1, §4.1. -/
 def ts217Padas : List String :=
   {lean_list(["śiṣṭacāpaghanaṣaṣṭhabhāgato", "vistarārdhakṛtibhaktavarjitam", "śiṣṭacāpamiha śiñjinī bhavet", "spaṣṭatā bhavati cālpatāvaśāt"])}
 
@@ -295,27 +341,30 @@ def ts217Padas : List String :=
 K. V. Sarma's 1977 edition, p. 117. -/
 def vidvanPada : String := "vidvāṃs tunnabalaḥ kavīśanicayaḥ sarvārthaśīlasthiro"
 
-/-- The first quarter-line of the cosine-coefficient verse (*Yuktidīpikā* 2.438), as printed in
+/-- The first quarter-line of the versine-coefficient verse (*Yuktidīpikā* 2.438), as printed in
 K. V. Sarma's 1977 edition, p. 118. -/
 def stenaPada : String := "stenaḥ strīpiśunaḥ sugandhinaganud bhadrāṅgabhavyāsano"
 
 /-- The *Laghuvivṛti*'s lookup table for small arcs (Śaṅkara Vāriyar, on *Tantrasaṅgraha* 2), as
-quoted in V. N. Krishnachandran, arXiv:2411.08296, §6.2: six lines of kaṭapayādi. -/
+quoted in V. N. Krishnachandran, arXiv:2411.08296v1, §6.2: six lines of kaṭapayādi. -/
 def arcsinVerse : List String :=
   {lean_list(ARCSIN_VERSE)}
 
 /-- The same verse split into its 24 numbers: for `k = 1, …, 24`, the *jyā* (`mmm ss`, arcminutes
-and seconds) of the arc that exceeds its *jyā* by `k` seconds. -/
+and seconds) of the arc that exceeds its *jyā* by `k` seconds. The division of the last two
+entries, *dhūpo'gnīnāmbu* | *tilavanagaḥ*, is ours: Krishnachandran's Table 1 prints
+*dhūpo'gnīnā* | *mbutilavanagaḥ* (`Yukti.Arcsin.word_division`). -/
 def arcsinRows : List String :=
   {lean_list(ARCSIN_ROWS)}
 
-/-- The same 24 numbers in Malayalam script. -/
+/-- The same 24 numbers in Malayalam script, transliterated from `arcsinRows` (romanisation) by
+`tools/gen_verses.py`: our source gives the verse in romanisation only. -/
 def arcsinRowsMalayalam : List String :=
   {lean_list([iast_to_malayalam(x) for x in ARCSIN_ROWS])}
 
 /-- The values printed in K. Ramasubramanian and M. S. Sriram, *Tantrasaṅgraha of Nīlakaṇṭha
 Somayājī* (2011), Table 2.2, p. 94 ("as given in Laghu-vivṛti"), and reproduced as Table 1 of
-Krishnachandran, arXiv:2411.08296: for comparison with the machine reading of the verse. -/
+Krishnachandran, arXiv:2411.08296v1: for comparison with the machine reading of the verse. -/
 def arcsinPrinted : List Nat :=
   {ARCSIN_PRINTED}
 
@@ -340,7 +389,7 @@ sine_c = [44, 3306, 160541, 2735747, 22203940]; cos_c = [6, 512, 30937, 714324, 
 for j, (w, v) in enumerate(zip(SINE_COEFF_WORDS, sine_c)):
     units.append((f"vidvan_word_{j + 1}", iast_to_malayalam(w), w, v, f"Word {j + 1} of the sine-coefficient verse, *{w}*, reads `{v}`."))
 for j, (w, v) in enumerate(zip(COS_COEFF_WORDS, cos_c)):
-    units.append((f"stena_word_{j + 1}", iast_to_malayalam(w), w, v, f"Word {j + 1} of the cosine-coefficient verse, *{w}*, reads `{v}`."))
+    units.append((f"stena_word_{j + 1}", iast_to_malayalam(w), w, v, f"Word {j + 1} of the versine-coefficient verse, *{w}*, reads `{v}`."))
 units.append(("sadratna_line", modern_malayalam(to_malayalam(nfc(SADRATNA_DEV))), SADRATNA_IAST, 314159265358979324, "Śaṅkaravarman's line, *" + SADRATNA_IAST + "*, reads `314159265358979324`."))
 units.append(("narayaniyam_line", modern_malayalam(to_malayalam(nfc(NARAYANIYAM_DEV))), NARAYANIYAM_IAST, 1712210, "The *Nārāyaṇīyam*'s last words, *" + NARAYANIYAM_IAST + "*, read `1712210`."))
 units.append(("karana_diameter_line", iast_to_malayalam(KARANA_DIAMETER), KARANA_DIAMETER, 10**10, "The *Karaṇapaddhati*'s diameter word reads `10000000000`."))
@@ -370,15 +419,17 @@ pathlib.Path("website/src/data/verse-display.json").write_text(_json.dumps(disp,
 print("wrote Yukti/Verses/Lines.lean (", len(units), "theorems ) and website/src/data/verse-display.json")
 
 
-# ---- witnesses: independent copies of the verses (docs/witnesses.json) -----------------------
+# ---- witnesses: copies of the verses outside our sources (docs/witnesses.json) --------------
 W = _json.loads(pathlib.Path("docs/witnesses.json").read_text())
 wl = ["import Yukti.Verses.Text", "import Yukti.Numerals.Katapayadi", "", "/-!", "# Witnesses",
       "", "Generated by `tools/gen_verses.py` from `docs/witnesses.json`; do not edit by hand.", "",
-      "A *witness* is an independent copy of a verse: a palm-leaf manuscript, an edition, a book that",
-      "prints the verse's values. Each reading is recorded as its reader transcribed it, in the",
-      "spelling of the witness. Lean reads the number in the witness's own words and compares it",
-      "with our text. A reading marked *draft* has not yet been checked against the image by a",
-      "second person: the theorem then proves what the transcription says, not what the leaf says.",
+      "A *witness* is a copy of a verse that does not come from our sources: a palm-leaf manuscript",
+      "or an edition. Each reading is recorded as its reader transcribed it, in the spelling of the",
+      "witness. Where the witness gives the words, Lean reads the number in the witness's own words",
+      "and compares it with our text. Where it prints only the values, Lean checks that our reading",
+      "of our words gives those values: a check of the decoding against that book, not a witness to",
+      "the wording. A reading marked *draft* has not yet been checked against the image by a second",
+      "person: the theorem then proves what the transcription says, not what the leaf says.",
       "-/", "", "namespace Yukti.Verses.Witnesses", "", "open Yukti.Katapayadi Yukti.Verses", ""]
 wjson = []
 for w in W["witnesses"]:
@@ -386,16 +437,25 @@ for w in W["witnesses"]:
     status = f"read by {w['read_by']}; " + (f"checked by {w['checked_by']}" if w.get("checked_by") else "not yet checked by a second reader")
     thm = None
     if "numeric" in w:
-        wl += [f"/-- {w['label']}, {w['where']}: the number words as written ({status}). -/",
+        said = (f"{w['label']}: the {v['title']} read `{v['value']}`, the same number as our text."
+                if w.get("checked_by") else
+                f"{w['label']}: the draft transcription of the {v['title']} reads `{v['value']}`, the same number as our text. The reading is not yet checked against the original by a second reader.")
+        split = f", {w['numeric_note']}" if w.get("numeric_note") else ""
+        wl += [f"/-- {w['label']}, {w['where']}: the number words as transcribed{split} ({status}). -/",
                f"def {ident} : String := {lean_str(w['numeric'])}", "",
-               f"/-- The {v['title']} in {w['label']} reads `{v['value']}`, the same number as our text. -/",
+               f"/-- {said} -/",
                f"theorem {ident}_agrees : ofMalayalam {ident} = some {v['value']} ∧",
                f"    ofMalayalam {ident} = ofMalayalam {v['ours']} := by", "  decide +kernel", ""]
+        if "unsplit" in w:   # the same syllables read without the split: the split is part of the reading
+            u = w["unsplit"]
+            wl += [f"/-- The same transcription read without that split, as {u['text']}, gives `{u['value']}`: where the number word begins is part of the reading, not something the copy shows. -/",
+                   f"theorem {ident}_unsplit : ofMalayalam {lean_str(u['text'])} = some {u['value']} := by",
+                   "  decide +kernel", ""]
         thm = f"{ident}_agrees"
     elif "values" in w:
         wl += [f"/-- {w['label']}, {w['where']}, prints the values {w['values_shown']} ({status}). -/",
                f"def {ident} : List Nat := {w['values']}", "",
-               f"/-- The values printed in {w['label']} are the values our reading of the words gives. -/",
+               f"/-- The values printed in {w['label']} are the values our reading of our words (`{v['ours']}`) gives. This checks the decoding against that book; it says nothing about the wording, which the book does not give here. -/",
                f"theorem {ident}_agrees : {v['ours']}.mapM ofIAST = some {ident} := by", "  decide +kernel", ""]
         thm = f"{ident}_agrees"
     wjson.append({**w, "verse_title": v["title"], "theorem": thm})

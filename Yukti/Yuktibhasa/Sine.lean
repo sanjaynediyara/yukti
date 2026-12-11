@@ -12,7 +12,7 @@ Mādhava stated, and Jyeṣṭhadeva's *Yuktibhāṣā* (Malayalam, c. 1530), ch
 (in the text, for the *jyā* of an arc `s` in a circle of radius `R`: `jyā = s − s³/(3! R²) + ⋯`;
 see `madhava_jya`). The derivation, as reconstructed in the modern literature (the explanatory
 notes of K. Ramasubramanian, M. D. Srinivas and M. S. Sriram to K. V. Sarma's translation, 2008),
-runs as follows, and this file follows it.
+runs as follows. This file follows its outline and says where it departs from it.
 
 ## The argument, step by step
 
@@ -27,31 +27,43 @@ runs as follows, and this file follows it.
    (`first_summation`); summing again gives the sine itself (`repeated_summation`), exactly,
    for every `N`:
    `sin(Nh) = N sin h − (2 sin(h/2))² · ∑_{k<N} (N − k) sin(kh)`.
-   This is the *Yuktibhāṣā*'s "repeated summation" (*vāra-saṅkalita*): the sine of the whole
-   arc is the arc's first approximation minus a doubly-summed correction built from the sines.
+   This is the *Yuktibhāṣā*'s summing twice: the sine of the whole arc is the arc's first
+   approximation minus a doubly-summed correction built from the sines.
 4. **Substitute, and substitute again.** The first approximation is "the sine is the arc"; more
    exactly, the sine never exceeds the arc (`sin_le_arc`). Put an approximation of the sines into
    the right side of step 3 and the sums become sums of powers, `∑ (N − k) kᵖ`, which the
    *saṅkalita* rule evaluates for large `n` (`tendsto_repeated_sum_pow`, built on
    `Yukti.Yuktibhasa.tendsto_sankalita`). Each substitution produces the next term:
-   `s³/3!`, then `s⁵/5!`, and so on.
-5. **Modern rigour: inequalities, not approximations.** Where the text says "when `n` is very
-   large", Lean keeps an inequality for every `n` and only then lets `n` grow. Because the
-   correction in step 3 is *subtracted*, an upper bound for the sines gives a lower bound, and
-   a lower bound an upper one. Starting from `sin u ≤ u`, this proves the pattern Mādhava's
-   series is known for: the partial sums with an odd number of terms lie above the sine, those
-   with an even number below (`madhava_sine_bracket`, from `sineBracket`).
-6. **Conclusion.** So the error after `m` terms is at most the next term,
-   `|sin u − (u − u³/3! + ⋯)| ≤ u^(2m+1)/(2m+1)!` (`sine_error`), which tends to `0`, and the
-   series sums to the sine for every real `s` (`madhava_sine_yuktibhasa`).
+   `s³/3!`, then `s⁵/5!`, and so on. The idea is the text's; the way the sums are evaluated
+   here is not. Lean works with the sine alone and splits each sum as `N ∑ kᵖ − ∑ kᵖ⁺¹`, so
+   that sums of powers do the work (`tendsto_weightedPowSum`). The *Yuktibhāṣā* derives the
+   versine (*śara*) alongside the sine, and evaluates its sums as repeated summations of the
+   integers (*vāra-saṅkalita*; `Yukti.Yuktibhasa.tendsto_varaSankalita`, which this file does
+   not use). The limits are the same.
+5. **Modern rigour: inequalities, not approximations.** Where the text treats what is left as
+   negligible once `n` is very large, Lean keeps an inequality for every `n` and only then lets
+   `n` grow. Because the correction in step 3 is *subtracted*, an upper bound for the sines
+   gives a lower bound, and a lower bound an upper one. Starting from `sin u ≤ u`, this proves
+   the pattern Mādhava's series is known for: for `u ≥ 0`, the partial sums with an odd number
+   of terms lie above the sine, those with an even number below (`madhava_sine_bracket`, from
+   `sineBracket`).
+6. **Conclusion.** So, for `u ≥ 0`, the error after `m ≥ 1` terms is at most the next term,
+   `|sin u − (u − u³/3! + ⋯)| ≤ u^(2m+1)/(2m+1)!` (`sine_error`), which tends to `0`; since
+   both sides are odd in `u`, the series sums to the sine for every real `s`
+   (`madhava_sine_yuktibhasa`).
 
-What is the text's and what is modern: steps 1–4 are the *Yuktibhāṣā*'s; step 5 (carrying
-explicit inequalities through the limit, and starting from `sin u ≤ u`) and the summability
-bookkeeping of step 6 are modern. The only facts about the sine used are the addition
-formulas, `sin² + cos² = 1`, `cos ≤ 1`, and that the sine has derivative cosine (through
-`sin t / t → 1` and the monotonicity of `t − sin t`). The proof does **not** use Mathlib's sine
-series (`Real.hasSum_sin`, `Real.sin_eq_tsum`) or its Taylor bounds for the sine
-(`Real.sin_bound`, `Real.abs_sin_sub_sum_range_le`).
+What is the text's and what is modern: steps 1–3 are the *Yuktibhāṣā*'s (with the addition
+formula in place of its similar triangles in step 2), and so is the idea of step 4, though not
+the way its sums are evaluated here; step 5 (carrying explicit inequalities through the limit,
+and starting from `sin u ≤ u`) and the summability bookkeeping of step 6 are modern. The only
+facts about the sine used are the addition formulas, `sin² + cos² = 1`, `cos ≤ 1`, and that the
+sine has derivative cosine (through `sin t / t → 1` and the monotonicity of `t − sin t`). The
+proof does **not** use Mathlib's sine series (`Real.hasSum_sin`, `Real.sin_eq_tsum`) or its
+Taylor bounds for the sine (`Real.sin_bound`, `Real.abs_sin_sub_sum_range_le`). Mathlib does
+define the sine through the complex exponential, which is a power series, and proves the
+derivative of the sine from that series; so "without Mathlib's sine series" means that no theorem
+stating the sine series or a Taylor bound for the sine is used, not that the proof avoids power
+series altogether.
 -/
 
 namespace Yukti.Yuktibhasa
@@ -112,7 +124,7 @@ theorem first_summation (h : ℝ) (N : ℕ) :
     rw [e2] at hd
     linear_combination hd + ih
 
-/-- **Step 3b: repeated summation (*vāra-saṅkalita*).** For every `N`, exactly:
+/-- **Step 3b: summing again.** For every `N`, exactly:
 `sin(Nh) = N sin h − (2 sin(h/2))² · ∑_{k<N} (N − k) sin(kh)`. -/
 theorem repeated_summation (h : ℝ) (N : ℕ) :
     sin (N * h) = N * sin h - chordSq h * ∑ k ∈ range N, ((N : ℝ) - k) * sin (k * h) := by
@@ -443,7 +455,8 @@ theorem tendsto_sinePartial (u : ℝ) : Tendsto (fun m => sinePartial m u) atTop
 
 /-- **Mādhava's sine series, by the *Yuktibhāṣā*'s argument.** For every real `s`,
 `s − s³/3! + s⁵/5! − ⋯` sums to `sin s`. Proved by second differences and repeated summation,
-without Mathlib's own sine series. -/
+without Mathlib's theorems giving the sine series or Taylor bounds for the sine (Mathlib's sine
+is itself defined from the exponential series; see the file header). -/
 theorem madhava_sine_yuktibhasa (s : ℝ) :
     HasSum (fun n : ℕ => (-1) ^ n * s ^ (2 * n + 1) / ↑(2 * n + 1)!) (sin s) := by
   have hsum : Summable fun n : ℕ => ‖(-1 : ℝ) ^ n * s ^ (2 * n + 1) / ↑(2 * n + 1)!‖ := by

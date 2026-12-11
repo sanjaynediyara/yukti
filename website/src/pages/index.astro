@@ -9,39 +9,40 @@ import * as D from "../lib/decoder.js";
 import { exactSine, fmtMinSec, fmtSeconds } from "../lib/arcsin.js";
 // The three entries of the arcsine table where the verse's words and the printed table differ.
 const cases = [7, 18, 23].map((k) => {
-  const w = V.arcsin.rows[k - 1], r = D.read(w, "iast", "last");
-  return { k, w, mal: V.arcsin.mal[k - 1], verse: fmtMinSec(Number(r.value)), printed: fmtMinSec(V.arcsin.printed[k - 1]), exact: fmtSeconds(exactSine(k)), syl: r.syllables };
+  const w = V.arcsin.rows[k - 1], r = D.read(w, "iast", "last"), v = Number(r.value), pr = V.arcsin.printed[k - 1], ex = exactSine(k);
+  const sec = (x: number) => Math.floor(x / 100) * 60 + (x % 100);
+  return { k, w, mal: V.arcsin.mal[k - 1], verse: fmtMinSec(v), printed: fmtMinSec(pr), exact: fmtSeconds(ex), syl: r.syllables, dv: Math.abs(sec(v) - ex).toFixed(2), dp: Math.abs(sec(pr) - ex).toFixed(2) };
 });
 const c7 = cases[0];
 const cards = [
-  ["/pi-series", "യുക്തിഭാഷ · Yuktibhāṣā, chapter 6", "Jyeṣṭhadeva's proof of the π series, checked", "Divide the side of a square, draw the hypotenuses, sum the powers: 1 − 1/3 + 1/5 − ⋯ = π/4, his outline step by step, with the one gap of 1530 filled."],
+  ["/pi-series", "യുക്തിഭാഷ · Yuktibhāṣā, chapter 6", "Jyeṣṭhadeva's proof of the π series, checked", "Divide the side of a square, draw the hypotenuses, sum the powers: 1 − 1/3 + 1/5 − ⋯ = π/4, his outline step by step, with the one gap in his argument filled."],
   ["/sine-series", "യുക്തിഭാഷ · Yuktibhāṣā, chapter 7", "The sine series, by second differences", "sin s = s − s³/3! + ⋯ from the rule that second differences of sines are proportional to the sines, and repeated summation."],
-  ["/corrections", "അന്ത്യസംസ്കാരം · Mādhava's end corrections", "Exact error terms for every correction", "The three corrections are the first convergents of a continued fraction, as V. N. Krishnachandran showed (2024); their errors shrink like 1/n³, 1/n⁵, 1/n⁷, exactly."],
-  ["/sine-table", "ശ്രേഷ്ഠം നാമ വരിഷ്ഠാനാം · 24 R-sines", "23 of 24 sines exact, proved", "The verse śreṣṭhaṃ nāma variṣṭhānāṃ, read by machine in three scripts. One entry is a third low, as is already known; the table confirms ḷa = 9. One coefficient is below its nearest value, and with it the sine rule is exact at 90°."],
-  ["/pi-in-verse", "ഭൂതസംഖ്യ, കടപയാദി · three values of π", "One π two units high, one exact to 18 digits", "Mādhava's circumference is 2.2 too high and Śaṅkaravarman's right to the unit; dropping every fraction in the √12 series gives his exactly. All three points are V. N. Krishnachandran's (2024); Lean proves them."],
-  ["/arcsin", "തന്ത്രസംഗ്രഹം · the arc from its sine", "A verse and its printed table, one second apart", "Read by machine, the Laghuvivṛti's arcsine verse encodes values one second above the printed table in three entries, all three dh-words; at two of them the verse is the correctly rounded value."],
-  ["/paramesvara", "വടശ്ശേരി പരമേശ്വരൻ · Parameśvara, c. 1430", "The circumradius, 350 years before L'Huilier", "The radius of a circle through four points from the four sides alone, as R. C. Gupta showed Parameśvara had it (1977); with Ptolemy and Brahmagupta proved alongside."],
+  ["/corrections", "അന്ത്യസംസ്കാരം · Mādhava's end corrections", "Error bounds for every correction", "The three corrections are the first convergents of a continued fraction for the rest of the series (V. N. Krishnachandran, 2024, who cites the expansion from C. T. Rajagopal and M. S. Rangachari, 1978). Each error lies between half of an exact fraction and the whole of it, so it shrinks like 1/n³, 1/n⁵, 1/n⁷."],
+  ["/sine-table", "ശ്രേഷ്ഠം നാമ വരിഷ്ഠാനാം · 24 R-sines", "23 of 24 sines correctly rounded, proved", "The verse śreṣṭhaṃ nāma variṣṭhānāṃ, read by machine in three scripts. One entry is one unit below its nearest value in the last place (thirds of arc), as is already known; the two entries that use the letter ḷa (ള) show that it counts 9. One coefficient of the sine rule is below its nearest value, and with it the rule is exact at 90°."],
+  ["/pi-in-verse", "ഭൂതസംഖ്യ, കടപയാദി · three values of π", "One circumference two units high, one right to 18 digits", "Mādhava's circumference is 2.2 too high and Śaṅkaravarman's right to the unit; dropping every fraction in the √12 series gives his exactly. All three points are V. N. Krishnachandran's (2024); Lean proves them."],
+  ["/arcsin", "തന്ത്രസംഗ്രഹം · the arc from its sine", "A verse and its printed table, one second apart", "Read by machine, the Laghuvivṛti's arcsine verse encodes values one second above the printed table in three entries. All three words begin with dh, which counts 9, where the table's values fit d, which counts 8; at two of them the verse is the correctly rounded value, at one of these only just."],
+  ["/paramesvara", "വടശ്ശേരി പരമേശ്വരൻ · Parameśvara, c. 1430", "The circumradius, about 350 years before L'Huilier", "The radius of a circle through four points from the four sides alone, as R. C. Gupta showed Parameśvara had it (1977); with Ptolemy and Brahmagupta proved alongside."],
 ];
 ---
-<Base title="Yukti" description="The Kerala school of mathematics in Lean 4: Mādhava's and Jyeṣṭhadeva's results proved, their verses read by machine in Malayalam, Devanagari and IAST, every number checked against the truth.">
+<Base title="Yukti" description="The Kerala school of mathematics in Lean 4: Mādhava's and Jyeṣṭhadeva's results proved, their verses read by machine in Malayalam, Devanagari and romanised Sanskrit, every number checked against the truth.">
   <header class="band"><div class="wrap">
     <h1>Yukti <span class="ml" style="font-size:.7em">യുക്തി</span></h1>
-    <p class="lede">The Kerala school of mathematics (കേരളീയ ഗണിതശാസ്ത്രം), as proofs a computer can check. Its verses read by machine in Malayalam, Devanagari and romanised Sanskrit; every number they hold checked against the truth; its proofs re-done in Lean 4, by its own arguments.</p>
+    <p class="lede">The Kerala school of mathematics (കേരളീയ ഗണിതശാസ്ത്രം), as proofs a computer can check. Its verses read by machine in Malayalam, Devanagari and romanised Sanskrit; every number they hold checked against the truth; its proofs re-done in Lean 4, following its own arguments where it gives them and saying where Lean takes another route.</p>
     <p style="margin-top:10px"><a href="/ml" class="ml" lang="ml" style="font-size:18px">മലയാളത്തിൽ വായിക്കാൻ: വിദ്യാർത്ഥികൾക്കും അധ്യാപകർക്കുമുള്ള വിവരണം →</a></p>
     <Leaf />
-    <p class="eq" style="margin-top:10px;color:var(--mute)">π to eleven places, proved. But the circumference itself is <span class="red">two units high</span>: the true one is <span class="nw">2 827 433 388 230.8</span>. <a href="/pi-in-verse">Three values of π →</a></p>
+    <p class="eq" style="margin-top:10px;color:var(--mute)">Rounded to eleven places, this ratio and π are both 3.14159265359, proved. But the circumference itself is <span class="red">two units high</span>: the true one is <span class="nw">2 827 433 388 230.8</span>. <a href="/pi-in-verse">Three values of π →</a></p>
     <div class="stats">
       <div><b>{stats.theorems}</b>theorems and lemmas, no <code>sorry</code>, standard axioms only</div>
       <div><b>{stats.lines.toLocaleString("en")}</b>lines of Lean in {stats.modules} files</div>
-      <div><b>{agree.numbers.toLocaleString("en")}</b>verse readings where this site's decoder and Lean's give the same number, and {agree.refused.toLocaleString("en")} wrong or spoiled texts that both refuse</div>
-      <div><b>1530</b>the year of the Malayalam proofs re-proved here</div>
+      <div><b>{agree.readings.toLocaleString("en")}</b>test readings, each the same in this site's decoder and Lean's: {agree.numbers.toLocaleString("en")} give a number, and {agree.refused.toLocaleString("en")} are refused by both, nearly all of them text read as the wrong script</div>
+      <div><b>c. 1530</b>when the Malayalam proofs re-proved here were written</div>
     </div>
   </div></header>
   <section class="band" style="padding-top:0"><div class="wrap two">
     <div>
       <h2>Check one yourself: one syllable, one second</h2>
       <p>A sixteenth-century commentary, the <Nm k="laghuvivrti" />, hides a table of 24 sines in a verse. Its seventh entry is the words <span class="ml" lang="sa-Mlym">{c7.mal}</span> (<i>{c7.w}</i>). Each syllable is a digit: {c7.syl.map((s: any, i: number) => <>{i > 0 && ", "}<i>{s.text}</i> {s.digit}</>)}. Read from right to left that is <b>{c7.verse}</b>.</p>
-      <p>The table printed in the standard edition and translation (Ramasubramanian and Sriram, 2011), and reproduced in a 2024 paper, has <b>{c7.printed}</b>. The exact value is {c7.exact}, so the verse's number is the correctly rounded one. The words begin with <i>dh</i>, which counts 9; the printed value corresponds to <i>d</i>, 8. The same happens at two more entries.</p>
+      <p>The table printed in the standard edition and translation (Ramasubramanian and Sriram, 2011), and reproduced in a 2024 paper, has <b>{c7.printed}</b>. The exact value is {c7.exact}, so the verse's number is the correctly rounded one, though only just: the exact value is almost midway between the two, {c7.dv}″ from the verse's and {c7.dp}″ from the printed. The words begin with <i>dh</i>, which counts 9; the printed value corresponds to <i>d</i>, 8. Here the case for 9 rests on that letter more than on the arithmetic. The verse and the print differ in the same way at two more entries.</p>
       <p>Three different things are in play, and each can be inspected: a <b>source</b> (the verse as printed), an <b>editorial choice</b> (where we divide the verse's last words, which differs from the 2024 paper), and a <b>theorem</b> (what the words encode, and how far each value is from the exact one). We have not seen a manuscript, so we cannot say whether the lower values go back further than the 2011 edition.</p>
       <p><a href={`/decoder/?q=${encodeURIComponent(c7.w)}`}>Decode it yourself →</a> · <a href="/arcsin">The full comparison →</a></p>
     </div>
@@ -64,8 +65,8 @@ const cards = [
   <section class="band leafband"><div class="wrap two">
     <div>
       <h2>How it works</h2>
-      <p>Every script is read into one stream of sounds, so a verse in Malayalam and the same verse in IAST provably say the same number. Kaṭapayādi takes the last consonant before each vowel and reads the digits leftward. Lean's kernel does the reading itself, so "this line says 224′50″22‴" is a theorem, not a program's output.</p>
-      <p>Accuracy is proved against π, using Mathlib's bounds to twenty digits; the proofs of the series follow the Kerala arguments step by step, and say where modern rigour adds something. <a href="/about">More on the method, the limits and the sources →</a></p>
+      <p>Every script is read into one stream of sounds, so a verse in Malayalam and the same verse in roman letters provably say the same number. Kaṭapayādi takes the last consonant before each vowel and reads the digits leftward. Lean's kernel does the reading itself, so "this line says 224′50″22‴" is a theorem, not a program's output.</p>
+      <p>Accuracy is proved against π, using Mathlib's bounds to twenty digits; the proofs of the series for π/4 and for the sine follow the Kerala arguments step by step (the arctangent series is taken from Mathlib), and say where a step goes by a modern route or modern rigour adds something. <a href="/about">More on the method, the limits and the sources →</a></p>
     </div>
     <div>
       <pre>lake exe cache get    # prebuilt Mathlib

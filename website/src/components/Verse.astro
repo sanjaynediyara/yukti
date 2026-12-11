@@ -1,5 +1,6 @@
 ---
-// A whole verse in Malayalam (or Devanagari, or IAST). Every numbered unit is clickable and opens
+// A whole verse in Malayalam (or Devanagari, or roman letters: ISO 15919 for the sine table's 24
+// lines, as their source prints them, IAST elsewhere). Every numbered unit is clickable and opens
 // its syllables, digits, value, accuracy, rough sense and the two proofs behind it.
 import display from "../data/verse-display.json";
 import glosses from "../data/glosses.json";
@@ -47,7 +48,7 @@ const T = tail ? (display as unknown as Record<string, Script>)[tail.key] : null
   <div class="vhead">
     <h3>{title}</h3>
     <div class="vtog" role="group" aria-label="Script">
-      <button data-s="ml" aria-pressed="true">മലയാളം</button><button data-s="dev" aria-pressed="false">देवनागरी</button><button data-s="iast" aria-pressed="false">IAST</button>
+      <button data-s="ml" aria-pressed="true">മലയാളം</button><button data-s="dev" aria-pressed="false">देवनागरी</button><button data-s="iast" aria-pressed="false">Roman</button>
     </div>
   </div>
   {meter && <p class="vmeter">{meter}</p>}

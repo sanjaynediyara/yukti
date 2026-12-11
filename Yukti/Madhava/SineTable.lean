@@ -14,17 +14,19 @@ verses beginning
 Each quarter-verse hides one number in the *kaṭapayādi* code: eight syllables, read right to left,
 give arcminutes, arcseconds and thirds (`1‴ = 1/60″`). The numbers are *R-sines*: `R · sin θ`
 for a circle whose circumference is `21600′`, so `R = 10800/π ≈ 3437′44″48‴`. The verses survive in
-Nīlakaṇṭha Somayājī's *Āryabhaṭīyabhāṣya* and Śaṅkara Vāriyar's *Yuktidīpikā*; Mādhava's own work
-is lost. The decoded numbers are `Yukti.Madhava.sineTable`, in thirds; `Yukti.Verses.SineTable`
-proves the verses decode to them.
+Nīlakaṇṭha Somayājī's *Āryabhaṭīyabhāṣya* and Śaṅkara Vāriyar's *Laghuvivṛti* (on
+*Tantrasaṅgraha* 2; Trivandrum Sanskrit Series 188, p. 19); Mādhava's own work is lost. The
+decoded numbers are `Yukti.Madhava.sineTable`, in thirds; `Yukti.Verses.SineTable` proves the
+verses decode to them.
 
 ## What is proved here
 
 * `sineTable_nearest`: **23 of the 24 entries are the nearest third** to the true value
-  `R · sin θ` — the error is less than half a third of arc, about one part in fifty million of
-  the radius.
+  `R · sin θ` — the error is less than half a third of arc, about one part in twenty-five million
+  of the radius.
 * `sineTable_fifteen_low`: the exception is `R sin 15° = 889′45″15‴`. The true value is
-  `889′45″15.61‴`, so the nearest third is `16‴`: the table is **one third low**.
+  `889′45″15.61‴`, so the nearest third is `16‴`: the entry is **one third below the nearest
+  value** (and `0.61‴` below the true one).
 * `sineTable_last_eq_radius`, `radius_nearest`: the last entry, `R sin 90° = 3437′44″48‴`, is the
   radius itself, and it is the nearest third to `10800/π` arcminutes.
 
@@ -183,7 +185,9 @@ theorem table_checks : ∀ k < 23, k ≠ 3 →
     ((sineTable.getD k 0 : ℚ) - 1 / 2 < lo k ∧ hi k < (sineTable.getD k 0 : ℚ) + 1 / 2) := by
   decide +kernel
 
-/-- The comparisons for `R sin 15°`: the true value lies between `entry + ½` and `entry + 1`. -/
+/-- The comparisons for `R sin 15°`: both rational brackets `lo 3` and `hi 3` lie strictly between
+`entry + ½` and `entry + 1`, where the entry is `3203115` thirds (`sineTable_fifteen_low` combines
+this with `entry_bounds` to place the true value there too). -/
 theorem fifteen_checks : (3203115 : ℚ) + 1 / 2 < lo 3 ∧ hi 3 < 3203116 := by
   decide +kernel
 
@@ -193,7 +197,7 @@ theorem fifteen_checks : (3203115 : ℚ) + 1 / 2 < lo 3 ∧ hi 3 < 3203116 := by
 theorem sineTable_last_eq_radius : sineTable.getD 23 0 = radius := by decide
 
 /-- Mādhava's radius `3437′44″48‴` is the nearest third of arc to the true radius `10800/π`
-arcminutes `= 3437′44″48.37‴`. -/
+arcminutes `≈ 3437′44″48.37‴`. -/
 theorem radius_nearest : |(radius : ℝ) - Rth| < 1 / 2 := by
   have hlo := piLo_lt_pi
   have hhi := pi_lt_piHi
@@ -235,9 +239,9 @@ theorem sineTable_nearest : ∀ k < 24, k ≠ 3 →
     rw [this, Real.sin_pi_div_two, mul_one, sineTable_last_eq_radius]
     exact radius_nearest
 
-/-- **The one exception: `R sin 15°` is one third too low.** The table gives `889′45″15‴`
-(`3203115` thirds), but the true value is `889′45″15.61‴`: it exceeds the entry by more than half a
-third and less than a whole one, so the nearest third is `889′45″16‴`. -/
+/-- **The one exception: `R sin 15°` is one third below the nearest value.** The table gives
+`889′45″15‴` (`3203115` thirds), but the true value is `889′45″15.61‴`: it exceeds the entry by more
+than half a third and less than a whole one, so the nearest third is `889′45″16‴`. -/
 theorem sineTable_fifteen_low :
     1 / 2 < Rth * sin (π / 12) - sineTable.getD 3 0 ∧
       Rth * sin (π / 12) - sineTable.getD 3 0 < 1 := by

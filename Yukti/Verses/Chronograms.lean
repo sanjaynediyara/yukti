@@ -18,16 +18,17 @@ Friday 18 February 3102 BCE (Julian Day 588 466); what the number alone does not
 that first day is day 0 or day 1. Counted from day 0 it is Monday 28 November 1586 (Julian
 calendar); counted from day 1, Sunday 27 November 1586 (`narayaniyam_weekdays`). Kerala tradition
 keeps the completion on 28 Vṛścikam 762 of the Malayalam era, and C. Krishnan Namboodiri, deriving
-that date from the same count, calls the day a Sunday; C. M. Whish wrote 27 November on his
-manuscript. Both point to the day-1 count, but we have not made an independent conversion of
-28 Vṛścikam 762.
+that date from the same count, calls the day a Sunday; a note on the cover of C. M. Whish's
+manuscript gives 27 November. Both agree with the day-1 count, but how Whish's date was reckoned
+is not recorded, and we have not made an independent conversion of 28 Vṛścikam 762.
 
 ## *Melakarta* names
 
 Govindācārya's names for the 72 *melakarta* rāgas were chosen so that the first two syllables,
-read right to left, give the rāga's number. Most follow Śaṅkaravarman's rule, but not all: some
-take the *first* consonant of a conjunct, and *Siṃhendramadhyamam* (57) needs its anusvāra
-sounded as `m` (*simha*) before the first-consonant rule gives its number.
+read right to left, give the rāga's number. Where the first two syllables hold a conjunct, the
+names go both ways: some take its last consonant, as in the rule Śaṅkaravarman states
+(`melakarta_by_rule`), others its first (`melakarta_first_consonant`). *Siṃhendramadhyamam* (57)
+needs its anusvāra sounded as `m` (*simha*) before the first-consonant rule gives its number.
 -/
 
 namespace Yukti.Verses
@@ -46,8 +47,10 @@ theorem narayaniyam_day :
 epoch JD 588465.5. -/
 def kaliToJDN (d : Nat) : Nat := 588466 + d
 
-/-- A Julian Day Number as a date `(year, month, day)` in the Julian calendar, by the
-algorithm of Richards (*Mapping Time*, 1998). Years are astronomical (year 0 is 1 BCE). -/
+/-- A Julian Day Number as a date `(year, month, day)` in the Julian calendar, by the integer
+algorithm in C. Tøndering's *Calendar FAQ*. E. G. Richards (*Mapping Time*, 1998) gives the same
+conversion with other constants (his epoch is 84 Julian years later). Years are astronomical
+(year 0 is 1 BCE). -/
 def jdnToJulian (J : Nat) : Int × Nat × Nat :=
   let c := J + 32082
   let d := (4 * c + 3) / 1461
@@ -66,10 +69,11 @@ calendar. -/
 theorem narayaniyam_date : kaliToJulian 1712210 = (1586, 11, 28) := by decide
 
 /-- **Counted from day 1, the 27th.** If the first day of the Kali age is day 1, the count falls
-one day earlier, on 27 November 1586: the date C. M. Whish wrote, before 1833, on the cover board
-of his palm-leaf copy of the *Nārāyaṇīyam* (Royal Asiatic Society, Whish 140), "is dated 27th
-November 1586 O.S.". How Whish computed it is not recorded; this shows only what the day-1 count
-gives. -/
+one day earlier, on 27 November 1586: the date in an English note on the cover board of
+C. M. Whish's palm-leaf copy of the *Nārāyaṇīyam* (Royal Asiatic Society, Whish 140), "is dated
+27th November 1586 O.S.". We take the note to be Whish's own, so written by 1833; our reading of
+it has not been checked by a second reader. How the date was computed is not recorded; this shows
+only what the day-1 count gives. -/
 theorem whish_date : kaliToJulian (1712210 - 1) = (1586, 11, 27) := by decide
 
 /-- The day of the week of a Julian Day number, `0` for Sunday. -/
@@ -86,24 +90,39 @@ def melakarta (rule : Rule) (name : String) : Option Nat :=
   (Script.iast name).bind fun ts =>
     (((syllables ts).take 2).mapM (syllableDigit rule)).map placeValue
 
-/-- Names that follow Śaṅkaravarman's rule: *Kanakāṅgī* 1, *Ratnāṅgī* 2, *Māyāmāḷavagauḷa* 15,
-*Kharaharapriyā* 22, *Harikāmbhojī* 28, *Dhīraśaṅkarābharaṇam* 29, *Mecakalyāṇī* 65,
-*Rasikapriyā* 72. -/
+/-- Names that need the *last* consonant of a conjunct, as in the rule Śaṅkaravarman states:
+*Ratnāṅgī* 2, *Sūryakāntam* 17, *Jhaṅkāradhvani* 19, *Gāṅgeyabhūṣaṇī* 33, *Ṣaḍvidhamārgiṇī* 46,
+*Dharmavatī* 59 and *Kāntāmaṇi* 61. Each has a conjunct in its second syllable, and the first
+consonant would give another number (62, 27, 59, 53, 36, 29, 1). Names with no conjunct in their
+first two syllables, such as *Kanakāṅgī* 1, *Māyāmāḷavagauḷa* 15, *Kharaharapriyā* 22,
+*Harikāmbhojī* 28, *Dhīraśaṅkarābharaṇam* 29, *Mecakalyāṇī* 65 and *Rasikapriyā* 72, read the
+same by either rule. -/
 theorem melakarta_by_rule :
-    [ "kanakāṅgī", "ratnāṅgī", "māyāmāḷavagauḷa", "kharaharapriyā", "harikāmbhojī",
+    [ "ratnāṅgī", "sūryakāntam", "jhaṅkāradhvani", "gāṅgeyabhūṣaṇī", "ṣaḍvidhamārgiṇī",
+      "dharmavatī", "kāntāmaṇi"].map (melakarta .last) =
+      [some 2, some 17, some 19, some 33, some 46, some 59, some 61] ∧
+    [ "ratnāṅgī", "sūryakāntam", "jhaṅkāradhvani", "gāṅgeyabhūṣaṇī", "ṣaḍvidhamārgiṇī",
+      "dharmavatī", "kāntāmaṇi"].map (melakarta .first) =
+      [some 62, some 27, some 59, some 53, some 36, some 29, some 1] ∧
+    [ "kanakāṅgī", "māyāmāḷavagauḷa", "kharaharapriyā", "harikāmbhojī",
       "dhīraśaṅkarābharaṇam", "mecakalyāṇī", "rasikapriyā"].map (melakarta .last) =
-      [some 1, some 2, some 15, some 22, some 28, some 29, some 65, some 72] := by
+      [some 1, some 15, some 22, some 28, some 29, some 65, some 72] ∧
+    [ "kanakāṅgī", "māyāmāḷavagauḷa", "kharaharapriyā", "harikāmbhojī",
+      "dhīraśaṅkarābharaṇam", "mecakalyāṇī", "rasikapriyā"].map (melakarta .first) =
+      [some 1, some 15, some 22, some 28, some 29, some 65, some 72] := by
   decide +kernel
 
-/-- Names whose number needs the *first* consonant of a conjunct, not the last:
-*Cakravākam* is 16 (by the last consonant it would read 26), *Sūryakāntam* 17 follows the
-usual rule, but *Divyamaṇi* 48, *Viśvambharī* 54 and *Citrāmbarī* 66 need the first. -/
+/-- Names whose number needs the *first* consonant of a conjunct, not the last: *Cakravākam* 16
+(by the last consonant it would read 26), *Divyamaṇi* 48 (18), *Viśvambharī* 54 (44),
+*Śyāmalāṅgī* 55 (51), *Citrāmbarī* 66 (26) and *Jyotisvarūpiṇī* 68 (61). In *Śyāmalāṅgī* and
+*Jyotisvarūpiṇī* the conjunct is in the first syllable. -/
 theorem melakarta_first_consonant :
-    [ "cakravākam", "divyamaṇi", "viśvambharī", "citrāmbarī"].map (melakarta .first) =
-      [some 16, some 48, some 54, some 66] ∧
-    [ "cakravākam", "divyamaṇi", "viśvambharī", "citrāmbarī"].map (melakarta .last) =
-      [some 26, some 18, some 44, some 26] ∧
-    melakarta .last "sūryakāntam" = some 17 := by
+    [ "cakravākam", "divyamaṇi", "viśvambharī", "śyāmalāṅgī", "citrāmbarī",
+      "jyotisvarūpiṇī"].map (melakarta .first) =
+      [some 16, some 48, some 54, some 55, some 66, some 68] ∧
+    [ "cakravākam", "divyamaṇi", "viśvambharī", "śyāmalāṅgī", "citrāmbarī",
+      "jyotisvarūpiṇī"].map (melakarta .last) =
+      [some 26, some 18, some 44, some 51, some 26, some 61] := by
   decide +kernel
 
 /-- *Siṃhendramadhyamam* is the 57th *melakarta*. Read with the anusvāra dropped, as this

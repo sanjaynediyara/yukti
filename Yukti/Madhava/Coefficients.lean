@@ -1,22 +1,26 @@
 import Yukti.Madhava.SineTable
 
 /-!
-# Mādhava's sine and cosine coefficients, and the two that were nudged
+# Mādhava's sine and cosine coefficients, and the two below their nearest value
 
 Mādhava did not need a table to find a sine: he gave a *rule*. For an arc `s` (in arcminutes) of a
 circle of radius `R`, with `q = 5400′` the quarter circle and `u = (s/q)²`,
 
   `R sin (s/R) ≈ s − (s/q)³ (c₃ − u (c₅ − u (c₇ − u (c₉ − u c₁₁))))`,
-  `R cos (s/R) ≈ R − (s/q)² (c₂ − u (c₄ − u (c₆ − u (c₈ − u (c₁₀ − u c₁₂)))))`,
+  `R − R cos (s/R) ≈ (s/q)² (c₂ − u (c₄ − u (c₆ − u (c₈ − u (c₁₀ − u c₁₂)))))`,
 
 where `cⱼ = R (π/2)ʲ / j!`. This is the power series of sine and cosine, rearranged so that one only
-ever multiplies by `(s/q)²`. The eleven numbers `cⱼ` are given in two *kaṭapayādi* verses, quoted
-in Śaṅkara Vāriyar's *Yuktidīpikā* (on *Tantrasaṅgraha* 2.437–2.438):
+ever multiplies by `(s/q)²`. In the source the second rule gives the versine (*śara*,
+*utkramajyā*, `R − R cos`); `cosineRule` subtracts it from Mādhava's rounded radius `3437′44″48‴`
+to give the cosine. So the `R` that leads `cosineRule` is that rounded radius, while the `R` in
+`cⱼ` is the exact `10800/π`. The eleven numbers `cⱼ` are given in two *kaṭapayādi* verses, quoted
+in Śaṅkara Vāriyar's *Yuktidīpikā* (its verses 2.437–2.438, in the commentary on chapter 2 of the
+*Tantrasaṅgraha*):
 
 * sine: `vidvān tunnabalaḥ kavīśanicayaḥ sarvārthaśīlasthiraḥ nirviddhāṅganarendraruṅ`
   — `44‴, 33″06‴, 16′05″41‴, 273′57″47‴, 2220′39″40‴` for `j = 11, 9, 7, 5, 3`;
-* cosine: `stena strīpiśuna sugandhinaganud bhadrāṅgabhavyāsana mīnāṅgonarasiṃha unadhanakṛd
-  bhureva` — `06‴, 05″12‴, 03′09″37‴, 071′43″24‴, 872′03″05‴, 4241′09″00‴` for
+* versine (cosine): `stena strīpiśuna sugandhinaganud bhadrāṅgabhavyāsana mīnāṅgonarasiṃha
+  unadhanakṛd bhureva` — `06‴, 05″12‴, 03′09″37‴, 071′43″24‴, 872′03″05‴, 4241′09″00‴` for
   `j = 12, 10, 8, 6, 4, 2`.
 
 The decoded values are `Yukti.Madhava.sineCoeffs` and `Yukti.Madhava.cosineCoeffs` (in thirds).
@@ -32,21 +36,24 @@ The decoded values are `Yukti.Madhava.sineCoeffs` and `Yukti.Madhava.cosineCoeff
   `c₂` by the rule's step (`c4_from_verse_c2`), the verse's `…05‴` *is* the nearest third. Only
   `c₁₁ = 44‴` is below the nearest value on every reasonable computation.
 * `sineRule_quadrant`, `cosineRule_quadrant`: with Mādhava's coefficients, the rules give
-  **exactly** `R sin 90° = 3437′44″48‴` (his radius) and `R cos 90° = 0`.
+  **exactly** `R sin 90° = 3437′44″48‴` (his radius) and `R cos 90° = 0` (the versine rule gives
+  the radius).
 * `sineRule_nearest_quadrant`, `cosineRule_nearest_quadrant`: with the nearest coefficients
   instead (`45‴` and `…05‴ + 1‴`), each rule misses by exactly one third.
 
-So, measured against the exact radius, the two coefficients that are not the nearest third are
-exactly the two whose nearest values would spoil the rules at 90°. One reading is that the last
-digits were adjusted so that the rules come out exact at the end of the quadrant. It is only a
-reading, and there are others: both true values lie unusually close to a rounding point (`44.54`
-and `…05.514`), which is where ordinary computing slips happen; `c₄` is the nearest third anyway
-on Mādhava's own radius; and `44‴` is also what one gets by folding the first neglected terms of
-the series into the last coefficient (`c₁₁ − c₁₃ + c₁₅ = 43.84‴`, `tail_folded`). The
-arithmetic is proved; the intent is not something Lean can check.
+At 90° each rule is just an alternating sum of its numbers, so changing any one of them by a
+third moves the result by a third. Measured against the exact radius, each verse's list differs
+from the list of nearest thirds in one entry, and that change is what makes its rule exact at 90°.
+One reading is that the last digits were adjusted so that the rules come out exact at the end of
+the quadrant. It is only a reading, and there are others: both true values lie unusually close to
+a rounding point (`44.54` and `…05.514`), which is where ordinary computing slips happen; `c₄` is
+the nearest third anyway on Mādhava's own radius; and `44‴` is also what one gets by folding the
+first neglected terms of the series into the last coefficient (`c₁₁ − c₁₃ + c₁₅ = 43.84‴`,
+`tail_folded`). The arithmetic is proved; the intent is not something Lean can check.
 
 * `sineRule_accurate`: for every arc in the quadrant, Mādhava's sine rule with the verse
-  coefficients is within **3 thirds of arc** of the true `R sin`.
+  coefficients is within **3 thirds of arc** of the true `R sin`. This is what the proof's error
+  budget gives, not a sharp bound: computed numerically, the error never exceeds about `0.37‴`.
 -/
 
 open Finset Real
@@ -120,8 +127,8 @@ theorem sineCoeffs_nearest : ∀ i < 4,
   push_cast at this
   rw [abs_sub_lt_iff]; constructor <;> linarith [this.1, this.2]
 
-/-- **The coefficient *vidvān* is one third low.** The verse gives `c₁₁ = 44‴`, but
-`R (π/2)¹¹ / 11! = 44.54‴`: more than half a third above `44`, so the nearest third is `45‴`. -/
+/-- **The coefficient *vidvān* is one third below the nearest value.** The verse gives `c₁₁ = 44‴`,
+but `R (π/2)¹¹ / 11! = 44.54‴`: more than half a third above `44`, so the nearest third is `45‴`. -/
 theorem vidvan_low : sineCoeffs.getD 4 0 = 44 ∧ 1 / 2 < coef 11 - 44 ∧ coef 11 - 44 < 1 := by
   refine ⟨by decide, ?_⟩
   have := near_of_checks (c := 44) (a := 1 / 2) (b := 1) (j := 11) (by norm_num)
@@ -216,16 +223,20 @@ At `s = 5400′` the rule gives `3437′44″48‴ = R`, the last entry of his s
 theorem sineRule_quadrant : sineRule 5400 = (radius : ℚ) / 3600 := by
   norm_num [sineRule, sineCoeffs, radius]
 
-/-- **With the verse's coefficients, the cosine rule returns exactly `0` at 90°.** -/
+/-- **With the verse's coefficients, the cosine rule returns exactly `0` at 90°.** Equivalently,
+the verse's versine rule returns exactly the radius:
+`4241′09″00‴ − 872′03″05‴ + 71′43″24‴ − 3′09″37‴ + 5″12‴ − 6‴ = 3437′44″48‴`. -/
 theorem cosineRule_quadrant : cosineRule 5400 = 0 := by
   norm_num [cosineRule, cosineCoeffs, radius]
 
-/-- **With the nearest coefficients, the sine rule misses `R` by one third at 90°.** -/
+/-- **With the nearest coefficients, the sine rule falls one third short of Mādhava's radius at
+90°:** it gives `3437′44″47‴` instead of `3437′44″48‴`. -/
 theorem sineRule_nearest_quadrant :
     sineRuleWith sineCoeffsNearest 5400 = (radius : ℚ) / 3600 - 1 / 3600 := by
   norm_num [sineRuleWith, sineCoeffsNearest, radius]
 
-/-- **With the nearest coefficients, the cosine rule misses `0` by one third at 90°.** -/
+/-- **With the nearest coefficients, the cosine rule gives one third (`1‴`) instead of `0` at
+90°:** the versine rule falls one third short of the radius. -/
 theorem cosineRule_nearest_quadrant :
     cosineRuleWith cosineCoeffsNearest 5400 = 1 / 3600 := by
   norm_num [cosineRuleWith, cosineCoeffsNearest, radius]
@@ -250,7 +261,8 @@ theorem sineRule_cast (s : ℚ) :
       (1986 / 3600 - ((s : ℝ) / 5400) ^ 2 * (44 / 3600))))) := by
   simp [sineRule, sineCoeffs]
 
-/-- The first neglected term, `R (π/2)¹³/13! ≈ 0.70‴`, is under one third. -/
+/-- The coefficient of the first neglected term, `R (π/2)¹³/13! ≈ 0.70‴`, is under one third of
+arc (`1‴`). -/
 theorem coef13_lt : coef 13 < 1 := by
   have h := (coef_bounds 13 (by norm_num)).2
   have c : cHi 13 < 1 := by decide +kernel
@@ -274,7 +286,10 @@ lemma abs_mul_le_of {a b c : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb : |b| < c)
 arc `s` between `0′` and `5400′` (`0°` to `90°`), the rule `sineRule` with the coefficients of the
 verse *vidvān tunnabala…* differs from the true R-sine `(10800/π) · sin (s · π/10800)` by less than
 `3‴` — under one part in four million of the radius. (The error comes from rounding the five
-coefficients to thirds and from stopping the series at the eleventh power.) -/
+coefficients to thirds and from stopping the series at the eleventh power.) The `3‴` is what the
+proof's error budget gives, not the rule's actual error: computed numerically, that never exceeds
+about `0.37‴`, and is largest at 90°, where it is the gap between the rounded radius `3437′44″48‴`
+and `10800/π`. -/
 theorem sineRule_accurate (s : ℚ) (h0 : 0 ≤ s) (h1 : s ≤ 5400) :
     |((sineRule s : ℚ) : ℝ) - (10800 / π) * sin (s * π / 10800)| < 3 / 3600 := by
   have hpi := Real.pi_pos

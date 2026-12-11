@@ -428,9 +428,9 @@
    "theorem": "Yukti.Verses.Lines.narayaniyam_line"
   },
   "karana_diameter_line": {
-   "ml": "അനൂനനൂന്നാനനനുന്നനിത്യൈ",
-   "dev": "अनूननून्नानननुन्ननित्यै",
-   "iast": "anūnanūnnānananunnanityai",
+   "ml": "അനൂനനൂന്നാനനനുന്നനിത്യൈസ്",
+   "dev": "अनूननून्नानननुन्ननित्यैस्",
+   "iast": "anūnanūnnānananunnanityais",
    "value": "10000000000",
    "theorem": "Yukti.Verses.Lines.karana_diameter_line"
   },
@@ -448,9 +448,9 @@
   "iast": "tatparādikalāntāstu mahājyā mādhavoditāḥ | svasvapūrvaviśuddhe tu śiṣṭāstatkhaṇḍamaurvikāḥ ||"
  },
  "ts214": {
-  "ml": "ജ്യയോരാസന്നയോർഭേദഭക്തസ്തത്കോടിയോഗതഃ । ഛേദസ്തേന ഹൃതാദ്വിഘ്നാ ത്രിജ്യാ തദ്ധനുരന്തരം ॥",
-  "dev": "ज्ययोरासन्नयोर्भेदभक्तस्तत्कोटियोगतः । छेदस्तेन हृताद्विघ्ना त्रिज्या तद्धनुरन्तरम् ॥",
-  "iast": "jyayorāsannayorbhedabhaktastatkoṭiyogataḥ | chedastena hṛtādvighnā trijyā taddhanurantaram ||"
+  "ml": "ജ്യയോരാസന്നയോർഭേദഭക്തസ്തത്കോടിയോഗതഃ । ഛേദസ്തേന ഹൃതാ ദ്വിഘ്നാ ത്രിജ്യാ തദ്ധനുരന്തരം ॥",
+  "dev": "ज्ययोरासन्नयोर्भेदभक्तस्तत्कोटियोगतः । छेदस्तेन हृता द्विघ्ना त्रिज्या तद्धनुरन्तरम् ॥",
+  "iast": "jyayorāsannayorbhedabhaktastatkoṭiyogataḥ | chedastena hṛtā dvighnā trijyā taddhanurantaram ||"
  },
  "ts217": {
   "ml": "ശിഷ്ടചാപഘനഷഷ്ഠഭാഗതോ വിസ്തരാർധകൃതിഭക്തവർജിതം । ശിഷ്ടചാപമിഹ ശിഞ്ജിനീ ഭവേത് സ്പഷ്ടതാ ഭവതി ചാല്പതാവശാത് ॥",

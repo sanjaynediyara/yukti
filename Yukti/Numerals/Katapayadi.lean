@@ -4,7 +4,7 @@ import Yukti.Script.Brahmic
 /-!
 # Kaṭapayādi
 
-The rule, as Śaṅkaravarman states it in the *Sadratnamālā* (1823):
+The rule, as Śaṅkaravarman states it in the *Sadratnamālā* (c. 1820):
 
 > *nañāvacaś ca śūnyāni saṅkhyāḥ kaṭapayādayaḥ /
 >  miśre tūpāntyahal saṅkhyā na ca cintyo halasvaraḥ*
@@ -28,12 +28,17 @@ the units digit.
 | 0 | ña | na | | |
 
 `ḷa` (ള, ळ) is **9**: in the Malayalam order of the alphabet it follows `ha` in the `ya`-row.
-This is not an assumption made here. Mādhava's sine table uses `ḷa` twice, and Lean proves that
-9 is the only digit for which both lines give the printed numbers
-(`Yukti.Verses.lla_is_nine`). `ṟa` (റ) is read as `ra` (2); `ḻa` (ഴ) has no value here and
-makes a reading fail. Neither occurs in the verses checked.
+Mādhava's sine table confirms it. The table uses `ḷa` twice, and Lean proves that 9 is the only
+digit for which both lines give the printed numbers (`Yukti.Verses.lla_is_nine`), which are the
+true R-sines to the nearest third (`Yukti.Madhava.sineTable_nearest`).
 
-Some later users (the names of the Carnatic *melakarta* rāgas, for instance) do not always
+`ṟa` (റ) is read as `ra` (2); `ḻa` (ഴ) has no value here and makes a reading fail. Neither
+choice rests on a source: Wikipedia's table (*Katapayadi system*)
+gives neither letter a value, and one Kerala chart (namboothiri.com, *Katapayaadi or
+Paralpperu*) lists *zha* and a second *ra*, presumably ഴ and റ, under 0. Neither letter occurs
+in the verses checked.
+
+Some other users (the names of the Carnatic *melakarta* rāgas, for instance) do not always
 take the last consonant of a conjunct, so the rule is a parameter: `Rule.last` is
 Śaṅkaravarman's, `Rule.first` the alternative.
 -/
@@ -61,7 +66,7 @@ namespace Katapayadi
 inductive Rule where
   /-- Śaṅkaravarman's rule: *miśre tūpāntyahal saṅkhyā*, the last consonant. -/
   | last
-  /-- The first consonant, as some later names use. -/
+  /-- The first consonant, as some names use. -/
   | first
   deriving DecidableEq, Repr
 

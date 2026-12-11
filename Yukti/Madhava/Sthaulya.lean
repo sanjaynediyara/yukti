@@ -9,8 +9,8 @@ Mādhava–Leibniz series for π*, arXiv:2405.11134 (2024), §§5–8.
 ## Notation
 
 Krishnachandran writes the series as stopping at the odd number `p = 2n − 1` and the
-correction as `f(p) = F(n)`. His *sthaulya* ("coarseness"), the measure of inaccuracy of a
-correction, is
+correction as `f(p) = F(n)`. The Kerala texts measure the inaccuracy of a correction by its
+*sthaulya* ("grossness"); in his notation (§5) it is
 
   `I(p) = f(p − 2) + f(p) − 1/p`,
 
@@ -22,18 +22,24 @@ is about the same quantity as `Yukti.Madhava.Correction`, read in his terms.
 
 1. **Half-sthaulya bounds (his §7.1).** For each of Mādhava's three corrections, the error of
    the corrected sum is more than half the sthaulya at `n` and less than half the sthaulya at
-   `n − 1`: `½|δ(n)| < |π/4 − (Sₙ ± F(n))|` and `|π/4 − (Sₙ₊₁ ∓ F(n+1))| < ½|δ(n)|`. This is
-   twice as sharp as `Yukti.Madhava.madhava_F3`. It needs the defects to be *convex*, which is
-   proved below for every correction here.
+   `n − 1`: `½|δ(n)| < |π/4 − (Sₙ ± F(n))|` and `|π/4 − (Sₙ₊₁ ∓ F(n+1))| < ½|δ(n)|`. These
+   bounds complement those of `Yukti.Madhava.Correction` rather than replace them. With `n`
+   terms the new upper bound is `½|δ(n−1)|`, against `|δ(n)|` in `Yukti.Madhava.madhava_F3`
+   and its siblings: it is the smaller one from `n = 5, 8, 11` on for `F₁, F₂, F₃`, and nears
+   half of `|δ(n)|` only as `n` grows. The new lower bound `½|δ(n)|` beats `|δ(n)| − |δ(n+1)|`
+   from `n = 4, 7, 10` on. For fewer terms the older bounds are tighter. The proof needs the
+   defects to be strictly *convex* (or concave), which is proved below for Mādhava's three
+   corrections.
 2. **Continued fraction (his §7.2).** Mādhava's corrections are the first three convergents of
    `1/(x + 2²/(x + 4²/(x + 6²/(x + ⋯))))` at `x = 4n` (`F1_eq_K`, `F2_eq_K`, `F3_eq_K`).
 3. **Fourth and fifth corrections (his §7.3).** The next two convergents, `F₄` and `F₅`, are
    **Krishnachandran's own extension**, not Mādhava's. Their defects are exact rational
    functions of order `1/n⁹` and `1/n¹¹`, they agree with his closed forms `f₄, f₅, I₄, I₅`
    in `p`, and with twenty terms the fifth correction fixes π to within `1.02 × 10⁻¹³`.
-4. **Series for π (his §8).** Every correction turns the slow series into a fast one: the
+4. **Series for π (his §8).** Every correction with `F(n) → 0` gives a series for π: the
    corrected partial sums telescope into `π/4 = (1 − F(1)) + Σ (−1)ᵏ (1/(2k+1) − F(k) − F(k+1))`
-   (`tendsto_corrected`). The cases recorded in Kerala texts, per his §8:
+   (`tendsto_corrected`). Its terms are the defects with alternating signs, so the series is
+   fast when the defect is small. The cases recorded in Kerala texts, per his §8:
    * `π/4 = 3/4 + 1/(3³−3) − 1/(5³−5) + ⋯` (from `F₁`; *Yuktidīpikā* on the
      *Tantrasaṅgraha*, ch. II, v. 290), `series_cube`;
    * `π/4 = 4/(1⁵+4·1) − 4/(3⁵+4·3) + 4/(5⁵+4·5) − ⋯` (from `F₂`; vv. 287–288: "The fifth
@@ -41,10 +47,13 @@ is about the same quantity as `Yukti.Madhava.Correction`, read in his terms.
    * `π/4 = 1/2 + 1/(2²−1) − 1/(4²−1) + 1/(6²−1) − ⋯` (from the non-optimal correction
      `1/(4n−2)`; v. 292), `series_verse_292`;
    * `π/8 = 1/(2²−1) + 1/(6²−1) + 1/(10²−1) + ⋯` and `π/8 = 1/2 − 1/(4²−1) − 1/(8²−1) − ⋯`,
-     quoted in the *Yuktibhāṣā* from the *Yuktidīpikā* (`series_pi_div_eight_odd`,
-     `series_pi_div_eight_even`).
-   The series from `F₃` (`series_third`) is Krishnachandran's; he notes it is not discussed in
-   the Kerala texts.
+     quoted in the *Yuktibhāṣā*; the verses also stand in the *Yuktidīpikā*, ch. II,
+     vv. 293–294 (`series_pi_div_eight_odd`, `series_pi_div_eight_even`). These two are no
+     faster than the original series: their partial sums are half those of
+     `1 − 1/3 + 1/5 − ⋯` with its terms taken in pairs (`S_pairs`, `S_pairs'`).
+   The series from `F₃` (`series_third`) is his eq. (43); he notes that this case is not
+   discussed in the Kerala texts, and cites M. D. Srinivas (NPTEL lecture 31) for an equivalent
+   form.
 
 Convergence of `1 − 1/3 + 1/5 − ⋯` itself is taken from Mathlib (`Real.tendsto_sum_pi_div_four`),
 as in `Yukti.Madhava.Correction`; `Yukti.Yuktibhasa.madhava_leibniz_jyesthadeva` proves the same
@@ -57,12 +66,13 @@ namespace Yukti.Madhava
 
 /-! ## The sthaulya -/
 
-/-- Krishnachandran's *sthaulya* of a correction `F` at `p = 2n+1`:
-`I(2n+1) = F(n) + F(n+1) − 1/(2n+1)`. -/
+/-- The *sthaulya* of a correction `F` at `p = 2n+1`, the Kerala texts' measure of its
+inaccuracy, in Krishnachandran's notation: `I(2n+1) = F(n) + F(n+1) − 1/(2n+1)`. -/
 noncomputable def sthaulya (F : ℕ → ℝ) (n : ℕ) : ℝ := F n + F (n + 1) - 1 / (2 * (n : ℝ) + 1)
 
-/-- The sthaulya is the defect of Mādhava's criterion with the sign changed: consecutive
-errors of the corrected sum add up to minus the sthaulya. -/
+/-- The sthaulya is the defect in the *Yuktibhāṣā*'s criterion (`criterion`) with the sign
+changed: the errors `err F n` and `err F (n+1)`, each with its alternating sign taken out, add up
+to minus the sthaulya. -/
 theorem sthaulya_eq_neg (F : ℕ → ℝ) (n : ℕ) : err F n + err F (n + 1) = -sthaulya F n := by
   rw [err_add, sthaulya]; ring
 
@@ -118,7 +128,7 @@ theorem abs_corrected (F : ℕ → ℝ) (n : ℕ) :
   rw [pi_div_four_sub, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul]
 
 /-- Half-sthaulya bounds for a correction whose defect is negative, increasing and strictly
-concave (the case of `F₁`, `F₃`, `F₅`). -/
+concave (used below for `F₁` and `F₃`). -/
 theorem half_bounds_neg {F δ : ℕ → ℝ} (hF : Tendsto F atTop (𝓝 0))
     (hdef : ∀ n : ℕ, 1 ≤ n → 1 / (2 * (n : ℝ) + 1) - F n - F (n + 1) = δ n)
     (hmono : ∀ n, 1 ≤ n → δ n ≤ δ (n + 1))
@@ -140,7 +150,7 @@ theorem half_bounds_neg {F δ : ℕ → ℝ} (hF : Tendsto F atTop (𝓝 0))
   constructor <;> linarith [hb.1, hb.2]
 
 /-- Half-sthaulya bounds for a correction whose defect is positive, decreasing and strictly
-convex (the case of `F₂` and `F₄`). -/
+convex (used below for `F₂`). -/
 theorem half_bounds_pos {F δ : ℕ → ℝ} (hF : Tendsto F atTop (𝓝 0))
     (hdef : ∀ n : ℕ, 1 ≤ n → 1 / (2 * (n : ℝ) + 1) - F n - F (n + 1) = δ n)
     (hanti : ∀ n, 1 ≤ n → δ (n + 1) ≤ δ n)
@@ -242,7 +252,8 @@ noncomputable def cfDen : ℕ → ℕ → ℝ → ℝ
   | _, 0, x => x
   | j, m + 1, x => x + (2 * (j : ℝ)) ^ 2 / cfDen (j + 1) m x
 
-/-- The `k`-th convergent of `1/(x + 2²/(x + 4²/(x + 6²/(x + ⋯))))`. -/
+/-- The `k`-th convergent of `1/(x + 2²/(x + 4²/(x + 6²/(x + ⋯))))`, for `k ≥ 1` (`K 0` is
+`K 1`, by truncated subtraction). -/
 noncomputable def K (k : ℕ) (x : ℝ) : ℝ := 1 / cfDen 1 (k - 1) x
 
 /-- Mādhava's first correction is the first convergent: `1/(4n)`. -/
@@ -280,13 +291,13 @@ noncomputable def δ5 (n : ℕ) : ℝ :=
   -3600 / (n * (n + 1) * (2 * n + 1) * (16 * n ^ 4 + 120 * n ^ 2 + 89) *
     (16 * n ^ 4 + 64 * n ^ 3 + 216 * n ^ 2 + 304 * n + 225))
 
-/-- `F₄` is the fourth convergent. -/
+/-- Krishnachandran's fourth correction `F₄` is the fourth convergent. -/
 theorem F4_eq_K {n : ℕ} (hn : 1 ≤ n) : F4 n = K 4 (4 * n) := by
   have : (0 : ℝ) < n := by exact_mod_cast hn
   simp only [F4, K, cfDen]; push_cast
   field_simp; ring
 
-/-- `F₅` is the fifth convergent. -/
+/-- Krishnachandran's fifth correction `F₅` is the fifth convergent. -/
 theorem F5_eq_K {n : ℕ} (hn : 1 ≤ n) : F5 n = K 5 (4 * n) := by
   have : (0 : ℝ) < n := by exact_mod_cast hn
   simp only [F5, K, cfDen]; push_cast
@@ -309,7 +320,8 @@ noncomputable def I4 (p : ℝ) : ℝ :=
 noncomputable def I5 (p : ℝ) : ℝ :=
   14400 / (p ^ 11 + 55 * p ^ 9 + 968 * p ^ 7 + 3520 * p ^ 5 + 9856 * p ^ 3 - 14400 * p)
 
-/-- `F₄(n)` is his `f₄(2n − 1)`. -/
+/-- Krishnachandran's fourth correction (his extension, not Mādhava's) agrees with his own form
+of it in the last odd denominator `p`: `F₄(n) = f₄(2n − 1)`. -/
 theorem F4_eq_f4 (n : ℕ) : F4 n = f4 (2 * n - 1) := by
   unfold F4 f4
   rw [show (2 * (n : ℝ) - 1) ^ 3 + 3 * (2 * n - 1) ^ 2 + 16 * (2 * n - 1) + 14 =
@@ -318,7 +330,8 @@ theorem F4_eq_f4 (n : ℕ) : F4 n = f4 (2 * n - 1) := by
       64 * (2 * n - 1) + 48 = 2 * (16 * n ^ 4 + 56 * n ^ 2 + 9) by ring,
     mul_div_mul_left _ _ (by norm_num : (2 : ℝ) ≠ 0)]
 
-/-- `F₅(n)` is his `f₅(2n − 1)`. -/
+/-- Krishnachandran's fifth correction (his extension, not Mādhava's) agrees with his own form
+of it in the last odd denominator `p`: `F₅(n) = f₅(2n − 1)`. -/
 theorem F5_eq_f5 (n : ℕ) : F5 n = f5 (2 * n - 1) := by
   unfold F5 f5
   rw [show (2 * (n : ℝ) - 1) ^ 4 + 4 * (2 * n - 1) ^ 3 + 35 * (2 * n - 1) ^ 2 +
@@ -328,7 +341,8 @@ theorem F5_eq_f5 (n : ℕ) : F5 n = f5 (2 * n - 1) := by
       4 * (n * (16 * n ^ 4 + 120 * n ^ 2 + 89)) by ring,
     mul_div_mul_left _ _ (by norm_num : (4 : ℝ) ≠ 0)]
 
-/-- The defect `δ₄(n)` is minus his sthaulya `I₄(2n + 1)`. -/
+/-- The defect `δ₄(n)` of the fourth correction is minus Krishnachandran's sthaulya
+`I₄(2n + 1)`. -/
 theorem δ4_eq_I4 (n : ℕ) : δ4 n = -I4 (2 * n + 1) := by
   unfold δ4 I4
   rw [show (2 * (n : ℝ) + 1) ^ 9 + 24 * (2 * n + 1) ^ 7 + 192 * (2 * n + 1) ^ 5 -
@@ -337,7 +351,8 @@ theorem δ4_eq_I4 (n : ℕ) : δ4 n = -I4 (2 * n + 1) := by
         (16 * n ^ 4 + 64 * n ^ 3 + 152 * n ^ 2 + 176 * n + 81) by ring]
   ring
 
-/-- The defect `δ₅(n)` is minus his sthaulya `I₅(2n + 1)`. -/
+/-- The defect `δ₅(n)` of the fifth correction is minus Krishnachandran's sthaulya
+`I₅(2n + 1)`. -/
 theorem δ5_eq_I5 (n : ℕ) : δ5 n = -I5 (2 * n + 1) := by
   unfold δ5 I5
   rw [show (2 * (n : ℝ) + 1) ^ 11 + 55 * (2 * n + 1) ^ 9 + 968 * (2 * n + 1) ^ 7 +
@@ -520,7 +535,8 @@ theorem series_fifth_power :
   have h := hasSum_corrected F2_tendsto hs
   rwa [funext hterm] at h
 
-/-- **The third-correction series** (Krishnachandran's eq. (43); not in the Kerala texts):
+/-- **The third-correction series** (Krishnachandran's eq. (43); he notes that this case is not
+discussed in the Kerala texts):
 `π/4 = 7/9 + 36/(2·3·4((3²+4)²+20)) − 36/(4·5·6((5²+4)²+20)) + ⋯`. -/
 theorem series_third :
     HasSum (fun k : ℕ => (-1 : ℝ) ^ k *
@@ -615,7 +631,8 @@ theorem S_pairs' (N : ℕ) :
     field_simp
     ring
 
-/-- **`π/8` as a sum of positive terms** (quoted in the *Yuktibhāṣā* from the *Yuktidīpikā*):
+/-- **`π/8` as a sum of positive terms** (quoted in the *Yuktibhāṣā*; the verses also stand in
+the *Yuktidīpikā*, ch. II, vv. 293–294):
 `π/8 = 1/(2²−1) + 1/(6²−1) + 1/(10²−1) + ⋯`. -/
 theorem series_pi_div_eight_odd :
     HasSum (fun k : ℕ => 1 / ((4 * (k : ℝ) + 2) ^ 2 - 1)) (π / 8) := by
@@ -632,7 +649,8 @@ theorem series_pi_div_eight_odd :
   refine h2.congr (fun N => ?_)
   rw [S_pairs]; ring
 
-/-- **`π/8` from one half** (quoted in the *Yuktibhāṣā* from the *Yuktidīpikā*):
+/-- **`π/8` from one half** (quoted in the *Yuktibhāṣā*; the verses also stand in the
+*Yuktidīpikā*, ch. II, vv. 293–294):
 `π/8 = 1/2 − 1/(4²−1) − 1/(8²−1) − 1/(12²−1) − ⋯`. -/
 theorem series_pi_div_eight_even :
     HasSum (fun k : ℕ => 1 / ((4 * (k : ℝ) + 4) ^ 2 - 1)) (1 / 2 - π / 8) := by

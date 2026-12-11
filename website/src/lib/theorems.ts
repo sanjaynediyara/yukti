@@ -17,12 +17,13 @@ export function allTheorems(): Thm[] {
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-/** Docstrings are Markdown-lite: `code`, **bold**, *italic*. */
+/** Docstrings are Markdown-lite: `code`, **bold**, *italic*. Bold may contain italics, and italics
+ * may run over a line break (not a blank line). */
 export function renderDoc(md: string): string {
   return esc(md)
     .replace(/`([^`]+)`/g, "<code>$1</code>")
-    .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
-    .replace(/\*([^*\n]+)\*/g, "<i>$1</i>")
+    .replace(/\*\*((?:[^*]|\*[^*\n]+\*)+)\*\*/g, "<b>$1</b>")
+    .replace(/\*([^*\n]+(?:\n(?![ \t]*\n)[^*\n]+)*)\*/g, "<i>$1</i>")
     .replace(/\n\s*\n/g, "</p><p>")
     .replace(/\n/g, " ");
 }

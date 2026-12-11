@@ -13,22 +13,29 @@ notation it is the arctangent series, which Europe met with James Gregory in 167
 
   `R θ = R · (jyā/koṭi) − R · (jyā/koṭi)³/3 + R · (jyā/koṭi)⁵/5 − ⋯`  for `|θ| < π/4`.
 
+The series itself is not derived in this file: `madhava_arctan` is Mathlib's
+`Real.hasSum_arctan`, restated, and the arc rule and the `√12` results below rest on it. The
+*Yuktibhāṣā*'s argument is followed only for the case `π/4`, in `Yukti.Yuktibhasa.Circle`.
+
 **The `√12` series.** Putting `jyā/koṭi = 1/√3` (the arc of `30°`) gives
 
   `π = √12 · (1 − 1/(3·3) + 1/(5·3²) − 1/(7·3³) + ⋯)`,
 
 which converges fast: each term gains about half a decimal digit. The often-repeated statement
 is that Mādhava used its first 21 terms to get `π` to 11 decimal places, `3.14159265359`. The
-theorems here make that precise. Twenty-one terms are within `5.85 × 10⁻¹²` of `π`, just over
-half a unit in the eleventh place, so the 21-term sum rounds to `3.14159265360`. Twenty-two terms
-round to Mādhava's `3.14159265359`, as does `π` itself.
+theorems here make that precise. Twenty-one terms exceed `π` by between `5.8 × 10⁻¹²` and
+`5.9 × 10⁻¹²`, just over half a unit in the eleventh place, so the 21-term sum rounds to
+`3.14159265360`. Twenty-two terms round to Mādhava's `3.14159265359`, as does `π` itself.
 
 **Nīlakaṇṭha's series.** The series known by the name of Nīlakaṇṭha Somayājī (1444–1544) is
 
   `π = 3 + 4/(2·3·4) − 4/(4·5·6) + 4/(6·7·8) − ⋯`.
 
-It is proved here from the series `π/4 = 1 − 1/3 + 1/5 − ⋯`, by splitting each term:
-`4/(x(x+1)(x+2)) = 2/x − 4/(x+1) + 2/(x+2)`.
+It is proved here from the series `π/4 = 1 − 1/3 + 1/5 − ⋯` (Mathlib's
+`Real.tendsto_sum_pi_div_four`), by splitting each term:
+`4/(x(x+1)(x+2)) = 2/x − 4/(x+1) + 2/(x+2)`. Since `(2k+2)(2k+3)(2k+4) = (2k+3)³ − (2k+3)`, it is
+term by term four times the cube series of the *Yuktidīpikā*, ch. II, v. 290,
+`π/4 = 3/4 + 1/(3³−3) − 1/(5³−5) + ⋯` (`Yukti.Madhava.series_cube`).
 -/
 
 open Real Finset Filter Topology
@@ -38,7 +45,8 @@ namespace Yukti.Madhava
 /-! ## The arc from the sine and the cosine -/
 
 /-- **Mādhava's arctangent series.** For `|x| < 1`,
-`arctan x = x − x³/3 + x⁵/5 − ⋯`. -/
+`arctan x = x − x³/3 + x⁵/5 − ⋯`. This is Mathlib's `Real.hasSum_arctan`, restated; the
+*Yuktibhāṣā*'s derivation of the series is not formalised here. -/
 theorem madhava_arctan {x : ℝ} (hx : |x| < 1) :
     HasSum (fun k : ℕ => (-1) ^ k * x ^ (2 * k + 1) / (2 * k + 1)) (arctan x) := by
   have := Real.hasSum_arctan (x := x) (by simpa [Real.norm_eq_abs] using hx)
@@ -58,7 +66,10 @@ theorem abs_tan_lt_one {θ : ℝ} (hθ : |θ| < π / 4) : |tan θ| < 1 := by
 `R ≠ 0` and an arc `θ` (in radians) of less than `45°`, with *jyā* `= R sin θ` and
 *koṭi* `= R cos θ`,
 
-  `R θ = R·jyā/koṭi − R·jyā³/(3·koṭi³) + R·jyā⁵/(5·koṭi⁵) − ⋯`. -/
+  `R θ = R·jyā/koṭi − R·jyā³/(3·koṭi³) + R·jyā⁵/(5·koṭi⁵) − ⋯`.
+
+Proved from Mathlib's arctangent series (`madhava_arctan`) by putting `x = tan θ`; the
+*Yuktibhāṣā*'s own argument is followed only for `π/4`, in `Yukti.Yuktibhasa.Circle`. -/
 theorem madhava_arc {R θ : ℝ} (hR : R ≠ 0) (hθ : |θ| < π / 4) :
     HasSum (fun k : ℕ => (-1) ^ k * (R * (R * sin θ) ^ (2 * k + 1) /
       ((2 * k + 1) * (R * cos θ) ^ (2 * k + 1)))) (R * θ) := by
@@ -204,14 +215,15 @@ theorem sqrt12_round22 : round (sqrt12Sum 22 * 10 ^ 11) = 314159265359 := by
   rw [round_eq, Int.floor_eq_iff]
   constructor <;> nlinarith [pi_gt_d20, pi_lt_d20, h.1, h.2]
 
-/-! ## Nīlakaṇṭha's series -/
+/-! ## The series known as Nīlakaṇṭha's -/
 
-/-- The `k`-th term of Nīlakaṇṭha's series after the leading `3`, counting from `k = 0`:
-`(−1)ᵏ · 4/((2k+2)(2k+3)(2k+4))`, i.e. `4/(2·3·4) − 4/(4·5·6) + ⋯`. -/
+/-- The `k`-th term of the series known as Nīlakaṇṭha's, after the leading `3`, counting from
+`k = 0`: `(−1)ᵏ · 4/((2k+2)(2k+3)(2k+4))`, i.e. `4/(2·3·4) − 4/(4·5·6) + ⋯`. -/
 noncomputable def nilakanthaTerm (k : ℕ) : ℝ :=
   (-1) ^ k * (4 / ((2 * k + 2) * (2 * k + 3) * (2 * k + 4)))
 
-/-- The partial sums of Nīlakaṇṭha's series, in closed form through the Leibniz partial sums. -/
+/-- The partial sums of the series known as Nīlakaṇṭha's, in closed form through the Leibniz
+partial sums. -/
 theorem nilakantha_partial (n : ℕ) :
     ∑ k ∈ range n, nilakanthaTerm k =
       4 * ∑ i ∈ range (n + 1), (-1 : ℝ) ^ i / (2 * i + 1) - 3 - (-1) ^ n / (n + 1) := by
@@ -236,7 +248,9 @@ theorem nilakantha_summable : Summable nilakanthaTerm := by
   rw [div_le_div_iff₀ (by positivity) (by positivity)]
   nlinarith [(k.cast_nonneg : (0 : ℝ) ≤ k)]
 
-/-- **Nīlakaṇṭha's series.** `π − 3 = 4/(2·3·4) − 4/(4·5·6) + 4/(6·7·8) − ⋯`. -/
+/-- **The series known as Nīlakaṇṭha's.** `π − 3 = 4/(2·3·4) − 4/(4·5·6) + 4/(6·7·8) − ⋯`.
+Term by term it is four times the cube series of the *Yuktidīpikā*, ch. II, v. 290
+(`Yukti.Madhava.series_cube`), `π/4 = 3/4 + 1/(3³−3) − 1/(5³−5) + ⋯`. -/
 theorem nilakantha_hasSum : HasSum nilakanthaTerm (π - 3) := by
   have hlim : Tendsto (fun n => ∑ k ∈ range n, nilakanthaTerm k) atTop (𝓝 (π - 3)) := by
     simp_rw [nilakantha_partial]
@@ -253,8 +267,10 @@ theorem nilakantha_hasSum : HasSum nilakanthaTerm (π - 3) := by
   rw [tendsto_nhds_unique hlim hs.hasSum.tendsto_sum_nat] at *
   exact hs.hasSum
 
-/-- **Nīlakaṇṭha's series**, as he wrote it:
-`π = 3 + 4/(2·3·4) − 4/(4·5·6) + 4/(6·7·8) − ⋯`. -/
+/-- **The series known as Nīlakaṇṭha's**, with the leading `3`, in its usual modern form:
+`π = 3 + 4/(2·3·4) − 4/(4·5·6) + 4/(6·7·8) − ⋯`. The *Yuktidīpikā*, ch. II, v. 290, divides
+four times the diameter by `3³ − 3`, `5³ − 5`, … instead, which gives the same terms
+(`nilakantha_hasSum`). -/
 theorem nilakantha : π = 3 + ∑' k, nilakanthaTerm k := by
   rw [nilakantha_hasSum.tsum_eq]; ring
 

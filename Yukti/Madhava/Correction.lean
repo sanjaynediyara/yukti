@@ -18,21 +18,25 @@ the *Yuktidīpikā* commentary on Nīlakaṇṭha's *Tantrasaṅgraha*; `F₁` a
 correction term* and the 2008 edition of the *Yuktibhāṣā* by Sarma, Ramasubramanian, Srinivas
 and Sriram.)
 
-## Mādhava's criterion
+## The *Yuktibhāṣā*'s criterion
 
 The *Yuktibhāṣā* explains how a correction is judged. If you stop after `n` terms, the
 correction `F(n)` and the correction `F(n+1)` for one more term must together make up the
 term between them: `F(n) + F(n+1) ≈ 1/(2n+1)`. The better this holds, the better the
 correction.
 
-This file turns that remark into a theorem. Write the error left after correcting as
+This file proves that remark as a theorem. (The resulting two-sided bound is already in the
+literature: see Wikipedia, *Madhava's correction term*, citing Sarma et al. 2008, vol. I,
+pp. 201–207, and R. Roy 2011.) Write the error left after correcting as
 `e(n) = (−1)ⁿ (π/4 − Sₙ) − F(n)`. Then *exactly*
 
   `e(n) + e(n+1) = δ(n)`,  where  `δ(n) = 1/(2n+1) − F(n) − F(n+1)`
 
 is how far the criterion fails. If `δ` shrinks steadily, the error is trapped between `0` and
-`δ(n)` (`Yukti.Madhava.criterion`). So the size of the defect in Mādhava's criterion *is* the
-size of the error. For the three corrections the defects are exact rational functions:
+`δ(n)` (`Yukti.Madhava.criterion`). So the error is never larger than the defect in the
+criterion; for Mādhava's three corrections `Yukti.Madhava.Sthaulya` adds that it is more than
+half the defect at `n` and less than half the defect at `n − 1`. For the three corrections the
+defects are exact rational functions:
 
 * `δ₁(n) = −1 / (4n(n+1)(2n+1))`, of order `1/n³`,
 * `δ₂(n) = 4 / ((2n+1)(4n²+1)(4n²+8n+5))`, of order `1/n⁵`,
@@ -44,8 +48,10 @@ within `1.35 × 10⁻¹²` (`Yukti.Madhava.fifty_terms`).
 Finally, a computation that needs no `π` at all: forty terms of the series with the third
 correction, scaled to a circle of diameter `9 × 10¹¹` and with the final fraction dropped, give
 **exactly** Mādhava's circumference `2 827 433 388 233` (`Yukti.Madhava.forty_terms_floor`).
-This was observed by V. N. Krishnachandran (arXiv:2405.11144, 2024, Table 3); here it is
-checked exactly.
+The value appears in V. N. Krishnachandran's Table 3 (arXiv:2405.11144, 2024); here it is
+checked exactly. It is one cell of a search, not an explanation: as terms are added the value
+passes through `…233`, and with the fraction rounded instead of dropped it is forty-two terms
+that give it (`Yukti.Madhava.forty_two_terms_round`).
 -/
 
 open Real Finset Filter Topology
@@ -66,13 +72,13 @@ noncomputable def F2 (n : ℕ) : ℝ := n / (4 * n ^ 2 + 1)
 /-- Mādhava's third correction, `(n² + 1)/(4n³ + 5n)`. -/
 noncomputable def F3 (n : ℕ) : ℝ := (n ^ 2 + 1) / (4 * n ^ 3 + 5 * n)
 
-/-- The defect of the first correction in Mādhava's criterion. -/
+/-- The defect of the first correction in the criterion. -/
 noncomputable def δ1 (n : ℕ) : ℝ := -1 / (4 * n * (n + 1) * (2 * n + 1))
 
-/-- The defect of the second correction in Mādhava's criterion. -/
+/-- The defect of the second correction in the criterion. -/
 noncomputable def δ2 (n : ℕ) : ℝ := 4 / ((2 * n + 1) * (4 * n ^ 2 + 1) * (4 * n ^ 2 + 8 * n + 5))
 
-/-- The defect of the third correction in Mādhava's criterion. -/
+/-- The defect of the third correction in the criterion. -/
 noncomputable def δ3 (n : ℕ) : ℝ :=
   -9 / (n * (n + 1) * (2 * n + 1) * (4 * n ^ 2 + 5) * (4 * n ^ 2 + 8 * n + 9))
 
@@ -80,11 +86,11 @@ noncomputable def δ3 (n : ℕ) : ℝ :=
 `(−1)ⁿ` taken out: `π/4 = Sₙ + (−1)ⁿ (F(n) + err F n)`. -/
 noncomputable def err (F : ℕ → ℝ) (n : ℕ) : ℝ := (-1) ^ n * (π / 4 - S n) - F n
 
-/-! ## Mādhava's criterion, as a theorem -/
+/-! ## The criterion, as a theorem -/
 
-/-- **Mādhava's criterion.** Suppose an error sequence `e` tends to `0` and consecutive errors
-add up to a defect `δ` that never increases: `e n + e (n+1) = δ n`. Then each error is trapped:
-`δ n − δ (n+1) ≤ e n ≤ δ n`. In words: if a correction nearly satisfies
+/-- **The *Yuktibhāṣā*'s criterion.** Suppose an error sequence `e` tends to `0` and consecutive
+errors add up to a defect `δ` that never increases: `e n + e (n+1) = δ n`. Then each error is
+trapped: `δ n − δ (n+1) ≤ e n ≤ δ n`. In words: if a correction nearly satisfies
 "`F(n) + F(n+1)` equals the term between them", it is wrong by at most the amount it fails by. -/
 theorem criterion {e δ : ℕ → ℝ} (he : Tendsto e atTop (𝓝 0))
     (hrec : ∀ n, 1 ≤ n → e n + e (n + 1) = δ n)
@@ -151,7 +157,7 @@ theorem err_tendsto {F : ℕ → ℝ} (hF : Tendsto F atTop (𝓝 0)) :
   rw [sub_zero] at this
   exact this
 
-/-- A correction bounded by `1/n` tends to zero. -/
+/-- A nonnegative correction bounded by `1/n` (for `n ≥ 1`) tends to zero. -/
 theorem tendsto_of_le_inv {F : ℕ → ℝ} (h0 : ∀ n, 1 ≤ n → 0 ≤ F n)
     (h1 : ∀ n, 1 ≤ n → F n ≤ 1 / n) : Tendsto F atTop (𝓝 0) := by
   refine squeeze_zero' ?_ ?_ tendsto_one_div_atTop_nhds_zero_nat
@@ -250,20 +256,23 @@ theorem F3_tendsto : Tendsto F3 atTop (𝓝 0) := by
   rw [div_le_div_iff₀ (by positivity) this]
   nlinarith [sq_nonneg (n : ℝ), pow_pos this 3]
 
-/-- **First correction.** Stopping after `n` terms and adding `±1/(4n)` overshoots, by an
-amount trapped between `δ₁(n)` and `δ₁(n) − δ₁(n+1)`, both of order `1/(8n³)`. -/
+/-- **First correction.** Stopping after `n` terms and adding `±1/(4n)` overshoots: the error
+is negative, trapped between `δ₁(n) ≈ −1/(8n³)` and `δ₁(n) − δ₁(n+1) ≈ −3/(8n⁴)`. For `n ≥ 2`
+the error itself lies between half of `δ₁(n)` and half of `δ₁(n−1)` (`half_bounds_F1`). -/
 theorem correction1 (hn : 1 ≤ n) : δ1 n ≤ err F1 n ∧ err F1 n ≤ δ1 n - δ1 (n + 1) :=
   criterion' (e := err F1) (δ := δ1) (err_tendsto F1_tendsto)
     (fun m hm => by rw [err_add]; exact defect1 hm) (fun m hm => δ1_mono hm) n hn
 
 /-- **Second correction.** With `±n/(4n²+1)` the error is trapped between
-`δ₂(n) − δ₂(n+1)` and `δ₂(n)`, of order `1/(8n⁵)`. -/
+`δ₂(n) − δ₂(n+1) ≈ 5/(8n⁶)` and `δ₂(n) ≈ 1/(8n⁵)`. For `n ≥ 2` the error itself lies
+between half of `δ₂(n)` and half of `δ₂(n−1)` (`half_bounds_F2`). -/
 theorem correction2 (hn : 1 ≤ n) : δ2 n - δ2 (n + 1) ≤ err F2 n ∧ err F2 n ≤ δ2 n :=
   criterion (e := err F2) (δ := δ2) (err_tendsto F2_tendsto)
     (fun m _ => by rw [err_add]; exact defect2 m) (fun m _ => δ2_anti m) n hn
 
-/-- **Third correction.** With `±(n²+1)/(4n³+5n)` the error is trapped between `δ₃(n)` and
-`δ₃(n) − δ₃(n+1)`, of order `9/(32n⁷)`. -/
+/-- **Third correction.** With `±(n²+1)/(4n³+5n)` the error is trapped between
+`δ₃(n) ≈ −9/(32n⁷)` and `δ₃(n) − δ₃(n+1) ≈ −63/(32n⁸)`. For `n ≥ 2` the error itself lies
+between half of `δ₃(n)` and half of `δ₃(n−1)` (`half_bounds_F3`). -/
 theorem correction3 (hn : 1 ≤ n) : δ3 n ≤ err F3 n ∧ err F3 n ≤ δ3 n - δ3 (n + 1) :=
   criterion' (e := err F3) (δ := δ3) (err_tendsto F3_tendsto)
     (fun m hm => by rw [err_add]; exact defect3 hm) (fun m hm => δ3_mono hm) n hn
@@ -291,8 +300,8 @@ end corrections
 /-! ## Numbers -/
 
 /-- **Fifty terms and the third correction fix `π` to within `1.35 × 10⁻¹²`.**
-Without the correction, fifty terms of the series are wrong already in the second decimal
-place. -/
+(For comparison, and not part of this statement: fifty terms without the correction give
+`3.1216…`, wrong already in the second decimal place.) -/
 theorem fifty_terms : |π - 4 * (S 50 + F3 50)| < 135 / 10 ^ 14 := by
   have h := madhava_F3 (n := 50) (by norm_num)
   have hs : ((-1 : ℝ) ^ 50) = 1 := by norm_num
@@ -313,7 +322,7 @@ def SQ (n : ℕ) : ℚ := ∑ k ∈ range n, (-1 : ℚ) ^ k / (2 * k + 1)
 /-- The third correction over `ℚ`. -/
 def F3Q (n : ℕ) : ℚ := (n ^ 2 + 1) / (4 * n ^ 3 + 5 * n)
 
-/-- The circumference that `n` terms and the third correction give for a circle of diameter
+/-- The circumference that forty terms and the third correction give for a circle of diameter
 `9 × 10¹¹` (Mādhava's *nava-nikharva*). -/
 def circumference40 : ℚ := 9 * 10 ^ 11 * (4 * (SQ 40 + F3Q 40))
 
@@ -334,9 +343,19 @@ theorem forty_terms_floor : ⌊circumference40⌋ = 2827433388233 := by
   rw [Int.floor_eq_iff]
   norm_num [circumference40, SQ, F3Q, Finset.sum_range_succ]
 
-/-- Rounding the same number to the nearest unit instead gives `…234`, one too many. -/
+/-- Rounding the same number to the nearest unit instead gives `…234`, one too many. With
+rounding it is forty-two terms that give `…233` (`forty_two_terms_round`), so the match fixes
+neither the number of terms nor the handling of the fraction. -/
 theorem forty_terms_round : round circumference40 = 2827433388234 := by
   rw [round_eq, Int.floor_eq_iff]
   norm_num [circumference40, SQ, F3Q, Finset.sum_range_succ]
+
+/-- Forty-two terms with the third correction, for the same diameter, give
+`2 827 433 388 232.999…`, which rounds to the circumference in Mādhava's verse,
+`2 827 433 388 233`. -/
+theorem forty_two_terms_round :
+    round ((9 : ℚ) * 10 ^ 11 * (4 * (SQ 42 + F3Q 42))) = 2827433388233 := by
+  rw [round_eq, Int.floor_eq_iff]
+  norm_num [SQ, F3Q, Finset.sum_range_succ]
 
 end Yukti.Madhava

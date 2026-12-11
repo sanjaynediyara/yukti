@@ -1,5 +1,5 @@
 {
-  "about": "Independent copies (witnesses) of the verses this project reads. Edit this file to add or correct a reading; tools/gen_verses.py turns every numeric reading into a Lean theorem (Yukti/Verses/Witnesses.lean). Manuscript images belong to their holders: link to them, never copy them. 'read_by' says who read the text from the image; 'checked_by' stays null until a second person has checked it against the image.",
+  "about": "Copies (witnesses) of the verses this project reads, other than the sources our text is taken from. Edit this file to add or correct a reading; tools/gen_verses.py turns every numeric reading into a Lean theorem (Yukti/Verses/Witnesses.lean). Manuscript images belong to their holders: link to them, never copy them. 'read_by' says who read the text from the image; 'checked_by' stays null until a second person has checked it against the image.",
   "verses": {
     "narayaniyam": {
       "title": "Nārāyaṇīyam 100.11, the date words",
@@ -19,7 +19,7 @@
       "ours": "ts217Padas"
     },
     "stena": {
-      "title": "Mādhava's cosine coefficients (stena …)",
+      "title": "Mādhava's versine coefficients (stena …)",
       "ours": "cosineCoeffWords"
     }
   },
@@ -34,9 +34,20 @@
       "where": "image 102 of 104, lower leaf, lines 6–7",
       "text": "…സ്ഫീതം ലീലാവതാരൈരിദമിഹ കുരുതാമായുരാരോഗ്യസൌഖ്യം ॥ … നാരായണീയം സമാപ്തം ॥",
       "numeric": "ആയുരാരോഗ്യസൌഖ്യം",
+      "numeric_note": "split from kurutām, the word before them, which the leaf runs into them",
+      "unsplit": {
+        "text": "മായുരാരോഗ്യസൌഖ്യം",
+        "value": 1712215
+      },
       "read_by": "Claude, from the image (draft; checked syllable by syllable by a second Claude pass: digit-bearing യു, ഗ്യ, സൌ unsure)",
       "checked_by": null,
-      "notes": "The leaf writes the date words joined to the word before them (കുരുതാമായുരാരോഗ്യസൌഖ്യം); the number word is split off at ആ, which is part of the reading. Collected by C. M. Whish before 1833. On the cover board (image 103) Whish wrote that the completion of the work is dated 27th November 1586 O.S.: what the day count gives if the first day of the Kali age is counted as day 1 (day 0 gives the 28th). How he computed it is not recorded."
+      "notes": "The leaf writes the date words joined to the word before them (കുരുതാമായുരാരോഗ്യസൌഖ്യം); the number word is split off at ആ, which is part of the reading (from the മ of kurutām the same syllables would read 1712215). Collected by C. M. Whish by 1833. An English note on the cover board (image 103), taken to be Whish's, says that the completion of the work is dated 27th November 1586 O.S.: what the day count gives if the first day of the Kali age is counted as day 1 (day 0 gives the 28th). How that date was computed is not recorded.",
+      "cover_note": {
+        "where": "image 103 of 104, cover board, English note",
+        "text": "… is dated 27th November 1586 O.S.",
+        "read_by": "Claude (draft, recorded with the leaf reading above; only the date phrase is transcribed)",
+        "checked_by": null
+      }
     },
     {
       "id": "sarma2008",
@@ -56,7 +67,7 @@
       "values_shown": "44‴, 33″ 06‴, 16′ 05″ 41‴, 273′ 57″ 47‴, 2220′ 39″ 40‴",
       "read_by": "Claude, from the printed text",
       "checked_by": null,
-      "notes": "Gives the values of the five words, not the words' spelling; they agree with our reading of the words."
+      "notes": "Gives the values of the five words, not the words' spelling; they agree with our reading of the words. K. V. Sarma also edited the 1977 Tantrasaṅgraha whose text of these words we follow, so this book is not an independent line of transmission."
     }
   ]
 }

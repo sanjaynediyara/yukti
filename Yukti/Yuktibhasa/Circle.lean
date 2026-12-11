@@ -10,10 +10,15 @@ chapter 6 (*paridhi-vyāsa*, "circumference and diameter"), for the series
   `π/4 = 1 − 1/3 + 1/5 − 1/7 + ⋯`,
 
 which Mādhava of Saṅgamagrāma (c. 1340–1425) had stated and which Europe later knew as the
-Gregory–Leibniz series. It is proved here **from first principles**: the proof does not use
-Mathlib's `Real.tendsto_sum_pi_div_four` or `Real.hasSum_arctan`. It uses only the
-geometry of the circle (in Mathlib's language: `arctan`, `sin`, `cos`), the elementary
-inequalities `sin θ ≤ θ` and `θ − sin θ ≤ θ³/6`, and the sums of powers of
+Gregory–Leibniz series. It is proved here without Mathlib's own proof of the series: the proof
+does not use `Real.tendsto_sum_pi_div_four` or `Real.hasSum_arctan` (`tools/Depends.lean`
+checks this). What it does take from Mathlib: the circle in Mathlib's language (`arctan`, `sin`,
+`cos` and their basic identities, such as the subtraction formula for `sin`, the addition
+formula for `arctan` and `arctan 1 = π/4`); the monotonicity of `arctan` and three inequalities,
+`sin θ ≤ θ`, `θ − sin θ ≤ θ³/6` and `arctan z ≤ z` (an arc is no longer than the piece of tangent
+it stands on); and the handling of limits. Mathlib proves the first of the three inequalities
+from a Taylor bound and the other two with derivatives, where the *Yuktibhāṣā* simply treats a
+very small arc as equal to its half-chord. The sums of powers come from
 `Yukti.Yuktibhasa.Sankalita`.
 
 ## The argument, step by step
@@ -26,30 +31,37 @@ circle at the east point, mark `n` equal pieces, at the points `xᵢ = i/n`.
    hypotenuse `kᵢ = √(1 + xᵢ²)`, and it cuts the arc at angle `θᵢ = arctan xᵢ`. The last mark is
    the corner, at angle `π/4`. So the eighth of the circle is the sum of the `n` small arcs
    between consecutive hypotenuses: `quarter_arc_eq_sum`.
-2. **Each small arc, by similar triangles.** The half-chord (*jyā*, sine) of the small arc
+2. **Each small arc.** The half-chord (*jyā*, sine) of the small arc
    between `kᵢ` and `kᵢ₊₁` is exactly `(1/n) / (kᵢ kᵢ₊₁)`: `sin_arc_piece`. (The *Yuktibhāṣā*
    gets this from two pairs of similar triangles; here it is `sin (a − b)` expanded.)
 3. **Arc versus its sine.** A small arc is a little longer than its half-chord, by at most its
-   cube over six: `arc_piece_bounds`. Since `kᵢ ≤ kᵢ₊₁`, the factor `1/(kᵢ kᵢ₊₁)` lies between
-   `1/kᵢ₊₁²` and `1/kᵢ²`.
+   cube over six, and no longer than the piece of the tangent side it stands on
+   (`arc_le_tangent_piece`). Since `kᵢ ≤ kᵢ₊₁`, the factor `1/(kᵢ kᵢ₊₁)` lies between
+   `1/kᵢ₊₁²` and `1/kᵢ²`. Together: the arc between the marks `x ≤ y` lies between
+   `(y − x)/(1 + y²)` and `(y − x)/(1 + x²) + (y − x)³/6` (`arc_piece_bounds`).
 4. **Adding up.** So `π/4` lies between the sums `L n = (1/n) ∑ 1/(1 + xᵢ₊₁²)` and
    `U n + 1/(6n²)`, `U n = (1/n) ∑ 1/(1 + xᵢ²)`, and `U n − L n = 1/(2n)`:
-   `quarter_circle_bounds`. This is the step the *Yuktibhāṣā* takes as "when `n` is very
-   large, the difference does not matter"; here the difference is bounded exactly.
+   `quarter_circle_bounds`. Where the *Yuktibhāṣā* treats this difference as negligible once
+   `n` is very large, here it is bounded explicitly, for every `n`. (The term `1/(6n²)` is the
+   cost of comparing each arc with its half-chord, as the text does. Comparing each arc with its
+   tangent instead removes the term: `π/4 ≤ U n`, `quarter_le_upperSum`.)
 5. **Expanding `1/kᵢ²`.** The *Yuktibhāṣā* expands `1/(1 + x²)` as `1 − x² + x⁴ − ⋯` by
-   repeatedly correcting an approximation. We stop after `m` terms and keep the exact remainder
-   `(−1)ᵐ x²ᵐ/(1 + x²)`: `inv_one_add_sq_expand`. (At the corner, `x = 1`, the infinite
-   expansion does not converge, so a remainder is needed: this is the one place where the
-   1530 argument has a gap that a modern proof must fill.)
+   repeatedly correcting an approximation. After `m` corrections the identity is exact, with
+   remainder `(−1)ᵐ x²ᵐ/(1 + x²)`: `inv_one_add_sq_expand`; the text then neglects what is left.
+   (At the corner, `x = 1`, the remainder is not small for any `m` and the infinite expansion
+   does not converge, so the remainder must be kept: this is the one place where the 1530
+   argument has a gap that a modern proof must fill. Lean keeps it and bounds its sum,
+   `remainderSum_bounds`.)
 6. **Sums of powers.** Each term becomes `(1/n) ∑ ((i+1)/n)²ᵏ = saṅkalita / n²ᵏ⁺¹`, which
-   lies within `1/n` of `1/(2k+1)` (`Yukti.Yuktibhasa.sankalita_div_bounds`).
+   lies within `1/n` of `1/(2k+1)` (`Yukti.Yuktibhasa.sankalita_div_bounds`, proved there by a
+   modern route rather than the text's).
 7. **Conclusion.** For every `n ≥ 1` and `m` we get explicit bounds
    (`jyesthadeva_effective`), and letting `n → ∞`:
    `0 ≤ (−1)ᵐ (π/4 − (1 − 1/3 + ⋯ ± 1/(2m−1))) ≤ 1/(2m+1)` (`madhava_remainder`).
    Hence the series converges to `π/4` (`madhava_leibniz_jyesthadeva`).
 
 The bound in step 7 says more than convergence: the error after `m` terms has the sign of the
-next term and is smaller than it. That is the starting point of Mādhava's correction terms
+next term and is no larger than it. That is the starting point of Mādhava's correction terms
 (`Yukti.Madhava.Correction`).
 -/
 
@@ -76,9 +88,11 @@ def upperSum (n : ℕ) : ℝ := ∑ i ∈ range n, (1 / (n : ℝ)) * (1 / (1 + (
 
 /-! ### Steps 1–3: one small arc -/
 
-/-- **Step 2 (the similar triangles).** The sine of the small arc between the hypotenuses to `x`
+/-- **Step 2 (each small arc).** The sine of the small arc between the hypotenuses to `x`
 and to `y` is `(y − x) / (kₓ · k_y)`. With `y − x = 1/n` this is the *Yuktibhāṣā*'s
-`(1/n)/(kᵢ kᵢ₊₁)`. -/
+`(1/n)/(kᵢ kᵢ₊₁)`. The text derives it from two pairs of similar triangles; the proof here
+instead expands `sin (a − b)`, using `sin (arctan x) = x/√(1 + x²)` and
+`cos (arctan x) = 1/√(1 + x²)`. -/
 theorem sin_arc_piece (x y : ℝ) :
     sin (arctan y - arctan x) = (y - x) / (karna x * karna y) := by
   unfold karna
@@ -101,6 +115,21 @@ theorem arc_le_tangent_piece {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) :
     _ ≤ y - x := by
       rw [div_le_iff₀ hden]
       nlinarith [mul_nonneg (mul_nonneg hx (hx.trans hxy)) (sub_nonneg.mpr hxy)]
+
+/-- A sharper comparison: the small arc `Δ = arctan y − arctan x` is at most its own tangent,
+`tan Δ = (y − x)/(1 + xy)`, so for `0 ≤ x ≤ y`, `arctan y − arctan x ≤ (y − x)/(1 + x²)`. -/
+theorem arc_le_tangent {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) :
+    arctan y - arctan x ≤ (y - x) / (1 + x ^ 2) := by
+  have hmul : y * -x < 1 := by nlinarith
+  have h := arctan_add hmul
+  rw [arctan_neg] at h
+  rw [sub_eq_add_neg, h]
+  have hden : 0 < 1 - y * -x := by nlinarith
+  have hz : 0 ≤ (y + -x) / (1 - y * -x) := div_nonneg (by linarith) hden.le
+  calc arctan ((y + -x) / (1 - y * -x)) ≤ (y + -x) / (1 - y * -x) := arctan_le_self hz
+    _ ≤ (y - x) / (1 + x ^ 2) := by
+      rw [div_le_div_iff₀ hden (by positivity)]
+      nlinarith [mul_nonneg (mul_nonneg hx (sub_nonneg.mpr hxy)) (sub_nonneg.mpr hxy)]
 
 /-- Since the hypotenuses grow, `1/k_y² ≤ 1/(kₓ k_y) ≤ 1/kₓ²` for `0 ≤ x ≤ y`. -/
 theorem karna_bracket {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) :
@@ -129,7 +158,7 @@ obtained and halve them. The result of dividing by half the sum of the squares w
 this."
 
 So the text makes two replacements: `kᵢ kᵢ₊₁ ↦ (kᵢ² + kᵢ₊₁²)/2`, and then "divide by the half-sum"
-`↦` "divide by each square and average". Neither is exact. Lean shows how they sit: the true sum
+`↦` "divide by each square and average". Lean shows how they sit: the true sum
 of Rsines lies **between** the two versions (`yb632_bracket`), the two versions differ by at most
 `1/n²` (`yb632_close`), and the second version is exactly the average of the two endpoint sums,
 `(L n + U n)/2`: the trapezoid rule (`avgQuotSum_eq`). -/
@@ -157,7 +186,7 @@ theorem karna_mul_le_half_sum_sq (x y : ℝ) :
   nlinarith [sq_nonneg (karna x - karna y)]
 
 /-- "Divide separately and halve" against "divide by the half-sum", exactly: the difference is
-`d (a − b)² / (2ab(a + b))`, never negative. -/
+`d (a − b)² / (2ab(a + b))`, which is never negative when `d ≥ 0`. -/
 theorem avg_quot_sub_quot_avg (d : ℝ) {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     (d / a + d / b) / 2 - d / ((a + b) / 2) = d * (a - b) ^ 2 / (2 * a * b * (a + b)) := by
   field_simp; ring
@@ -170,8 +199,8 @@ theorem avgQuotSum_eq (n : ℕ) : avgQuotSum n = (lowerSum n + upperSum n) / 2 :
   ring
 
 /-- **The text's two replacements bracket the true sum.** Dividing by half the sum of the squares
-gives too little, dividing separately and halving too much, and the true sum of the Rsines lies
-between. -/
+never gives more than the true sum of the Rsines, and dividing separately and halving never
+gives less. -/
 theorem yb632_bracket (n : ℕ) :
     halfSumSqSum n ≤ jyardhaSum n ∧ jyardhaSum n ≤ avgQuotSum n := by
   have hn : (0 : ℝ) ≤ 1 / (n : ℝ) := by positivity
@@ -267,7 +296,10 @@ theorem arc_piece_bounds {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) :
     have h2 : Δ ^ 3 ≤ (y - x) ^ 3 := pow_le_pow_left₀ hΔ0 hΔle 3
     linarith
 
-/-! ### Step 4: adding up the pieces -/
+/-! ### Steps 1 and 4: the whole arc, and adding up the pieces
+
+In the names below, `quarter` means `π/4`, a quarter of `π`; the arc itself is an eighth of the
+circle. -/
 
 lemma point_succ_sub (n i : ℕ) (hn : (n : ℝ) ≠ 0) :
     ((i : ℝ) + 1) / n - (i : ℝ) / n = 1 / n := by
@@ -316,6 +348,21 @@ theorem quarter_circle_bounds {n : ℕ} (hn : 1 ≤ n) :
           rw [sum_add_distrib, sum_const, card_range, nsmul_eq_mul]
           congr 1
           field_simp
+
+/-- Comparing each small arc with its tangent (`arc_le_tangent`) rather than with its half-chord
+gives the upper bound with no extra term: `π/4 ≤ U n` for every `n ≥ 1`. -/
+theorem quarter_le_upperSum {n : ℕ} (hn : 1 ≤ n) : π / 4 ≤ upperSum n := by
+  have hn' : (n : ℝ) ≠ 0 := by positivity
+  rw [quarter_arc_eq_sum hn]
+  unfold upperSum
+  apply sum_le_sum
+  intro i _
+  have h := arc_le_tangent (x := (i : ℝ) / n) (y := ((i : ℝ) + 1) / n)
+    (by positivity) (by gcongr; linarith)
+  rw [point_succ_sub n i hn'] at h
+  calc arctan (((i : ℝ) + 1) / n) - arctan ((i : ℝ) / n)
+      ≤ 1 / n / (1 + ((i : ℝ) / n) ^ 2) := h
+    _ = 1 / (n : ℝ) * (1 / (1 + ((i : ℝ) / n) ^ 2)) := by ring
 
 /-- The upper and lower sums differ by exactly `1/(2n)` (the sums telescope:
 `(1/n)(1/(1+0²) − 1/(1+1²))`). -/
@@ -501,8 +548,10 @@ theorem abs_pi_div_four_sub_madhavaSum_le (m : ℕ) :
 
 /-- **Mādhava's series for `π/4`, by Jyeṣṭhadeva's proof.**
 `1 − 1/3 + 1/5 − 1/7 + ⋯ = π/4`: the partial sums tend to `π/4`.
-This is proved here from the geometry of the circle and sums of powers, without Mathlib's
-`Real.tendsto_sum_pi_div_four` (its statement is identical; see the `example` below). -/
+This is proved here by the steps above, from Mathlib's facts about `sin`, `cos` and `arctan`
+(listed in the file header) and from sums of powers, without Mathlib's
+`Real.tendsto_sum_pi_div_four`, whose statement it repeats exactly, as an `example` in this file
+checks. -/
 theorem madhava_leibniz_jyesthadeva :
     Tendsto (fun m : ℕ => ∑ k ∈ range m, (-1 : ℝ) ^ k / (2 * (k : ℝ) + 1)) atTop (𝓝 (π / 4)) := by
   rw [tendsto_iff_norm_sub_tendsto_zero]

@@ -224,27 +224,27 @@ theorem vidvan_word_4 : ofMalayalam "സർവാർഥശീലസ്ഥിര�
 theorem vidvan_word_5 : ofMalayalam "നിർവിദ്ധാംഗനരേന്ദ്രരുങ്" = some 22203940 := by
   decide +kernel
 
-/-- Word 1 of the cosine-coefficient verse, *stenaḥ*, reads `6`. -/
+/-- Word 1 of the versine-coefficient verse, *stenaḥ*, reads `6`. -/
 theorem stena_word_1 : ofMalayalam "സ്തേനഃ" = some 6 := by
   decide +kernel
 
-/-- Word 2 of the cosine-coefficient verse, *strīpiśunaḥ*, reads `512`. -/
+/-- Word 2 of the versine-coefficient verse, *strīpiśunaḥ*, reads `512`. -/
 theorem stena_word_2 : ofMalayalam "സ്ത്രീപിശുനഃ" = some 512 := by
   decide +kernel
 
-/-- Word 3 of the cosine-coefficient verse, *sugandhinaganud*, reads `30937`. -/
+/-- Word 3 of the versine-coefficient verse, *sugandhinaganud*, reads `30937`. -/
 theorem stena_word_3 : ofMalayalam "സുഗന്ധിനഗനുദ്" = some 30937 := by
   decide +kernel
 
-/-- Word 4 of the cosine-coefficient verse, *bhadrāṅgabhavyāsano*, reads `714324`. -/
+/-- Word 4 of the versine-coefficient verse, *bhadrāṅgabhavyāsano*, reads `714324`. -/
 theorem stena_word_4 : ofMalayalam "ഭദ്രാംഗഭവ്യാസനോ" = some 714324 := by
   decide +kernel
 
-/-- Word 5 of the cosine-coefficient verse, *mīnāṅgo narasiṃha*, reads `8720305`. -/
+/-- Word 5 of the versine-coefficient verse, *mīnāṅgo narasiṃha*, reads `8720305`. -/
 theorem stena_word_5 : ofMalayalam "മീനാംഗോ നരസിംഹ" = some 8720305 := by
   decide +kernel
 
-/-- Word 6 of the cosine-coefficient verse, *ūnadhanakṛdbhūreva*, reads `42410900`. -/
+/-- Word 6 of the versine-coefficient verse, *ūnadhanakṛdbhūreva*, reads `42410900`. -/
 theorem stena_word_6 : ofMalayalam "ഊനധനകൃദ്ഭൂരേവ" = some 42410900 := by
   decide +kernel
 
@@ -257,7 +257,7 @@ theorem narayaniyam_line : ofMalayalam "ആയുരാരോഗ്യസൗഖ�
   decide +kernel
 
 /-- The *Karaṇapaddhati*'s diameter word reads `10000000000`. -/
-theorem karana_diameter_line : ofMalayalam "അനൂനനൂന്നാനനനുന്നനിത്യൈ" = some 10000000000 := by
+theorem karana_diameter_line : ofMalayalam "അനൂനനൂന്നാനനനുന്നനിത്യൈസ്" = some 10000000000 := by
   decide +kernel
 
 /-- The *Karaṇapaddhati*'s circumference word reads `31415926536`. -/

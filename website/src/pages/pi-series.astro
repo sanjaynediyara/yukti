@@ -8,29 +8,29 @@ import Theorems from "../components/Theorems.astro";
   <header class="band"><div class="wrap">
     <span class="kicker"><span class="ml">യുക്തിഭാഷ</span> · chapter 6 · <span class="ml">പരിധി-വ്യാസം</span> (paridhi-vyāsa)</span>
     <h1>Jyeṣṭhadeva's proof of the π series holds, with one gap filled</h1>
-    <p class="lede">Around 1530, in Malayalam, <Nm k="jyesthadeva" /> proved <Nm k="madhava" />'s series <b>π/4 = 1 − 1/3 + 1/5 − ⋯</b> with a square, a circle and sums of powers. Lean follows his outline step by step, proving each step rigorously; two of them (2 and 6 below) by a modern route instead of his. It does not use Mathlib's own proof of the series: a check on every build walks all {deps.pi.dependencies.toLocaleString("en")} declarations the proof rests on and fails if Mathlib's Leibniz series, its arctangent series or any integral is among them.</p>
+    <p class="lede">Around 1530, in Malayalam, <Nm k="jyesthadeva" /> wrote down a proof of <Nm k="madhava" />'s series <b>π/4 = 1 − 1/3 + 1/5 − ⋯</b> with a square, a circle and sums of powers. Lean follows his outline step by step, proving each step rigorously; two of them (2 and 6 below) by a modern route instead of his. It does not use the proof of the series in Mathlib, Lean's library of mathematics: a check on every build walks all {deps.pi.dependencies.toLocaleString("en")} declarations the proof rests on and fails if Mathlib's Leibniz series, its arctangent series or any integral is among them.</p>
     <p class="mute" style="font-size:15px"><b>What Lean borrows.</b> The proof is not free of modern mathematics. The arc is measured with Mathlib's arctangent, and a few facts about it (for instance arctan x ≤ x and sin x ≤ x) are Mathlib's, proved there by calculus where the <i>Yuktibhāṣā</i> argues from the figure. The handling of limits is modern too. Taken from Mathlib directly: {deps.pi.takenFromMathlib.map((n: string) => <><code>{n}</code> </>)}</p>
   </div></header>
   <section class="band" style="padding-top:0"><div class="wrap two">
     <div>
       <h2>The argument</h2>
-      <p><b>1. Hypotenuses.</b> On the side of the square that touches the circle, mark n equal pieces and join each mark to the centre. The lines (<Nm k="karna" />, of length √(1+x²)) cut the eighth of the circle into n small arcs.</p>
-      <p><b>2. Each small arc.</b> The half-chord of the arc between two hypotenuses is exactly (1/n) / (kᵢ kᵢ₊₁). The text finds this by two pairs of similar triangles; Lean, by the sine subtraction formula.</p>
-      <p><b>3. Arc and half-chord.</b> A small arc is a little longer than its half-chord, by at most its cube over six; and 1/(kᵢkᵢ₊₁) lies between 1/kᵢ₊₁² and 1/kᵢ².</p>
-      <p><b>3½. Simplifying the divisor (§6.3.2).</b> The divisors kᵢkᵢ₊₁ all differ, so the text replaces each by half the sum of the two squares, and then says dividing by that is the same as dividing by each square, adding and halving. Lean shows the true sum lies <i>between</i> these two versions, which differ by at most 1/n², and that the second is exactly the trapezoid rule.</p>
-      <p><b>4. Adding up.</b> So π/4 lies between two sums of (1/n)/(1+x²), and Lean bounds the gap exactly where the text says "when n is very large, the difference does not matter".</p>
-      <p><b>5. Expanding.</b> 1/(1+x²) = 1 − x² + x⁴ − ⋯. At the corner, x = 1, this does not converge: the one real gap in the 1530 argument. Lean stops after m terms and keeps the exact remainder.</p>
-      <p><b>6. Sums of powers (<Nm k="sankalita" />).</b> (1ᵏ + 2ᵏ + ⋯ + nᵏ)/nᵏ⁺¹ tends to 1/(k+1), and lies within 1/n of it. The text gets this by building each sum from the one below it (the <i>saṅkalita</i> of <i>saṅkalitas</i>); Lean proves it by a modern telescoping bound instead.</p>
-      <p><b>7. The series, and more.</b> After m terms, the error has the sign of the next term and is smaller than it; so the series converges to π/4.</p>
+      <p><b>1. Hypotenuses.</b> Take a circle of radius 1 and the square around it. On a side of the square, from the point where it touches the circle to the corner (half the side, equal to the radius), mark n equal pieces, at heights xᵢ = i/n, and join each mark to the centre. The lines (<Nm k="karna" />, of lengths kᵢ = √(1+xᵢ²)) cut the eighth of the circle into n small arcs.</p>
+      <p><b>2. Each small arc.</b> The sine of the small arc between two hypotenuses, its <Nm k="jya" />, is exactly (1/n) / (kᵢ kᵢ₊₁); the jyā of an arc is half the chord of twice the arc. The text finds this by two pairs of similar triangles; Lean, by the sine subtraction formula.</p>
+      <p><b>3. Arc and sine.</b> A small arc is a little longer than its sine, by at most its cube over six, and no longer than its tangent; and 1/(kᵢkᵢ₊₁) lies between 1/kᵢ₊₁² and 1/kᵢ².</p>
+      <p><b>3½. Simplifying the divisor</b> (§6.3.2; p. 53 of the 2008 translation by K. V. Sarma). The divisors kᵢkᵢ₊₁ all differ, so the text replaces each by half the sum of the two squares, and then says dividing by that is the same as dividing by each square, adding and halving. Lean shows the true sum lies <i>between</i> these two versions, which differ by at most 1/n², and that the second is exactly the trapezoid rule: the average of the two sums L(n) and U(n) of step 4.</p>
+      <p><b>4. Adding up.</b> Summing over the arcs, π/4 lies between the lower sum L(n) of (1/n)/(1+xᵢ₊₁²) and the upper sum U(n) of (1/n)/(1+xᵢ²): L(n) ≤ π/4 ≤ U(n). Comparing each arc with its sine, as the text does, gives the upper bound only up to a slack of 1/(6n²), π/4 ≤ U(n) + 1/(6n²); comparing each arc with its tangent instead removes the slack. Where the text treats these small differences as negligible once n is very large, Lean bounds them: U(n) − L(n) = 1/(2n), so π/4 lies within 1/(2n) of either sum.</p>
+      <p><b>5. Expanding.</b> The text expands 1/(1+x²) as 1 − x² + x⁴ − ⋯ by repeated corrections (<i>śodhya-phala</i>). After any number m of corrections this is exact, with a remainder ±x²ᵐ/(1+x²). The text notes that the process has no end and drops what is left once it is small. At the corner, x = 1, the terms never become small and the endless expansion does not converge: the one real gap in the 1530 argument. Lean keeps the remainder after m terms and bounds its sum over all the pieces.</p>
+      <p><b>6. Sums of powers (<Nm k="sankalita" />).</b> (1ᵖ + 2ᵖ + ⋯ + nᵖ)/nᵖ⁺¹ tends to 1/(p+1), and lies within 1/n of it. The text gets this by building each sum from the one below it (the <i>saṅkalita</i> of <i>saṅkalitas</i>); Lean proves it by a modern telescoping bound instead.</p>
+      <p><b>7. The series, and more.</b> After m terms, the error has the sign of the next term and is no larger than it; so the series converges to π/4.</p>
     </div>
     <div>
-      <div class="fig" id="octant" style="min-height:360px" role="img" aria-label="An eighth of a circle with the tangent side divided into n parts and hypotenuses drawn to the centre"></div>
-      <div class="ctl"><label for="n">Divide the side into <b id="nval">8</b> parts</label><input type="range" id="n" min="1" max="40" value="8" /></div>
+      <div class="fig" id="octant" style="min-height:360px" role="img" aria-label="An eighth of a circle with the tangent half-side divided into n parts and hypotenuses drawn to the centre"></div>
+      <div class="ctl"><label for="n">Divide the half-side into <b id="nval">8</b> parts</label><input type="range" id="n" min="1" max="40" value="8" /></div>
       <div class="nums" id="octnums"></div>
     </div>
   </div></section>
   <section class="band"><div class="wrap">
-    <Theorems names={["sin_arc_piece", "arc_piece_bounds", "yb632_bracket", "yb632_close", "avgQuotSum_eq", "quarter_circle_bounds", "inv_one_add_sq_expand", "sankalita_div_bounds", "tendsto_sankalita", "varaSankalita_eq_choose", "jyesthadeva_effective", "madhava_remainder", "madhava_leibniz_jyesthadeva"]} />
+    <Theorems names={["sin_arc_piece", "arc_piece_bounds", "yb632_bracket", "yb632_close", "avgQuotSum_eq", "quarter_circle_bounds", "quarter_le_upperSum", "upperSum_sub_lowerSum", "quarter_circle_lowerSum", "inv_one_add_sq_expand", "sankalita_div_bounds", "tendsto_sankalita", "jyesthadeva_effective", "madhava_remainder", "madhava_leibniz_jyesthadeva"]} />
   </div></section>
 </Base>
 <script>
@@ -39,7 +39,7 @@ import Theorems from "../components/Theorems.astro";
     const n = +($("n") as HTMLInputElement).value;
     $("nval")!.textContent = String(n);
     const r = octant(box, W, H, n);
-    $("octnums")!.innerHTML = `<span>lower sum L(n)</span><span>${r.L.toFixed(9)}</span><span>π/4</span><span>${(Math.PI / 4).toFixed(9)}</span><span>U(n) + 1/(6n²)</span><span>${r.up.toFixed(9)}</span><span>gap, proved ≤ 1/(2n) + 1/(6n²)</span><span>${(r.up - r.L).toExponential(2)}</span>`;
+    $("octnums")!.innerHTML = `<span>lower sum L(n)</span><span>${r.L.toFixed(9)}</span><span>π/4</span><span>${(Math.PI / 4).toFixed(9)}</span><span>upper sum U(n)</span><span>${r.U.toFixed(9)}</span><span>gap U(n) − L(n), proved = 1/(2n)</span><span>${(r.U - r.L).toFixed(9)}</span>`;
   });
   $("n")!.addEventListener("input", draw);
 </script>
