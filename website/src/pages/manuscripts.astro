@@ -1,0 +1,74 @@
+---
+import Base from "../layouts/Base.astro";
+import Theorems from "../components/Theorems.astro";
+import W from "../data/witnesses.json";
+import { thm, sourceUrl } from "../lib/theorems";
+const proof = (name: string | null) => {
+  if (!name) return null;
+  const t = thm(name);
+  return { url: sourceUrl(t) ?? `/library/#${t.name}`, name };
+};
+const rows = W.map((w: any) => ({ ...w, proof: proof(w.theorem) }));
+const items = [
+  { id: "raswhish140-142", what: "Nārāyaṇīyam (copy 1)", pages: 104, status: "date verse found and read (draft)" },
+  { id: "raswhish140-142_0", what: "Nārāyaṇīyam (copy 2)", pages: 103, status: "searching for the date verse" },
+  { id: "raswhishNA-131", what: "Tantrasaṅgraha with a Malayalam commentary", pages: 209, status: "searching for verses 2.14 and 2.17" },
+  { id: "raswhishNA-124", what: "Yuktibhāṣā", pages: 102, status: "searching for the coefficient words vidvān …, stena …" },
+  { id: "raswhishNA-138", what: "Yuktibhāṣā", pages: 155, status: "searching for the coefficient words" },
+];
+---
+<Base title="Manuscripts" description="Checking the verses against palm-leaf manuscripts: each independent copy is a witness, and Lean reads the numbers in its own words.">
+  <header class="band"><div class="wrap">
+    <span class="kicker">Witnesses</span>
+    <h1>Checking the verses against the palm leaves</h1>
+    <p class="lede">Every verse on this site reached us through modern books and web pages. Lean proves what those words say; it cannot tell whether the words are the ones the authors wrote. For that we need <b>witnesses</b>: independent copies, above all the palm-leaf manuscripts in which these texts were handed down in Kerala. This page records each copy we have compared, what it says, and what Lean makes of it.</p>
+  </div></header>
+
+  <section class="band" style="padding-top:0"><div class="wrap two">
+    <div>
+      <h2>The first witness: a <i>Nārāyaṇīyam</i> copied before 1833</h2>
+      <p>Charles Whish (1794–1833), a civil servant of the East India Company in Malabar, was the first to describe the Kerala school's series to European scholars, in a paper read in 1832. He collected about 200 palm-leaf manuscripts in south India; they were given to the Royal Asiatic Society in London in 1836, which has <a href="https://archive.org/details/whishcollection">put them online</a> with the Internet Archive.</p>
+      <p>One is a <i>Nārāyaṇīyam</i>. On its <a href="https://archive.org/details/raswhish140-142/page/n101/mode/1up">last written leaf</a> the poem ends <span class="ml">…കുരുതാമായുരാരോഗ്യസൌഖ്യം</span>, followed by <span class="ml">നാരായണീയം സമാപ്തം</span>, "the Nārāyaṇīyam is complete". The scribe spells <span class="ml">സൌഖ്യം</span> the old way, with ൌ; Lean reads the words as written and gets 1 712 210, the same day count as our text.</p>
+      <p>Whish did the same calculation. On the <a href="https://archive.org/details/raswhish140-142/page/n102/mode/1up">cover board</a> he wrote in ink that the completion of the work "is dated 27th November 1586 O.S." Lean's date is the 28th. Both are right: Whish counted the first day of the Kali age as day 1, we count it as day 0, and Lean proves that his convention gives exactly his date.</p>
+    </div>
+    <div>
+      <h2>How a reading is trusted</h2>
+      <p>Palm-leaf Malayalam is hard to read: no spaces between words, letter-forms that have changed, leaves that are worn or broken. So every reading here says <b>who read it</b> and whether <b>a second person has checked it</b> against the image. Until then it is a draft, and the theorem proves what the transcription says, not what the leaf says.</p>
+      <p>The images belong to the Royal Asiatic Society. We link to them and never copy them.</p>
+      <p><b>You can help.</b> If you read old Malayalam script, open a leaf linked below and check a reading. The readings live in one plain file, <a href="https://github.com/sanjaynediyara/yukti/blob/main/docs/witnesses.json"><code>docs/witnesses.json</code></a>; a correction there flows straight into the Lean proofs.</p>
+    </div>
+  </div></section>
+
+  <section class="band leafband"><div class="wrap">
+    <h2>Witnesses compared so far</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Verse</th><th>Witness</th><th>Where</th><th>What it says</th><th>Lean</th><th>Reading</th></tr></thead>
+      <tbody>
+        {rows.map((w) => (
+          <tr>
+            <td>{w.verse_title}</td>
+            <td>{w.label}{w.holder && <><br /><span class="mute">{w.holder}</span></>}</td>
+            <td>{w.url ? <a href={w.url}>{w.where}</a> : w.where}</td>
+            <td>{w.text ? <span class="ml">{w.text}</span> : w.values_shown}</td>
+            <td>{w.proof ? <a href={w.proof.url}>agrees with our text</a> : "not numeric"}</td>
+            <td>{w.read_by}{w.checked_by ? `; checked by ${w.checked_by}` : <><br /><span class="red">not yet checked</span></>}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table></div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2>Manuscripts being searched</h2>
+    <p>Finding a verse in a manuscript means paging through it leaf by leaf: the commentaries run hundreds of leaves, with the Sanskrit verses buried in Malayalam prose.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Manuscript</th><th>Images</th><th>Looking for</th></tr></thead>
+      <tbody>
+        {items.map((m) => (
+          <tr><td><a href={`https://archive.org/details/${m.id}`}>{m.what}</a><br /><span class="mute">Royal Asiatic Society, {m.id.replace("raswhish", "Whish ")}</span></td><td class="n">{m.pages}</td><td>{m.status}</td></tr>
+        ))}
+      </tbody>
+    </table></div>
+    <Theorems names={rows.filter((w) => w.theorem).map((w) => w.theorem).concat(["whish_date", "narayaniyam_date"])} />
+  </div></section>
+</Base>

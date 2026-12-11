@@ -59,6 +59,13 @@ theorem kali_epoch : kaliToJulian 0 = (-3101, 2, 18) := by decide
 /-- The *Nārāyaṇīyam*'s day count falls on 28 November 1586, Julian calendar. -/
 theorem narayaniyam_date : kaliToJulian 1712210 = (1586, 11, 28) := by decide
 
+/-- **Whish's date, one day earlier.** On the cover board of his palm-leaf copy of the
+*Nārāyaṇīyam* (Royal Asiatic Society, Whish 140), C. M. Whish wrote, before 1833, that the
+completion of the work "is dated 27th November 1586 O.S." (Old Style: the Julian calendar). That
+is the same day count, 1 712 210, read with the first day of the Kali age counted as day 1 rather
+than day 0. -/
+theorem whish_date : kaliToJulian (1712210 - 1) = (1586, 11, 27) := by decide
+
 /-- The *melakarta* number of a name: the first two syllables, read right to left. -/
 def melakarta (rule : Rule) (name : String) : Option Nat :=
   (Script.iast name).bind fun ts =>

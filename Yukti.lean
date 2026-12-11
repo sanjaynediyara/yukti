@@ -24,3 +24,4 @@ import Yukti.Verses.Lines
 import Yukti.Script.Prosody
 import Yukti.Chandas
 import Yukti.Verses.Emend
+import Yukti.Verses.Witnesses

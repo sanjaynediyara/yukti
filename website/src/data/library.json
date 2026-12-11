@@ -1519,22 +1519,29 @@
   "type": "Yukti.Verses.kaliToJulian 1712210 = (1586, 11, 28)"
  },
  {
+  "doc": "**Whish's date, one day earlier.** On the cover board of his palm-leaf copy of the\n*Nārāyaṇīyam* (Royal Asiatic Society, Whish 140), C. M. Whish wrote, before 1833, that the\ncompletion of the work \"is dated 27th November 1586 O.S.\" (Old Style: the Julian calendar). That\nis the same day count, 1 712 210, read with the first day of the Kali age counted as day 1 rather\nthan day 0.",
+  "line": 62,
+  "module": "Yukti.Verses.Chronograms",
+  "name": "Yukti.Verses.whish_date",
+  "type": "Yukti.Verses.kaliToJulian (1712210 - 1) = (1586, 11, 27)"
+ },
+ {
   "doc": "Names that follow Śaṅkaravarman's rule: *Kanakāṅgī* 1, *Ratnāṅgī* 2, *Māyāmāḷavagauḷa* 15,\n*Kharaharapriyā* 22, *Harikāmbhojī* 28, *Dhīraśaṅkarābharaṇam* 29, *Mecakalyāṇī* 65,\n*Rasikapriyā* 72.",
-  "line": 67,
+  "line": 74,
   "module": "Yukti.Verses.Chronograms",
   "name": "Yukti.Verses.melakarta_by_rule",
   "type": "List.map (Yukti.Verses.melakarta Yukti.Katapayadi.Rule.last)\n    [\"kanakāṅgī\", \"ratnāṅgī\", \"māyāmāḷavagauḷa\", \"kharaharapriyā\", \"harikāmbhojī\", \"dhīraśaṅkarābharaṇam\",\n      \"mecakalyāṇī\", \"rasikapriyā\"] =\n  [some 1, some 2, some 15, some 22, some 28, some 29, some 65, some 72]"
  },
  {
   "doc": "Names whose number needs the *first* consonant of a conjunct, not the last:\n*Cakravākam* is 16 (by the last consonant it would read 26), *Sūryakāntam* 17 follows the\nusual rule, but *Divyamaṇi* 48, *Viśvambharī* 54 and *Citrāmbarī* 66 need the first.",
-  "line": 76,
+  "line": 83,
   "module": "Yukti.Verses.Chronograms",
   "name": "Yukti.Verses.melakarta_first_consonant",
   "type": "List.map (Yukti.Verses.melakarta Yukti.Katapayadi.Rule.first) [\"cakravākam\", \"divyamaṇi\", \"viśvambharī\", \"citrāmbarī\"] =\n    [some 16, some 48, some 54, some 66] ∧\n  List.map (Yukti.Verses.melakarta Yukti.Katapayadi.Rule.last)\n        [\"cakravākam\", \"divyamaṇi\", \"viśvambharī\", \"citrāmbarī\"] =\n      [some 26, some 18, some 44, some 26] ∧\n    Yukti.Verses.melakarta Yukti.Katapayadi.Rule.last \"sūryakāntam\" = some 17"
  },
  {
   "doc": "*Siṃhendramadhyamam* is the 57th *melakarta*, but its first two syllables read 87 by\neither rule (`si` 7, `he` 8): the name does not encode its number.",
-  "line": 87,
+  "line": 94,
   "module": "Yukti.Verses.Chronograms",
   "name": "Yukti.Verses.simhendramadhyamam",
   "type": "Yukti.Verses.melakarta Yukti.Katapayadi.Rule.last \"siṃhendramadhyamam\" = some 87 ∧\n  Yukti.Verses.melakarta Yukti.Katapayadi.Rule.first \"siṃhendramadhyamam\" = some 87"
@@ -2112,6 +2119,20 @@
   "module": "Yukti.Verses.SineTable",
   "name": "Yukti.Verses.coeff_verses_malayalam",
   "type": "List.map (fun s => Option.map Yukti.Katapayadi.sexagesimal (Yukti.Katapayadi.ofMalayalam s))\n      Yukti.Verses.sineCoeffWordsMalayalam =\n    List.map some Yukti.Madhava.sineCoeffs.reverse ∧\n  List.map (fun s => Option.map Yukti.Katapayadi.sexagesimal (Yukti.Katapayadi.ofMalayalam s))\n      Yukti.Verses.cosineCoeffWordsMalayalam =\n    List.map some Yukti.Madhava.cosineCoeffs.reverse"
+ },
+ {
+  "doc": "The Nārāyaṇīyam 100.11, the date words in Whish 140 (RAS 142), palm leaf, Malayalam script reads `1712210`, the same number as our text.",
+  "line": 23,
+  "module": "Yukti.Verses.Witnesses",
+  "name": "Yukti.Verses.Witnesses.whish140_narayaniyam_agrees",
+  "type": "Yukti.Katapayadi.ofMalayalam Yukti.Verses.Witnesses.whish140_narayaniyam = some 1712210 ∧\n  Yukti.Katapayadi.ofMalayalam Yukti.Verses.Witnesses.whish140_narayaniyam =\n    Yukti.Katapayadi.ofMalayalam Yukti.Verses.narayaniyamMalayalam"
+ },
+ {
+  "doc": "The values printed in K. V. Sarma, K. Ramasubramanian, M. D. Srinivas, M. S. Sriram, Gaṇita-Yukti-Bhāṣā, vol. 1 (2008) are the values our reading of the words gives.",
+  "line": 31,
+  "module": "Yukti.Verses.Witnesses",
+  "name": "Yukti.Verses.Witnesses.sarma2008_vidvan_agrees",
+  "type": "List.mapM Yukti.Katapayadi.ofIAST Yukti.Verses.sineCoeffWords = some Yukti.Verses.Witnesses.sarma2008_vidvan"
  },
  {
   "doc": "**Step 2 (the similar triangles).** The sine of the small arc between the hypotenuses to `x`\nand to `y` is `(y − x) / (kₓ · k_y)`. With `y − x = 1/n` this is the *Yuktibhāṣā*'s\n`(1/n)/(kᵢ kᵢ₊₁)`.",
