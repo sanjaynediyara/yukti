@@ -1491,7 +1491,7 @@
   "type": "∀ i ∈ [19, 20, 22],\n  ∀ {s : ℝ},\n    0 ≤ s →\n      s ≤ 6000 →\n        Yukti.Arcsin.h s = ↑(i + 1) / 60 →\n          1 / 120 ≤ s - ↑(i + 1) / 60 - ↑(Yukti.Arcsin.mins (Yukti.Arcsin.verseValues.getD i 0)) ∧\n            s - ↑(i + 1) / 60 - ↑(Yukti.Arcsin.mins (Yukti.Arcsin.verseValues.getD i 0)) < 1 / 50"
  },
  {
-  "doc": "The comparisons for Krishnachandran's printed values at `k = 7, 18`.",
+  "doc": "The comparisons for the printed values at `k = 7, 18`.",
   "line": 576,
   "module": "Yukti.Tantrasangraha.Arcsin",
   "name": "Yukti.Arcsin.printed_checks",
