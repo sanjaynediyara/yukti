@@ -7,16 +7,23 @@ import * as D from "../lib/decoder.js";
 import { thm, sourceUrl } from "../lib/theorems";
 
 type Script = { ml: string; dev: string; iast: string };
-interface Line { units: string[]; end?: string }
+interface Line { units: string[]; end?: string; scan?: string; note?: string }
 interface Props {
   id: string;
   title: string;
   lines: Line[];
   what: Record<string, string>;
   acc?: Record<string, { text: string; thm: string; red?: boolean }>;
-  tail?: { key: string; label: string };
+  tail?: { key: string; label: string; scans?: string[] };
+  /** the metre, as a sentence shown under the title */
+  meter?: string;
+  /** per-unit scansion ("GGLL…") and the metrical form of that unit, from Lean */
+  scans?: Record<string, { scan: string; form?: string }>;
+  /** proposed emendations: shown beside the text, never applied to it */
+  emend?: Record<string, { text: string; thm: string }>;
 }
-const { id, title, lines, what, acc = {}, tail } = Astro.props;
+const { id, title, lines, what, acc = {}, tail, meter, scans = {}, emend = {} } = Astro.props;
+const marks = (s?: string) => (s ? [...s].map((c) => (c === "G" ? "–" : "˘")).join(" ") : "");
 const U = display.units as Record<string, Script & { value: number; theorem: string }>;
 const G = glosses as Record<string, string>;
 const link = (name: string) => { try { return sourceUrl(thm(name)); } catch { return null; } };
@@ -29,6 +36,8 @@ for (const l of lines) for (const k of l.units) {
     syl: (r.syllables || []).map((s: { text: string; key: string; digit: number }) => [s.text, s.key, s.digit]),
     what: what[k] ?? "", gloss: G[k] ?? "",
     acc: acc[k] ? { text: acc[k].text, red: !!acc[k].red, name: acc[k].thm, url: link(acc[k].thm) } : null,
+    scan: scans[k] ? { marks: marks(scans[k].scan), form: scans[k].form ?? "" } : null,
+    emend: emend[k] ? { text: emend[k].text, name: emend[k].thm, url: link(emend[k].thm) } : null,
     line: { name: k, url: link(k) },
   };
 }
@@ -41,18 +50,23 @@ const T = tail ? (display as unknown as Record<string, Script>)[tail.key] : null
       <button data-s="ml" aria-pressed="true">മലയാളം</button><button data-s="dev" aria-pressed="false">देवनागरी</button><button data-s="iast" aria-pressed="false">IAST</button>
     </div>
   </div>
+  {meter && <p class="vmeter">{meter}</p>}
   <div class="vlines">
     {lines.map((l) => (
+      <div class="vgroup">
       <div class="vline">
         {l.units.map((k) => (
           <button class="u" data-k={k} data-ml={U[k].ml} data-dev={U[k].dev} data-iast={U[k].iast}><span class="ml" lang="sa-Mlym">{U[k].ml}</span></button>
         ))}
         {l.end && <span class="vend">{l.end}</span>}
       </div>
+      {(l.scan || l.units.some((k) => scans[k])) && <div class="vscan" aria-label="scansion">{l.scan ? marks(l.scan) : l.units.map((k) => marks(scans[k]?.scan)).join("  |  ")}{l.note && <span class="vnote">{l.note}</span>}</div>}
+      </div>
     ))}
     {T && (
       <div class="vtail">
         <span class="t" data-ml={T.ml} data-dev={T.dev} data-iast={T.iast}><span class="ml" lang="sa-Mlym">{T.ml}</span></span>
+        {tail!.scans && <div class="vscan">{tail!.scans.map(marks).join("  |  ")}</div>}
         <div class="mute">{tail!.label}{G[tail!.key] && <>: <i>{G[tail!.key]}</i></>}</div>
       </div>
     )}
@@ -84,6 +98,8 @@ const T = tail ? (display as unknown as Record<string, Script>)[tail.key] : null
         <div class="syls">${syl}</div>
         <p>Read right to left: <b class="mono">${esc(d.value)}</b>${d.what ? ` = ${esc(d.what)}` : ""}</p>
         ${d.acc ? `<p class="${d.acc.red ? "red" : ""}"><b>Accuracy:</b> ${esc(d.acc.text)}</p>` : ""}
+        ${d.scan ? `<p><b>Metre:</b> <span class="mono">${esc(d.scan.marks)}</span>${d.scan.form ? ` (${esc(d.scan.form)})` : ""}</p>` : ""}
+        ${d.emend ? `<div class="vemend"><b>Proposed correction, not applied to the text:</b> ${esc(d.emend.text)} ${proof({ name: d.emend.name, url: d.emend.url }, "Proof")}</div>` : ""}
         <p class="vlinks">${proof(d.line, "Proof that this line reads " + d.value)}${d.acc ? " · " + proof({ name: d.acc.name, url: d.acc.url }, "Proof of its accuracy") : ""}</p>`;
     }));
   });
@@ -101,6 +117,11 @@ const T = tail ? (display as unknown as Record<string, Script>)[tail.key] : null
   .u:hover,.u:global(.on){background:var(--leaf);color:var(--leafink)}
   .u:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
   .vend{color:var(--mute);padding:0 4px}
+  .vgroup{display:grid;gap:0}
+  .vscan{font:14px/1.3 "Noto Sans",sans-serif;color:var(--mute);letter-spacing:.06em;padding-left:8px;white-space:pre-wrap}
+  .vnote{margin-left:10px;color:var(--red);letter-spacing:0}
+  .vmeter{margin:-4px 0 10px;font-size:15px;color:var(--mute)}
+  .vdetail :global(.vemend){border-left:3px solid var(--red);padding:6px 10px;margin:8px 0;background:var(--bg);font-size:15px}
   .vtail{margin-top:10px;border-top:1px dashed var(--rule);padding-top:8px}
   .vtail .mute{font-size:15px}
   .vdetail{margin-top:14px;border-top:1px solid var(--rule);padding-top:12px;font-size:16px}

@@ -5,6 +5,7 @@ import Nm from "../components/Nm.astro";
 import V from "../data/verses.json";
 import * as D from "../lib/decoder.js";
 import Verse from "../components/Verse.astro";
+import SC from "../data/scansion.json";
 const R = 10800 / Math.PI; // arcminutes
 // exact sine m* of the arc s with s − R sin(s/R) = k″ (Newton's method, for display only;
 // the theorems compare the verse with this value rigorously)
@@ -21,7 +22,12 @@ const rows = V.arcsin.rows.map((w, i) => {
 });
 const A = [1, 1, 3, 12, 55, 273, 1428, 7752];
 const p2 = (k: number) => String(k).padStart(2, "0");
-const aLines = [0, 1, 2, 3, 4, 5].map((l) => ({ units: [1, 2, 3, 4].map((j) => `arcsin_line_${p2(4 * l + j)}`), end: l % 2 ? "॥" : "।" }));
+const aLines = [0, 1, 2, 3, 4, 5].map((l) => ({ units: [1, 2, 3, 4].map((j) => `arcsin_line_${p2(4 * l + j)}`), end: l % 2 ? "॥" : "।", scan: SC.arcsin[l].scan as string, note: SC.arcsin[l].morae === 30 ? "30 morae" : `${SC.arcsin[l].morae} morae: one too many` }));
+const aEmend = {
+  arcsin_line_20: { text: "the nearest second would be 286′ 41″: one syllable would do it, the first (ni, digit 0 → a digit-1 syllable such as ki or pi).", thm: "arcsin_emendations" },
+  arcsin_line_21: { text: "the nearest second would be 291′ 23″: one syllable would do it, the first (śre, digit 2 → a digit-3 consonant).", thm: "arcsin_emendations" },
+  arcsin_line_23: { text: "the nearest second would be 300′ 20″: no single-syllable change gives it (two digits would have to change), so this is more likely the value as computed.", thm: "arcsin_emendations" },
+};
 const aWhat: Record<string, string> = {}, aAcc: Record<string, { text: string; thm: string; red?: boolean }> = {};
 rows.forEach((r) => {
   const key = `arcsin_line_${p2(r.k)}`;
@@ -54,11 +60,11 @@ rows.forEach((r) => {
     </table></div>
   </div></section>
   <section class="band" style="padding-top:0"><div class="wrap">
-    <Verse id="v-arcsin" title="The verse: ലവണം നിന്ദ്യം കപിലാ ഗോപീ …" lines={aLines} what={aWhat} acc={aAcc} />
+    <Verse id="v-arcsin" title="The verse: ലവണം നിന്ദ്യം കപിലാ ഗോപീ …" lines={aLines} what={aWhat} acc={aAcc} emend={aEmend} meter="Metre: gīti, of the āryā family, counted in morae (a light syllable one, a heavy two): each half-verse 30, with a break after 12. Five half-lines fit; the last, as quoted, has 31, which flags a probable variant or slip in that line. It is recorded here, not corrected." />
     <p class="mute" style="font-size:14.5px">The 24 numbers are cut out of the verse without regard to word boundaries (…<i>dhūpo'gnīnāmbu</i> | <i>tilavanagaḥ</i>), so they carry digits, not phrases. Each has its own theorem in <code>Yukti/Verses/Lines.lean</code>.</p>
     <div class="two" style="margin-top:10px">
-      <Verse id="v-ts217" title="Tantrasaṅgraha 2.17: the sine of a small arc" lines={[]} what={{}} tail={{ key: "ts217", label: "Somayājī's rule" }} />
-      <Verse id="v-ts214" title="Tantrasaṅgraha 2.14: the difference of two arcs" lines={[]} what={{}} tail={{ key: "ts214", label: "Nīlakaṇṭha's rule for large sines" }} />
+      <Verse id="v-ts217" title="Tantrasaṅgraha 2.17: the sine of a small arc" lines={[]} what={{}} meter="Metre: rathoddhatā, all four quarters scan." tail={{ key: "ts217", label: "Somayājī's rule", scans: SC.ts217 as string[] }} />
+      <Verse id="v-ts214" title="Tantrasaṅgraha 2.14: the difference of two arcs" lines={[]} what={{}} meter="Metre: anuṣṭubh, all four quarters scan." tail={{ key: "ts214", label: "Nīlakaṇṭha's rule for large sines", scans: SC.ts214 as string[] }} />
     </div>
   </div></section>
   <section class="band leafband"><div class="wrap two">
@@ -75,6 +81,6 @@ rows.forEach((r) => {
     </div>
   </div></section>
   <section class="band"><div class="wrap">
-    <Theorems names={["table_verse_malayalam", "rows_are_verse", "printed_differs", "dh_words", "table_nearest", "table_low", "printed_low", "cubic_rule_off", "variyar_example_one", "variyar_example_two", "variyar_coefficients", "a001764", "variyar_closed_form", "large_arc_identity", "large_arc_error", "large_arc_example", "large_arc_example_accurate", "small_arc_rule", "inverse_small_arc", "tampuran_example"]} />
+    <Theorems names={["arcsin_verse_meter", "arcsin_emendations", "ts214_scans", "ts217_scans", "table_verse_malayalam", "rows_are_verse", "printed_differs", "dh_words", "table_nearest", "table_low", "printed_low", "cubic_rule_off", "variyar_example_one", "variyar_example_two", "variyar_coefficients", "a001764", "variyar_closed_form", "large_arc_identity", "large_arc_error", "large_arc_example", "large_arc_example_accurate", "small_arc_rule", "inverse_small_arc", "tampuran_example"]} />
   </div></section>
 </Base>

@@ -4,6 +4,7 @@ import Nm from "../components/Nm.astro";
 import Theorems from "../components/Theorems.astro";
 import V from "../data/verses.json";
 import Verse from "../components/Verse.astro";
+import SC from "../data/scansion.json";
 const pad = (k: number) => String(k).padStart(2, "0");
 const sexa = (t: number) => `${Math.floor(t / 3600)}′ ${String(Math.floor((t % 3600) / 60)).padStart(2, "0")}″ ${String(t % 60).padStart(2, "0")}‴`;
 const Rt = (3600 * 10800) / Math.PI;
@@ -23,6 +24,12 @@ V.table.forEach((t, i) => {
 const cw: Record<string, string> = {}, cacc: Record<string, { text: string; thm: string; red?: boolean }> = {};
 [11, 9, 7, 5, 3].forEach((j, i) => { const k = `vidvan_word_${i + 1}`; cw[k] = `${sexa(V.sineCoeffs[4 - i])}, the sine coefficient R(π/2)^${j}/${j}!`; cacc[k] = j === 11 ? { text: "one third low (true 44.54‴); with it the sine rule gives R exactly at 90°", thm: "vidvan_low", red: true } : { text: "the nearest third", thm: "sineCoeffs_nearest" }; });
 [12, 10, 8, 6, 4, 2].forEach((j, i) => { const k = `stena_word_${i + 1}`; cw[k] = `${sexa(V.cosineCoeffs[5 - i])}, the cosine coefficient R(π/2)^${j}/${j}!`; cacc[k] = j === 4 ? { text: "one third low (true 5.51‴); with it the cosine rule gives 0 exactly at 90°", thm: "cosine_four_low", red: true } : { text: "the nearest third", thm: "cosineCoeffs_nearest" }; });
+const sineScans: Record<string, { scan: string; form: string }> = Object.fromEntries(SC.sine.map((x, i) => [`sine_line_${pad(i + 1)}`, { scan: x.scan as string, form: x.form }]));
+const sineEmend = { sine_line_04: { text: "only one single-syllable change gives the nearest value, 16‴: the first syllable ma → ca, ta or ṣa (cadhyamaṁ …). The metre is unchanged, but none of these is a Sanskrit word, so the 15‴ is more likely the value as computed than a copying slip.", thm: "fifteen_emendation" } };
+const coefEmend = {
+  vidvan_word_1: { text: "a single syllable (vi → mi, ‘midvān’) would give the nearest value, 45‴. But with 45 the sine rule misses the radius at 90° by a third: this one is a design, not an error, and must not be ‘corrected’.", thm: "vidvan_emendation_breaks_rule" },
+  stena_word_2: { text: "the metre shows the source has dropped an ending: with the visarga restored, strīpiśunaḥ, the quarter scans as śārdūlavikrīḍita; the visarga carries no digit, so the number is unchanged.", thm: "stena_dropped_ending" },
+};
 const R = (3600 * 10800) / Math.PI;
 const fmt = (x: number) => `${Math.floor(x / 3600)}′ ${String(Math.floor((x % 3600) / 60)).padStart(2, "0")}″ ${String(x % 60).padStart(2, "0")}‴`;
 const rows = V.table.map((v, k) => {
@@ -37,7 +44,8 @@ const rows = V.table.map((v, k) => {
     <p class="lede">Six verses give R·sin at every 3¾°, each quarter-line eight syllables in kaṭapayādi: arcminutes, seconds and thirds (sixtieths of a second). Read by machine in all three scripts they are the table, and 23 of the 24 values are the true value rounded to the nearest third. The exception is <b>R sin 15°</b>, written 889′45″15‴, whose truth is 15.61‴.</p>
   </div></header>
   <section class="band" style="padding-top:0"><div class="wrap">
-    <Verse id="v-sine" title="The verse: ശ്രേഷ്ഠം നാമ വരിഷ്ഠാനാം" lines={verseLines} what={what} acc={acc} tail={{ key: "sineVerse7", label: "Verse 7, which says what the table is" }} />
+    <Verse id="v-sine" title="The verse: ശ്രേഷ്ഠം നാമ വരിഷ്ഠാനാം" lines={verseLines} what={what} acc={acc} scans={sineScans} emend={sineEmend} meter="Metre: anuṣṭubh, eight syllables a quarter (– heavy, ˘ light). All 24 quarters scan: 21 in the regular form, lines 9 and 11 as ma-vipulā and line 23 as ra-vipulā, each with its word break where the variant needs it." tail={{ key: "sineVerse7", label: "Verse 7, which says what the table is", scans: SC.verse7 as string[] }} />
+    <p style="font-size:15.5px"><b>We never change the verses.</b> They are shown exactly as transmitted. Where a value is off, the panel proposes the smallest change that would fix it, says whether the metre survives, and proves that no smaller change exists; it is a proposal beside the text, never a correction to it. Some "errors" turn out to be design (the coefficient verse), and some proposals turn out to be implausible (R sin 15°), which is itself evidence about where a mistake came from.</p>
     <p class="mute" style="font-size:14.5px">Sanskrit, written in Malayalam script as Kerala wrote it. Each line has its own theorem in <code>Yukti/Verses/Lines.lean</code>. The "sense" given for a line is a rough literal reading of ours; kaṭapayādi phrases were chosen for their digits, so the sense is often loose, and uncertain readings are marked (?).</p>
   </div></section>
   <section class="band" style="padding-top:0"><div class="wrap two">
@@ -64,10 +72,10 @@ const rows = V.table.map((v, k) => {
   <section class="band leafband"><div class="wrap">
     <h2>The coefficient verses</h2>
     <p>Mādhava's rules for the sine and cosine of any arc use these numbers, smallest first. Two of them are one third below the nearest value, and exactly those two make the rules return R and 0 at 90°.</p>
-    <Verse id="v-coef" title="വിദ്വാൻ തുന്നബലഃ … · സ്തേന സ്ത്രീപിശുന …" lines={[{ units: ["vidvan_word_1", "vidvan_word_2", "vidvan_word_3", "vidvan_word_4", "vidvan_word_5"], end: "।" }, { units: ["stena_word_1", "stena_word_2", "stena_word_3", "stena_word_4", "stena_word_5", "stena_word_6"], end: "॥" }]} what={cw} acc={cacc} />
+    <Verse id="v-coef" title="വിദ്വാൻ തുന്നബലഃ … · സ്തേന സ്ത്രീപിശുന …" lines={[{ units: ["vidvan_word_1", "vidvan_word_2", "vidvan_word_3", "vidvan_word_4", "vidvan_word_5"], end: "।", scan: SC.vidvan as string, note: "first quarter: śārdūlavikrīḍita, scans" }, { units: ["stena_word_1", "stena_word_2", "stena_word_3", "stena_word_4", "stena_word_5", "stena_word_6"], end: "॥", scan: SC.stena as string, note: "breaks the metre at the 6th syllable: a dropped ending" }]} what={cw} acc={cacc} emend={coefEmend} meter="Metre: śārdūlavikrīḍita, nineteen syllables a quarter. Only the first quarter of each verse is given in our source." />
   </div></section>
   <section class="band"><div class="wrap">
-    <Theorems names={["sine_verse_gives_table", "sine_rows_malayalam", "sineTable_nearest", "sineTable_fifteen_low", "radius_nearest", "lla_is_nine", "vidvan_low", "cosine_four_low", "sineRule_quadrant", "cosineRule_quadrant", "sineRule_nearest_quadrant", "sineRule_accurate"]} />
+    <Theorems names={["sine_table_scans", "sine_table_variants", "fifteen_emendation", "stena_dropped_ending", "vidvan_emendation_breaks_rule", "sine_verse_gives_table", "sine_rows_malayalam", "sineTable_nearest", "sineTable_fifteen_low", "radius_nearest", "lla_is_nine", "vidvan_low", "cosine_four_low", "sineRule_quadrant", "cosineRule_quadrant", "sineRule_nearest_quadrant", "sineRule_accurate"]} />
   </div></section>
 </Base>
 <script>

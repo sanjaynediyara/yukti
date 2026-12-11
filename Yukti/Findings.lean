@@ -10,6 +10,8 @@ import Yukti.Paramesvara
 import Yukti.Yuktibhasa.Sine
 import Yukti.Madhava.Sthaulya
 import Yukti.Tantrasangraha.Arcsin
+import Yukti.Chandas
+import Yukti.Verses.Emend
 
 /-!
 # What we found, as theorems
@@ -271,7 +273,41 @@ theorem large_arc_rule_example :
     |Rth * sin (13126274 * π / 38880000) - 10800000| < 1 :=
   Arcsin.large_arc_example_accurate
 
-/-! ## 9. Script and calendar -/
+/-! ## 9. Meter, and corrections proposed rather than applied -/
+
+/-- All 24 quarter-lines of Mādhava's sine table scan as *anuṣṭubh*: 21 in the regular form,
+lines 9 and 11 as *ma-vipulā* and line 23 as *ra-vipulā*, each with its word break where the
+variant needs it. The meter confirms the transcription independently of the numbers. -/
+theorem sine_table_meter :
+    ((Chandas.sineForms.zipIdx.filter fun (f, _) => f != some .pathya).map fun (_, k) => k + 1) =
+      [9, 11, 23] :=
+  Chandas.sine_table_variants
+
+/-- The cosine-coefficient quarter as the source gives it breaks *śārdūlavikrīḍita* at exactly
+one syllable; restoring a dropped visarga (*strīpiśunaḥ*) makes it scan, with the same digits. -/
+theorem cosine_verse_lost_ending :
+    (Prosody.scan stenaPada).map (fun sc => Chandas.mismatches Chandas.sardula sc.weights) =
+        some [5] ∧
+      (Prosody.scan Chandas.stenaRestored).map
+          (fun sc => Chandas.matchesAnceps Chandas.sardula sc.weights) = some true ∧
+      Katapayadi.digitsOfIAST .last Chandas.stenaRestored =
+        Katapayadi.digitsOfIAST .last stenaPada :=
+  Chandas.stena_dropped_ending
+
+/-- R sin 15° could be made the nearest third by changing exactly one syllable, the first, to
+*ca*, *ta* or *ṣa*, and in no other single-syllable way. -/
+theorem fifteen_single_change :
+    Emend.singleChanges [5, 1, 5, 4, 9, 8, 8, 0] 8894516 = [(0, 6)] ∧
+      Emend.withDigit 6 = [.c, .t, .ssa] :=
+  ⟨Emend.fifteen_emendation.2.2.1, Emend.fifteen_emendation.2.2.2.1⟩
+
+/-- No change of a single word turns Mādhava's circumference into the nearest whole number:
+the discrepancy is in the number he computed, not in the copying. -/
+theorem madhava_not_a_copying_slip (i : ℕ) (hi : i < 11) (w : String) :
+    Bhutasankhya.read (madhavaPiWords.set i w) ≠ some 2827433388231 :=
+  Emend.madhava_no_single_word i hi w
+
+/-! ## 10. Script and calendar -/
 
 /-- Old and new Malayalam spellings of a line read the same. -/
 theorem malayalam_spellings :

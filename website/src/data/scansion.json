@@ -1,0 +1,150 @@
+{
+ "arcsin": [
+  {
+   "morae": 30,
+   "scan": "LLGGGLLGGGLLGLGLGLLG"
+  },
+  {
+   "morae": 30,
+   "scan": "LLGGGGGLLGGGLGLLLLLG"
+  },
+  {
+   "morae": 30,
+   "scan": "LLGGGLLGGGLLGLGLGLLG"
+  },
+  {
+   "morae": 30,
+   "scan": "LLGGGLLGGGGGLGLLLLLG"
+  },
+  {
+   "morae": 30,
+   "scan": "LLGGGGLLLGLGGLGLGLLG"
+  },
+  {
+   "morae": 31,
+   "scan": "GLLGLLGGGGGGGGLLLLLG"
+  }
+ ],
+ "pi": [
+  "LLLGLLGLLGLGLLLGLLGLLGLG",
+  "LLLGLLGLLGLGLLLGLLGLLGLG"
+ ],
+ "sine": [
+  {
+   "form": "pathyā",
+   "scan": "GGGLLGGG"
+  },
+  {
+   "form": "pathyā",
+   "scan": "LGGGLGLG"
+  },
+  {
+   "form": "pathyā",
+   "scan": "LLGGLGGG"
+  },
+  {
+   "form": "pathyā",
+   "scan": "GLGGLGLG"
+  },
+  {
+   "form": "pathyā",
+   "scan": "LGGGLGGG"
+  },
+  {
+   "form": "pathyā",
+   "scan": "GLGGLGLG"
+  },
+  {
+   "form": "pathyā",
+   "scan": "LGGGLGGG"
+  },
+  {
+   "form": "pathyā",
+   "scan": "GGLLLGLG"
+  },
+  {
+   "form": "ma-vipulā",
+   "scan": "GGLGGGGL"
+  },
+  {
+   "form": "pathyā",
+   "scan": "GGLLLGLG"
+  },
+  {
+   "form": "ma-vipulā",
+   "scan": "LGLGGGGG"
+  },
+  {
+   "form": "pathyā",
+   "scan": "GLGGLGLG"
+  },
+  {
+   "form": "pathyā",
+   "scan": "LLGGLGGG"
+  },
+  {
+   "form": "pathyā",
+   "scan": "GGGLLGLG"
+  },
+  {
+   "form": "pathyā",
+   "scan": "LGGGLGGG"
+  },
+  {
+   "form": "pathyā",
+   "scan": "GGGLLGLG"
+  },
+  {
+   "form": "pathyā",
+   "scan": "GGLGLGGG"
+  },
+  {
+   "form": "pathyā",
+   "scan": "GLGGLGLG"
+  },
+  {
+   "form": "pathyā",
+   "scan": "GGGLLGGG"
+  },
+  {
+   "form": "pathyā",
+   "scan": "GGGLLGLG"
+  },
+  {
+   "form": "pathyā",
+   "scan": "GGLGLGGG"
+  },
+  {
+   "form": "pathyā",
+   "scan": "GGGGLGLG"
+  },
+  {
+   "form": "ra-vipulā",
+   "scan": "GGGGGLGG"
+  },
+  {
+   "form": "pathyā",
+   "scan": "GGGGLGLG"
+  }
+ ],
+ "stena": "GGGLLLLGLLLGGGLGGLL",
+ "ts214": [
+  "LGGGLGGL",
+  "GGGGLGLG",
+  "GGGLLGGG",
+  "GGGLLGLG"
+ ],
+ "ts217": [
+  "GLGLLLGLGLG",
+  "GLGLLLGLGLG",
+  "GLGLLLGLGLG",
+  "GLGLLLGLGLG"
+ ],
+ "verse7": [
+  "GLGLLGGL",
+  "LGGGLGLG",
+  "GLGLLGGL",
+  "GGGGLGLG"
+ ],
+ "vidvan": "GGGLLGLGLLLGGGLGGLG"
+}

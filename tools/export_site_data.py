@@ -46,6 +46,9 @@ env = dict(os.environ, PATH=str(pathlib.Path.home() / ".elan/bin") + os.pathsep 
 out = subprocess.run(["lake", "env", "lean", "tools/ExportLibrary.lean"], cwd=ROOT, env=env,
                      capture_output=True, text=True, check=True).stdout
 library = json.loads(out)
+scansion = subprocess.run(["lake", "env", "lean", "tools/ExportScansion.lean"], cwd=ROOT, env=env,
+                          capture_output=True, text=True, check=True).stdout
+(OUT / "scansion.json").write_text(json.dumps(json.loads(scansion), ensure_ascii=False, indent=1))
 (OUT / "library.json").write_text(json.dumps(library, ensure_ascii=False, indent=1))
 
 lean_files = sorted((ROOT / "Yukti").rglob("*.lean"))

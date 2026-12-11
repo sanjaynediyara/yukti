@@ -274,6 +274,27 @@ def narayaniyamDevanagari : String := {lean_str(NARAYANIYAM_DEV)}
 /-- The same words in Malayalam script. -/
 def narayaniyamMalayalam : String := {lean_str(modern_malayalam(to_malayalam(nfc(NARAYANIYAM_DEV))))}
 
+/-- The seventh verse of the sine table, in its four quarter-lines (no numbers). -/
+def sineVerse7Padas : List String :=
+  {lean_list(["tatparādikalāntāstu", "mahājyā mādhavoditāḥ", "svasvapūrvaviśuddhe tu", "śiṣṭāstatkhaṇḍamaurvikāḥ"])}
+
+/-- *Tantrasaṅgraha* 2.14 (Nīlakaṇṭha's rule for large sines), four quarter-lines, as quoted by
+Krishnachandran, arXiv:2411.08296, §7.1. -/
+def ts214Padas : List String :=
+  {lean_list(["jyayorāsannayorbheda", "bhaktastatkoṭiyogataḥ", "chedastena hṛtādvighnā", "trijyā taddhanurantaram"])}
+
+/-- *Tantrasaṅgraha* 2.17 (Somayājī's small-arc rule), four quarter-lines, as quoted by
+Krishnachandran, arXiv:2411.08296, §4.1. -/
+def ts217Padas : List String :=
+  {lean_list(["śiṣṭacāpaghanaṣaṣṭhabhāgato", "vistarārdhakṛtibhaktavarjitam", "śiṣṭacāpamiha śiñjinī bhavet", "spaṣṭatā bhavati cālpatāvaśāt"])}
+
+/-- The first quarter-line of the sine-coefficient verse, as the words are given. -/
+def vidvanPada : String := "vidvān tunnabalaḥ kavīśanicayaḥ sarvārthaśīlasthiraḥ"
+
+/-- The first quarter-line of the cosine-coefficient verse, exactly as the words are given
+(Wikipedia, *Madhava series*). -/
+def stenaPada : String := "stena strīpiśuna sugandhinaganud bhadrāṅgabhavyāsana"
+
 /-- The *Laghuvivṛti*'s lookup table for small arcs (Śaṅkara Vāriyar, on *Tantrasaṅgraha* 2), as
 quoted in V. N. Krishnachandran, arXiv:2411.08296, §6.2: six lines of kaṭapayādi. -/
 def arcsinVerse : List String :=

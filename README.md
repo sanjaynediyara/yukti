@@ -140,6 +140,25 @@ nearest thirds each would miss by one ([`Coefficients.lean`](Yukti/Madhava/Coeff
 That the adjustment was deliberate is our reading; the arithmetic is proved. The sine rule is
 within three thirds of the true sine across the whole quadrant (`sineRule_accurate`).
 
+### The metre checks the transcription; corrections are proposed, never applied
+
+Sanskrit verse has strict patterns of heavy and light syllables, so a miscopied syllable often
+breaks the metre. Lean scans every verse ([`Prosody.lean`](Yukti/Script/Prosody.lean),
+[`Chandas.lean`](Yukti/Chandas.lean)): all 24 quarter-lines of Mādhava's sine table are
+*anuṣṭubh* (21 regular, two *ma-vipulā* and one *ra-vipulā*, each with its word break where the
+variant needs it), his π verse is *drutavilambita*, *Tantrasaṅgraha* 2.17 is *rathoddhatā*. The
+metre also catches two slips in our sources: the cosine-coefficient quarter as Wikipedia gives it
+fails at exactly one syllable, fixed by restoring a dropped visarga that carries no digit; and the
+last half-line of the arcsine verse has 31 morae where *gīti* needs 30.
+
+We never change a verse. Where a value is off, Lean finds the smallest change that would fix it
+and proves no smaller one exists ([`Emend.lean`](Yukti/Verses/Emend.lean)), shown beside the text
+as a proposal. Sometimes that is evidence about where the mistake came from: no single word of
+Mādhava's π verse can be changed to give the right circumference, so the error is in the number he
+computed, not in the copying; R sin 15° could only be "fixed" by turning *madhyamaṁ* into a
+non-word. And sometimes the "fix" is wrong: the coefficient 44‴ would be "corrected" to 45‴ by one
+syllable, but that would break Mādhava's sine rule at 90°.
+
 ### Twenty-one terms is not quite eleven decimals
 
 It is often said that Mādhava's `√12` series, `π = √12 (1 − 1/(3·3) + 1/(5·3²) − ⋯)`, gives

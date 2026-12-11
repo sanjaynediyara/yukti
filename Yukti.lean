@@ -21,3 +21,6 @@ import Yukti.Yuktibhasa.Sine
 import Yukti.Madhava.Sthaulya
 import Yukti.Tantrasangraha.Arcsin
 import Yukti.Verses.Lines
+import Yukti.Script.Prosody
+import Yukti.Chandas
+import Yukti.Verses.Emend
