@@ -204,16 +204,16 @@ theorem arcsin_line_23 : ofMalayalam "ധൂപോഽഗ്നീനാംബു
 theorem arcsin_line_24 : ofMalayalam "തിലവനഗഃ" = some 30436 := by
   decide +kernel
 
-/-- Word 1 of the sine-coefficient verse, *vidvān*, reads `44`. -/
-theorem vidvan_word_1 : ofMalayalam "വിദ്വാൻ" = some 44 := by
+/-- Word 1 of the sine-coefficient verse, *vidvāṃs*, reads `44`. -/
+theorem vidvan_word_1 : ofMalayalam "വിദ്വാംസ്" = some 44 := by
   decide +kernel
 
-/-- Word 2 of the sine-coefficient verse, *tunnabala*, reads `3306`. -/
-theorem vidvan_word_2 : ofMalayalam "തുന്നബല" = some 3306 := by
+/-- Word 2 of the sine-coefficient verse, *tunnabalaḥ*, reads `3306`. -/
+theorem vidvan_word_2 : ofMalayalam "തുന്നബലഃ" = some 3306 := by
   decide +kernel
 
-/-- Word 3 of the sine-coefficient verse, *kavīśanicaya*, reads `160541`. -/
-theorem vidvan_word_3 : ofMalayalam "കവീശനിചയ" = some 160541 := by
+/-- Word 3 of the sine-coefficient verse, *kavīśanicayaḥ*, reads `160541`. -/
+theorem vidvan_word_3 : ofMalayalam "കവീശനിചയഃ" = some 160541 := by
   decide +kernel
 
 /-- Word 4 of the sine-coefficient verse, *sarvārthaśīlasthiro*, reads `2735747`. -/
@@ -224,28 +224,28 @@ theorem vidvan_word_4 : ofMalayalam "സർവാർഥശീലസ്ഥിര�
 theorem vidvan_word_5 : ofMalayalam "നിർവിദ്ധാംഗനരേന്ദ്രരുങ്" = some 22203940 := by
   decide +kernel
 
-/-- Word 1 of the cosine-coefficient verse, *stena*, reads `6`. -/
-theorem stena_word_1 : ofMalayalam "സ്തേന" = some 6 := by
+/-- Word 1 of the cosine-coefficient verse, *stenaḥ*, reads `6`. -/
+theorem stena_word_1 : ofMalayalam "സ്തേനഃ" = some 6 := by
   decide +kernel
 
-/-- Word 2 of the cosine-coefficient verse, *strīpiśuna*, reads `512`. -/
-theorem stena_word_2 : ofMalayalam "സ്ത്രീപിശുന" = some 512 := by
+/-- Word 2 of the cosine-coefficient verse, *strīpiśunaḥ*, reads `512`. -/
+theorem stena_word_2 : ofMalayalam "സ്ത്രീപിശുനഃ" = some 512 := by
   decide +kernel
 
 /-- Word 3 of the cosine-coefficient verse, *sugandhinaganud*, reads `30937`. -/
 theorem stena_word_3 : ofMalayalam "സുഗന്ധിനഗനുദ്" = some 30937 := by
   decide +kernel
 
-/-- Word 4 of the cosine-coefficient verse, *bhadrāṅgabhavyāsana*, reads `714324`. -/
-theorem stena_word_4 : ofMalayalam "ഭദ്രാംഗഭവ്യാസന" = some 714324 := by
+/-- Word 4 of the cosine-coefficient verse, *bhadrāṅgabhavyāsano*, reads `714324`. -/
+theorem stena_word_4 : ofMalayalam "ഭദ്രാംഗഭവ്യാസനോ" = some 714324 := by
   decide +kernel
 
-/-- Word 5 of the cosine-coefficient verse, *mīnāṅgonarasiṃha*, reads `8720305`. -/
-theorem stena_word_5 : ofMalayalam "മീനാംഗോനരസിംഹ" = some 8720305 := by
+/-- Word 5 of the cosine-coefficient verse, *mīnāṅgo narasiṃha*, reads `8720305`. -/
+theorem stena_word_5 : ofMalayalam "മീനാംഗോ നരസിംഹ" = some 8720305 := by
   decide +kernel
 
-/-- Word 6 of the cosine-coefficient verse, *unadhanakṛdbhureva*, reads `42410900`. -/
-theorem stena_word_6 : ofMalayalam "ഉനധനകൃദ്ഭുരേവ" = some 42410900 := by
+/-- Word 6 of the cosine-coefficient verse, *ūnadhanakṛdbhūreva*, reads `42410900`. -/
+theorem stena_word_6 : ofMalayalam "ഊനധനകൃദ്ഭൂരേവ" = some 42410900 := by
   decide +kernel
 
 /-- Śaṅkaravarman's line, *bhadrāmbudhisiddhajanmagaṇitaśraddhā sma yad bhūpagīḥ*, reads `314159265358979324`. -/

@@ -19,20 +19,21 @@ Arcs and sines are in arcminutes on Mādhava's circle of radius `R = 10800/π` (
   `k = 1, …, 24`, the sine of the arc that exceeds its sine by `k` seconds, in six lines of
   kaṭapayādi (*lavaṇaṃ nindyaṃ kapilā gopī …*).
   - Read by machine (`table_verse_iast`, `table_verse_malayalam`), the verse gives 24 values; at
-    `k = 7, 18, 23` they are one second higher than Krishnachandran's printed table, and each of
-    those three words begins with *dh*, which kaṭapayādi counts as 9 (`printed_differs`,
-    `dh_words`). The paper gives its table as in Ramasubramanian and Sriram's edition of the
-    *Tantrasaṅgraha* (2011, pp. 94–95), which we have not seen; where the lower values first
-    appear is therefore open. The machine reading is ours, and so is the division of the end of
-    the verse into its last two entries (`word_division`).
+    `k = 7, 18, 23` they are one second higher than the printed table, and each of those three
+    words begins with *dh*, which kaṭapayādi counts as 9 (`printed_differs`, `dh_words`). The
+    printed table is Ramasubramanian and Sriram's (*Tantrasaṅgraha*, 2011, Table 2.2, p. 94, "as
+    given in Laghu-vivṛti"), reproduced as Table 1 of Krishnachandran's paper. Whether the lower
+    values go back further, to a manuscript or an earlier edition, we cannot say. The machine
+    reading is ours, and so is the division of the end of the verse into its last two entries
+    (`word_division`).
   - Checked against the exact relation "arc − sine = `k` seconds", 21 of the 24 verse values are
     the exact sine to the nearest second (`table_nearest`); the other three are low by between half
     a second and 1.2″ (`table_low`). At `k = 7` and `18` the verse value is the nearest and the
-    printed one is not (`printed_low`). This makes precise Krishnachandran's remark that the table
-    is "remarkably accurate": it is accurate to the second for the exact relation, much better than
-    the cubic rule `m = (kR²/10)^{1/3}` he gives as its rationale, which is off by more than 20″ at
-    `k = 24` (`cubic_rule_off`). The cubic rule is a rationale for the table, not necessarily how
-    it was computed.
+    printed one is not (`printed_low`). This makes precise the editors' remark that the table is
+    remarkably accurate. The cube-root rule offered as its rationale, `(kR²/10)^{1/3}`, gives the
+    *arc* to within 3″ (`cubic_is_arc`), as the 2011 edition computes it; read as giving the sine,
+    as Krishnachandran writes it, it is over 20″ off at `k = 24` (`cubic_rule_off`). The rule is a
+    rationale for the table, not necessarily how it was computed.
 * **Somayājī's small-arc rule** (*Tantrasaṅgraha* 2.17; §4). `jyā s ≈ s − s³/(6R²)`, with error at
   most `s⁵/(120R⁴)` (`small_arc_rule`), so the arc of a small sine `m` is about `m + m³/(6R²)`:
   on the unit circle `arcsin x = x + x³/6` within `x⁵/9` for `0 ≤ x ≤ ½` (`inverse_small_arc`).
@@ -85,8 +86,8 @@ theorem rows_are_verse :
   decide +kernel
 
 /-- **Three entries differ from the printed table.** The machine reading differs from the table
-printed in Krishnachandran's paper (given there as in Ramasubramanian and Sriram's 2011 edition)
-at exactly three places, `k = 7, 18, 23`, and there the verse is one second higher. -/
+printed in Ramasubramanian and Sriram's edition (2011, Table 2.2) and reproduced in Krishnachandran's
+paper at exactly three places, `k = 7, 18, 23`, and there the verse is one second higher. -/
 theorem printed_differs :
     (List.range 24).filter (fun i => verseValues.getD i 0 != arcsinPrinted.getD i 0) =
         [6, 17, 22] ∧
@@ -572,7 +573,7 @@ theorem table_low (i : ℕ) (hi : i ∈ [19, 20, 22])
   have sc := lt_of_hLowQ (by linarith) c1'.le c3' hs1 hs
   constructor <;> linarith
 
-/-- The comparisons for Krishnachandran's printed values at `k = 7, 18`. -/
+/-- The comparisons for the printed values at `k = 7, 18`. -/
 theorem printed_checks : ∀ i ∈ [6, 17],
     0 < mins (arcsinPrinted.getD i 0) + ((i + 1 : ℕ) : ℚ) / 60 + 1 / 120 ∧
       mins (arcsinPrinted.getD i 0) + ((i + 1 : ℕ) : ℚ) / 60 + 1 / 120 < 6000 ∧
@@ -601,10 +602,12 @@ theorem cubic_check :
     (mins 30436 + 1 / 120 + 1 / 3) ^ 3 < 24 * 10800 ^ 2 / (10 * piHi ^ 2) := by
   decide +kernel
 
-/-- **The cubic rationale is 20″ out.** Krishnachandran explains the table by the cubic rule
-`m = (kR²/10)^{1/3}`, from `arc − sine ≈ arc³/(6R²)`. At `k = 24` that value is more than `20″`
-above the exact sine (which the verse gives to the second): the table is far better than the
-rule offered for it. -/
+/-- **The cube-root rule, read as giving the sine.** Krishnachandran (arXiv:2411.08296, eqs. 13
+and 16) writes the rationale of the table as `s − m ≈ m³/(6R²)`, with the sine `m` cubed, so that
+`m = (kR²/10)^{1/3}`. Read that way, at `k = 24` the cube root is more than `20″` above the exact
+sine. But see `cubic_is_arc`: the same cube root is within `3″` of the exact *arc*, which is how
+the rule works with the arc cubed (`s − m ≈ s³/(6R²)`), and how Ramasubramanian and Sriram (2011,
+Table 2.2) and Krishnachandran's own check at `k = 24` in fact use it. -/
 theorem cubic_rule_off {mc s : ℝ} (hmc : 0 ≤ mc) (hcube : mc ^ 3 = 24 * R ^ 2 / 10)
     (hs0 : 0 ≤ s) (hs1 : s ≤ 6000) (hs : h s = 24 / 60) : (s - 24 / 60) + 1 / 3 < mc := by
   have hn := table_nearest 23 (by decide) hs0 hs1 (by rw [hs]; norm_num)
@@ -636,6 +639,49 @@ theorem cubic_rule_off {mc s : ℝ} (hmc : 0 ≤ mc) (hcube : mc ^ 3 = 24 * R ^ 
   linarith
 
 /-! ## 6. The Yuktibhāṣā's circumference, an example -/
+
+
+/-- **The cube root is the arc, to within 3″.** Under the same hypotheses as `cubic_rule_off`, the
+cube root `(24R²/10)^{1/3}` lies between `s − 3″` and the exact arc `s` (it is `304′58.03″`; the arc
+is `305′00.43″`). So with the arc cubed the rule gives the arc about `2.4″` short, and the sine, arc
+minus `24″`, `2.4″` low; the verse's sine is within half a second (`table_nearest`). (Proof
+contributed by a reviewer of this library.) -/
+theorem cubic_is_arc {mc s : ℝ} (hmc : 0 ≤ mc) (hcube : mc ^ 3 = 24 * R ^ 2 / 10)
+    (hs0 : 0 ≤ s) (hs1 : s ≤ 6000) (hs : h s = 24 / 60) : s - 3 / 60 < mc ∧ mc < s := by
+  have hn := table_nearest 23 (by decide) hs0 hs1 (by rw [hs]; norm_num)
+  have hv : verseValues.getD 23 0 = 30436 := by decide
+  rw [hv] at hn
+  have hm : (mins 30436 : ℝ) = 304 + 36 / 60 := by simp only [mins]; push_cast; norm_num
+  rw [hm] at hn
+  obtain ⟨hn1, hn2⟩ := abs_lt.mp hn
+  have hpi0 := Real.pi_pos
+  have hpilo := Real.pi_gt_d6
+  have hpihi := Real.pi_lt_d6
+  have hR2 : R ^ 2 * π ^ 2 = 10800 ^ 2 := by unfold R; field_simp
+  have hmp : mc ^ 3 * π ^ 2 = 279936000 := by
+    rw [hcube]
+    have : 24 * R ^ 2 / 10 * π ^ 2 = 24 * (R ^ 2 * π ^ 2) / 10 := by ring
+    rw [this, hR2]; norm_num
+  have p2lo : (3.141592 : ℝ) ^ 2 < π ^ 2 := pow_lt_pow_left₀ hpilo (by norm_num) (by norm_num)
+  have p2hi : π ^ 2 < (3.141593 : ℝ) ^ 2 := pow_lt_pow_left₀ hpihi hpi0.le (by norm_num)
+  have hmc3 : 0 ≤ mc ^ 3 := pow_nonneg hmc 3
+  constructor
+  · -- s - 3/60 < mc
+    by_contra hcon; rw [not_lt] at hcon
+    have hb : mc ≤ 305 + 1 / 120 - 3 / 60 := by linarith
+    have h3 := pow_le_pow_left₀ hmc hb 3
+    have : mc ^ 3 * π ^ 2 ≤ (305 + 1 / 120 - 3 / 60 : ℝ) ^ 3 * (3.141593 : ℝ) ^ 2 := by
+      apply mul_le_mul h3 p2hi.le (by positivity) (by positivity)
+    rw [hmp] at this
+    norm_num at this
+  · -- mc < s
+    by_contra hcon; rw [not_lt] at hcon
+    have ha : (305 - 1 / 120 : ℝ) ≤ mc := by linarith
+    have h3 := pow_le_pow_left₀ (by norm_num) ha 3
+    have : (305 - 1 / 120 : ℝ) ^ 3 * (3.141592 : ℝ) ^ 2 ≤ mc ^ 3 * π ^ 2 := by
+      apply mul_le_mul h3 p2lo.le (by positivity) hmc3
+    rw [hmp] at this
+    norm_num at this
 
 /-- **Tampurān's example** (Krishnachandran §8.2). For a diameter of `1400′` the true
 circumference `1400π` is `4398′13″47‴` to the nearest third; the hand computation he reports gives

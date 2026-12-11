@@ -13,16 +13,21 @@ names.
 
 Mēlpattūr Nārāyaṇa Bhaṭṭatiri ends his *Nārāyaṇīyam*, sung at Guruvāyūr, with
 *āyurārogyasaukhyam*: "long life, health and happiness". Read as a number it is
-1 712 210, the day count on which he finished. With the usual epoch (the Kali age beginning at
-Julian Day 588 465.5, midnight of 17–18 February 3102 BCE), day 1 712 210 is 28 November 1586
-(Julian calendar), 8 December 1586 (Gregorian); `kaliToJulian` below does the arithmetic. Which
-day a tradition counts as day 0 moves this by one.
+1 712 210, the day count on which he finished. The count runs from the start of the Kali age,
+Friday 18 February 3102 BCE (Julian Day 588 466); what the number alone does not say is whether
+that first day is day 0 or day 1. Counted from day 0 it is Monday 28 November 1586 (Julian
+calendar); counted from day 1, Sunday 27 November 1586 (`narayaniyam_weekdays`). Kerala tradition
+keeps the completion on 28 Vṛścikam 762 of the Malayalam era, and C. Krishnan Namboodiri, deriving
+that date from the same count, calls the day a Sunday; C. M. Whish wrote 27 November on his
+manuscript. Both point to the day-1 count, but we have not made an independent conversion of
+28 Vṛścikam 762.
 
 ## *Melakarta* names
 
 Govindācārya's names for the 72 *melakarta* rāgas were chosen so that the first two syllables,
 read right to left, give the rāga's number. Most follow Śaṅkaravarman's rule, but not all: some
-take the *first* consonant of a conjunct, and one (*Siṃhendramadhyamam*, 57) follows neither.
+take the *first* consonant of a conjunct, and *Siṃhendramadhyamam* (57) needs its anusvāra
+sounded as `m` (*simha*) before the first-consonant rule gives its number.
 -/
 
 namespace Yukti.Verses
@@ -56,15 +61,25 @@ def kaliToJulian (d : Nat) : Int × Nat × Nat := jdnToJulian (kaliToJDN d)
 /-- Kali day 0 is 18 February 3102 BCE (astronomical year −3101), Julian calendar. -/
 theorem kali_epoch : kaliToJulian 0 = (-3101, 2, 18) := by decide
 
-/-- The *Nārāyaṇīyam*'s day count falls on 28 November 1586, Julian calendar. -/
+/-- Counted from day 0, the *Nārāyaṇīyam*'s day count falls on 28 November 1586, Julian
+calendar. -/
 theorem narayaniyam_date : kaliToJulian 1712210 = (1586, 11, 28) := by decide
 
-/-- **Whish's date, one day earlier.** On the cover board of his palm-leaf copy of the
-*Nārāyaṇīyam* (Royal Asiatic Society, Whish 140), C. M. Whish wrote, before 1833, that the
-completion of the work "is dated 27th November 1586 O.S." (Old Style: the Julian calendar). That
-is the same day count, 1 712 210, read with the first day of the Kali age counted as day 1 rather
-than day 0. -/
+/-- **Counted from day 1, the 27th.** If the first day of the Kali age is day 1, the count falls
+one day earlier, on 27 November 1586: the date C. M. Whish wrote, before 1833, on the cover board
+of his palm-leaf copy of the *Nārāyaṇīyam* (Royal Asiatic Society, Whish 140), "is dated 27th
+November 1586 O.S.". How Whish computed it is not recorded; this shows only what the day-1 count
+gives. -/
 theorem whish_date : kaliToJulian (1712210 - 1) = (1586, 11, 27) := by decide
+
+/-- The day of the week of a Julian Day number, `0` for Sunday. -/
+def weekday (jdn : Nat) : Nat := (jdn + 1) % 7
+
+/-- **The weekdays.** The Kali age began on a Friday. Counted from day 0, the *Nārāyaṇīyam*'s day
+falls on a Monday; counted from day 1, on a Sunday, the weekday Namboodiri gives for it. -/
+theorem narayaniyam_weekdays :
+    weekday (kaliToJDN 0) = 5 ∧ weekday (kaliToJDN 1712210) = 1 ∧
+      weekday (kaliToJDN (1712210 - 1)) = 0 := by decide
 
 /-- The *melakarta* number of a name: the first two syllables, read right to left. -/
 def melakarta (rule : Rule) (name : String) : Option Nat :=
@@ -91,11 +106,14 @@ theorem melakarta_first_consonant :
     melakarta .last "sūryakāntam" = some 17 := by
   decide +kernel
 
-/-- *Siṃhendramadhyamam* is the 57th *melakarta*, but its first two syllables read 87 by
-either rule (`si` 7, `he` 8): the name does not encode its number. -/
+/-- *Siṃhendramadhyamam* is the 57th *melakarta*. Read with the anusvāra dropped, as this
+library's readers do, its first two syllables give 87 by either rule (`si` 7, `he` 8). Sounded as
+it is in the South, *simha* (Malayalam സിംഹ), the second syllable is the conjunct `mha`, and the
+first-consonant rule gives 57 (`sa` 7, `ma` 5): the usual explanation of the name. -/
 theorem simhendramadhyamam :
     melakarta .last "siṃhendramadhyamam" = some 87 ∧
-      melakarta .first "siṃhendramadhyamam" = some 87 := by
+      melakarta .first "siṃhendramadhyamam" = some 87 ∧
+      melakarta .first "simhendramadhyamam" = some 57 := by
   decide +kernel
 
 end Yukti.Verses

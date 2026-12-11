@@ -8,7 +8,7 @@ import Yukti.Madhava.Coefficients
 # Emendations: what the smallest correction would be
 
 When a verse gives a number that is not the true value, it is tempting to "correct" the verse.
-This file never does. The source text stays exactly as transmitted; what is stated here is what
+This file never does. The source text stays exactly as our source gives it; what is stated here is what
 the **smallest** change would have to be, so that a reader can judge how the discrepancy arose.
 
 * If a single syllable, swapped for another without disturbing the metre, would give the right
@@ -169,12 +169,13 @@ theorem madhava_no_single_word (i : Nat) (hi : i < 11) (w : String) :
 
 /-! ## The coefficient *vidvān*: an emendation that must not be made -/
 
-/-- **An emendation that would be wrong.** The smallest sine coefficient, *vidvān*, reads 44‴;
-the nearest value is 45‴, and a single syllable would give it (*vi*, worth 4, to a consonant
-worth 5, as in *midvān*). But with 45 Mādhava's sine rule no longer returns the radius at 90°: it
-misses by a third, while with the verse's 44 it is exact. What looks like an error is the
-adjustment that makes the rule exact, which is why an emendation is shown beside a verse and
-never applied to it. -/
+/-- **An emendation that should not be made blindly.** The smallest sine coefficient, *vidvān*,
+reads 44‴; the nearest value is 45‴, and a single syllable would give it (*vi*, worth 4, to a
+consonant worth 5, as in *midvān*). But with 45 (and the other coefficients as in the verse)
+Mādhava's sine rule no longer returns the radius at 90°: it misses by a third, while with 44 it is
+exact. So the "error" may be deliberate; it may also be the tail of the series folded in
+(`Yukti.Madhava.tail_folded`), or an ordinary slip near a rounding point. Which, Lean cannot say;
+that is why an emendation is shown beside a verse and never applied to it. -/
 theorem vidvan_emendation_breaks_rule :
     ofIAST "vidvān" = some 44 ∧ digitsOfIAST .last "vidvān" = some [4, 4] ∧
       singleChanges [4, 4] 45 = [(0, 5)] ∧ ofIAST "midvān" = some 45 ∧

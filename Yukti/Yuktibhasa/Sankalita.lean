@@ -29,8 +29,11 @@ This file proves both, with explicit bounds that hold for every `n`, not only in
   `(n + r).choose (r + 1)`.
 * `tendsto_varaSankalita`: and `varaSankalita r n / nʳ⁺¹ → 1/(r+1)!`.
 
-The bounds are proved the way the *Yuktibhāṣā* thinks about them: by comparing each power
-`(i+1)ᵏ⁺¹ − iᵏ⁺¹` with `(k+1)` copies of a `k`-th power, and adding up (telescoping).
+The result is the text's; the proof is not. The bounds are proved here by a modern route: each
+difference `(i+1)ᵏ⁺¹ − iᵏ⁺¹` is compared with `(k+1)` copies of a `k`-th power, and the
+comparisons are added up (telescoping). The *Yuktibhāṣā* argues by recursion on the power instead:
+`n·S⁽ᵏ⁻¹⁾(n) − S⁽ᵏ⁾(n)` is the sum of the lower sums `S⁽ᵏ⁻¹⁾(1) + ⋯ + S⁽ᵏ⁻¹⁾(n−1)`, which is
+about `S⁽ᵏ⁾(n)/k`, so that `S⁽ᵏ⁾(n) ≈ nᵏ⁺¹/(k+1)`. That argument is not formalised here.
 -/
 
 namespace Yukti.Yuktibhasa

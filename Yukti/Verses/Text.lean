@@ -100,38 +100,38 @@ def sineRowsPrinted : List Nat :=
 numbers of Mādhava's rule for the sine, smallest first (Wikipedia, *Madhava series*;
 Yuktidīpikā on Tantrasaṅgraha 2.437–2.443). -/
 def sineCoeffWords : List String :=
-  ["vidvān",
-   "tunnabala",
-   "kavīśanicaya",
+  ["vidvāṃs",
+   "tunnabalaḥ",
+   "kavīśanicayaḥ",
    "sarvārthaśīlasthiro",
    "nirviddhāṅganarendraruṅ"]
 
 /-- The sine coefficient words in Malayalam script. -/
 def sineCoeffWordsMalayalam : List String :=
-  ["വിദ്വാൻ",
-   "തുന്നബല",
-   "കവീശനിചയ",
+  ["വിദ്വാംസ്",
+   "തുന്നബലഃ",
+   "കവീശനിചയഃ",
    "സർവാർഥശീലസ്ഥിരോ",
    "നിർവിദ്ധാംഗനരേന്ദ്രരുങ്"]
 
 /-- The cosine coefficient words in Malayalam script. -/
 def cosineCoeffWordsMalayalam : List String :=
-  ["സ്തേന",
-   "സ്ത്രീപിശുന",
+  ["സ്തേനഃ",
+   "സ്ത്രീപിശുനഃ",
    "സുഗന്ധിനഗനുദ്",
-   "ഭദ്രാംഗഭവ്യാസന",
-   "മീനാംഗോനരസിംഹ",
-   "ഉനധനകൃദ്ഭുരേവ"]
+   "ഭദ്രാംഗഭവ്യാസനോ",
+   "മീനാംഗോ നരസിംഹ",
+   "ഊനധനകൃദ്ഭൂരേവ"]
 
 /-- *stena strīpiśuna sugandhinaganud bhadrāṅgabhavyāsana mīnāṅgonarasiṃha unadhanakṛdbhureva*:
 the six numbers of the rule for the cosine, smallest first. -/
 def cosineCoeffWords : List String :=
-  ["stena",
-   "strīpiśuna",
+  ["stenaḥ",
+   "strīpiśunaḥ",
    "sugandhinaganud",
-   "bhadrāṅgabhavyāsana",
-   "mīnāṅgonarasiṃha",
-   "unadhanakṛdbhureva"]
+   "bhadrāṅgabhavyāsano",
+   "mīnāṅgo narasiṃha",
+   "ūnadhanakṛdbhūreva"]
 
 /-- Mādhava's value of the circumference, in word-numerals (*bhūtasaṅkhyā*), as quoted in
 Śaṅkara Vāriyar's *Kriyākramakarī*. -/
@@ -208,12 +208,13 @@ def ts217Padas : List String :=
    "śiṣṭacāpamiha śiñjinī bhavet",
    "spaṣṭatā bhavati cālpatāvaśāt"]
 
-/-- The first quarter-line of the sine-coefficient verse, as the words are given. -/
-def vidvanPada : String := "vidvān tunnabalaḥ kavīśanicayaḥ sarvārthaśīlasthiraḥ"
+/-- The first quarter-line of the sine-coefficient verse (*Yuktidīpikā* 2.437), as printed in
+K. V. Sarma's 1977 edition, p. 117. -/
+def vidvanPada : String := "vidvāṃs tunnabalaḥ kavīśanicayaḥ sarvārthaśīlasthiro"
 
-/-- The first quarter-line of the cosine-coefficient verse, exactly as the words are given
-(Wikipedia, *Madhava series*). -/
-def stenaPada : String := "stena strīpiśuna sugandhinaganud bhadrāṅgabhavyāsana"
+/-- The first quarter-line of the cosine-coefficient verse (*Yuktidīpikā* 2.438), as printed in
+K. V. Sarma's 1977 edition, p. 118. -/
+def stenaPada : String := "stenaḥ strīpiśunaḥ sugandhinaganud bhadrāṅgabhavyāsano"
 
 /-- The *Laghuvivṛti*'s lookup table for small arcs (Śaṅkara Vāriyar, on *Tantrasaṅgraha* 2), as
 quoted in V. N. Krishnachandran, arXiv:2411.08296, §6.2: six lines of kaṭapayādi. -/
@@ -280,7 +281,9 @@ def arcsinRowsMalayalam : List String :=
    "ധൂപോഽഗ്നീനാംബു",
    "തിലവനഗഃ"]
 
-/-- The values printed in Krishnachandran's Table 1, for comparison with the machine reading. -/
+/-- The values printed in K. Ramasubramanian and M. S. Sriram, *Tantrasaṅgraha of Nīlakaṇṭha
+Somayājī* (2011), Table 2.2, p. 94 ("as given in Laghu-vivṛti"), and reproduced as Table 1 of
+Krishnachandran, arXiv:2411.08296: for comparison with the machine reading of the verse. -/
 def arcsinPrinted : List Nat :=
   [10543, 13311, 15226, 16746, 18043, 19202, 20208, 21120, 21947, 22738, 23458, 24152, 24824, 25436, 26031, 26610, 27136, 27648, 28150, 28640, 29122, 29555, 30018, 30436]
 

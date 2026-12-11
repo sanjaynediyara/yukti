@@ -54,9 +54,12 @@ SINE_RAW = [2245022, 4484258, 6704016, 8894515, 11050139, 13153407, 15202835, 17
             19095435, 20924603, 22663950, 24305115, 25843806, 27272052, 28582255, 29771034,
             30831317, 31760350, 32551822, 33203630, 33714129, 34082011, 34302311, 34374448]
 
-# The coefficient verses (Wikipedia, "Madhava series"; Yuktidipika on Tantrasangraha 2.437-2.443).
-SINE_COEFF_WORDS = ["vidvān", "tunnabala", "kavīśanicaya", "sarvārthaśīlasthiro", "nirviddhāṅganarendraruṅ"]
-COS_COEFF_WORDS = ["stena", "strīpiśuna", "sugandhinaganud", "bhadrāṅgabhavyāsana", "mīnāṅgonarasiṃha", "unadhanakṛdbhureva"]
+# The coefficient verses: Yuktidipika 2.437-2.438, as printed in K. V. Sarma's edition of the
+# Tantrasangraha (1977), pp. 117-118 (read from the transcription at
+# https://sankara.net/katapayadi/transcriptions/ts-1977.html). Wikipedia ("Madhava series") and
+# Bag (1976) list the same words as bare stems, without case endings; the values agree.
+SINE_COEFF_WORDS = ["vidvāṃs", "tunnabalaḥ", "kavīśanicayaḥ", "sarvārthaśīlasthiro", "nirviddhāṅganarendraruṅ"]
+COS_COEFF_WORDS = ["stenaḥ", "strīpiśunaḥ", "sugandhinaganud", "bhadrāṅgabhavyāsano", "mīnāṅgo narasiṃha", "ūnadhanakṛdbhūreva"]
 
 
 # Other numbers in verse.
@@ -288,12 +291,13 @@ Krishnachandran, arXiv:2411.08296, §4.1. -/
 def ts217Padas : List String :=
   {lean_list(["śiṣṭacāpaghanaṣaṣṭhabhāgato", "vistarārdhakṛtibhaktavarjitam", "śiṣṭacāpamiha śiñjinī bhavet", "spaṣṭatā bhavati cālpatāvaśāt"])}
 
-/-- The first quarter-line of the sine-coefficient verse, as the words are given. -/
-def vidvanPada : String := "vidvān tunnabalaḥ kavīśanicayaḥ sarvārthaśīlasthiraḥ"
+/-- The first quarter-line of the sine-coefficient verse (*Yuktidīpikā* 2.437), as printed in
+K. V. Sarma's 1977 edition, p. 117. -/
+def vidvanPada : String := "vidvāṃs tunnabalaḥ kavīśanicayaḥ sarvārthaśīlasthiro"
 
-/-- The first quarter-line of the cosine-coefficient verse, exactly as the words are given
-(Wikipedia, *Madhava series*). -/
-def stenaPada : String := "stena strīpiśuna sugandhinaganud bhadrāṅgabhavyāsana"
+/-- The first quarter-line of the cosine-coefficient verse (*Yuktidīpikā* 2.438), as printed in
+K. V. Sarma's 1977 edition, p. 118. -/
+def stenaPada : String := "stenaḥ strīpiśunaḥ sugandhinaganud bhadrāṅgabhavyāsano"
 
 /-- The *Laghuvivṛti*'s lookup table for small arcs (Śaṅkara Vāriyar, on *Tantrasaṅgraha* 2), as
 quoted in V. N. Krishnachandran, arXiv:2411.08296, §6.2: six lines of kaṭapayādi. -/
@@ -309,7 +313,9 @@ def arcsinRows : List String :=
 def arcsinRowsMalayalam : List String :=
   {lean_list([iast_to_malayalam(x) for x in ARCSIN_ROWS])}
 
-/-- The values printed in Krishnachandran's Table 1, for comparison with the machine reading. -/
+/-- The values printed in K. Ramasubramanian and M. S. Sriram, *Tantrasaṅgraha of Nīlakaṇṭha
+Somayājī* (2011), Table 2.2, p. 94 ("as given in Laghu-vivṛti"), and reproduced as Table 1 of
+Krishnachandran, arXiv:2411.08296: for comparison with the machine reading of the verse. -/
 def arcsinPrinted : List Nat :=
   {ARCSIN_PRINTED}
 
@@ -351,7 +357,7 @@ lines += ["end Yukti.Verses.Lines", ""]
 pathlib.Path("Yukti/Verses/Lines.lean").write_text("\n".join(lines))
 
 disp = {
-  "units": {name: {"ml": ml, "dev": iast_to_devanagari(ia), "iast": nfc(ia), "value": v, "theorem": "Yukti.Verses.Lines." + name} for name, ml, ia, v, doc in units},
+  "units": {name: {"ml": ml, "dev": iast_to_devanagari(ia), "iast": nfc(ia), "value": str(v), "theorem": "Yukti.Verses.Lines." + name} for name, ml, ia, v, doc in units},
   "sineVerse7": {"ml": modern_malayalam(to_malayalam(nfc(SINE_VERSE7_DEV))), "dev": nfc(SINE_VERSE7_DEV), "iast": nfc(SINE_VERSE7_IAST)},
   "ts214": {"ml": iast_to_malayalam(TS_2_14), "dev": iast_to_devanagari(TS_2_14), "iast": nfc(TS_2_14)},
   "ts217": {"ml": iast_to_malayalam(TS_2_17), "dev": iast_to_devanagari(TS_2_17), "iast": nfc(TS_2_17)},

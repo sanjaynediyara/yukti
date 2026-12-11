@@ -138,31 +138,41 @@ theorem ts217_scans :
       [some true, some true, some true, some true] := by
   decide +kernel
 
-/-! ## *Śārdūlavikrīḍita*: a dropped ending found by the metre -/
+/-! ## *Śārdūlavikrīḍita*: the coefficient verses, and why a word list is not a verse -/
 
 /-- *Śārdūlavikrīḍita*: `GGG LLG LGL LLG GGL GGL G`. -/
 def sardula : List W := pat "GGGLLGLGLLLGGGLGGLG"
 
-/-- The cosine-coefficient quarter with the visarga of *strīpiśunaḥ* restored. -/
-def stenaRestored : String := "stena strīpiśunaḥ sugandhinaganud bhadrāṅgabhavyāsana"
-
-/-- **The sine-coefficient verse scans.** *vidvān tunnabalaḥ kavīśanicayaḥ sarvārthaśīlasthiraḥ*
-is a correct quarter of *śārdūlavikrīḍita*. -/
+/-- **The sine-coefficient verse scans.** *vidvāṃs tunnabalaḥ kavīśanicayaḥ sarvārthaśīlasthiro*,
+as printed in K. V. Sarma's edition, is a correct quarter of *śārdūlavikrīḍita*. -/
 theorem vidvan_scans : (scan vidvanPada).map (fun sc => matchesAnceps sardula sc.weights) =
     some true := by
   decide +kernel
 
-/-- **The metre finds a dropped ending.** The cosine-coefficient quarter as Wikipedia gives it
-(*stena strīpiśuna sugandhinaganud bhadrāṅgabhavyāsana*) fails *śārdūlavikrīḍita* at exactly one
-place, the 6th syllable (*-na* of *strīpiśuna*, light where the metre needs heavy). Restoring the
-visarga, *strīpiśunaḥ*, a normal case ending that the word-split dropped, makes it scan; and the
-visarga carries no digit, so the numbers are unchanged. The source very likely lost the ending;
-the verse itself is sound. -/
-theorem stena_dropped_ending :
-    (scan stenaPada).map (fun sc => mismatches sardula sc.weights) = some [5] ∧
-      (scan stenaRestored).map (fun sc => matchesAnceps sardula sc.weights) = some true ∧
-      Katapayadi.digitsOfIAST .last stenaRestored =
-        Katapayadi.digitsOfIAST .last stenaPada := by
+/-- **The cosine-coefficient verse scans.** *stenaḥ strīpiśunaḥ sugandhinaganud
+bhadrāṅgabhavyāsano*, as printed in K. V. Sarma's edition, is a correct quarter of
+*śārdūlavikrīḍita*. -/
+theorem stena_scans : (scan stenaPada).map (fun sc => matchesAnceps sardula sc.weights) =
+    some true := by
+  decide +kernel
+
+/-- The sine code words as Wikipedia (*Madhava series*) and Bag (1976) list them: bare stems,
+without case endings. -/
+def sineStems : String := "vidvān tunnabala kavīśanicaya sarvārthaśīlasthiro"
+
+/-- The cosine code words as Wikipedia and Bag list them. -/
+def cosineStems : String := "stena strīpiśuna sugandhinaganud bhadrāṅgabhavyāsana"
+
+/-- **A list of code words is not a verse.** Joined as listed, the bare stems miss the metre: the
+sine words at the 6th and 12th syllables, the cosine words at the 6th, each time where a case
+ending (a visarga) makes the syllable heavy in the printed verse. The endings carry no digit, so
+the numbers are the same either way. (An earlier version of this library compared the edited sine
+quarter with the cosine stems, and wrongly reported a "dropped ending" in the source.) -/
+theorem stems_are_not_verse :
+    (scan sineStems).map (fun sc => mismatches sardula sc.weights) = some [5, 11] ∧
+      (scan cosineStems).map (fun sc => mismatches sardula sc.weights) = some [5] ∧
+      Katapayadi.digitsOfIAST .last sineStems = Katapayadi.digitsOfIAST .last vidvanPada ∧
+      Katapayadi.digitsOfIAST .last cosineStems = Katapayadi.digitsOfIAST .last stenaPada := by
   decide +kernel
 
 /-! ## *Gīti*: one mora too many -/

@@ -30,8 +30,11 @@ open Yukti.Madhava Yukti.Yuktibhasa Yukti.Verses Yukti.PiVerses Yukti.Katapayadi
 
 /-! ## 1. Jyeṣṭhadeva's proof of the series for π/4 holds -/
 
-/-- Following the *Yuktibhāṣā* (c. 1530) step by step (dividing the side of the square,
-the hypotenuses, the small arcs, the sums of powers), `1 − 1/3 + 1/5 − ⋯` tends to `π/4`.
+/-- Following the outline of the *Yuktibhāṣā*'s argument (c. 1530): dividing the side of the
+square, the hypotenuses, the small arcs, the sums of powers, `1 − 1/3 + 1/5 − ⋯` tends to `π/4`.
+Two steps are proved by modern routes rather than the text's: the small arcs by the sine
+subtraction formula (the text uses similar triangles), the sums of powers by telescoping (the text
+builds each sum from the one below).
 Proved without Mathlib's own proof of this series (`tools/Depends.lean` checks that). The arc
 is taken as Mathlib's `arctan`, with `arctan x ≤ x` and `sin x ≤ x`, which Mathlib proves by
 calculus and Jyeṣṭhadeva by similar triangles. -/
@@ -55,7 +58,8 @@ theorem yuktibhasa_632 (n : ℕ) (hn : 1 ≤ n) :
       avgQuotSum n = (lowerSum n + upperSum n) / 2 :=
   ⟨(yb632_bracket n).1, (yb632_bracket n).2, (yb632_close hn).2, avgQuotSum_eq n⟩
 
-/-- The *saṅkalita* behind it: `(1ᵏ + 2ᵏ + ⋯ + nᵏ) / nᵏ⁺¹ → 1/(k+1)`. -/
+/-- The *saṅkalita* behind it: `(1ᵏ + 2ᵏ + ⋯ + nᵏ) / nᵏ⁺¹ → 1/(k+1)`. The result is the text's;
+the proof here is a modern telescoping bound, not the text's recursion on the power. -/
 theorem sankalita_limit (k : ℕ) :
     Tendsto (fun n : ℕ => sankalita k n / (n : ℝ) ^ (k + 1)) atTop (𝓝 (1 / ((k : ℝ) + 1))) :=
   tendsto_sankalita k
@@ -96,9 +100,11 @@ theorem third_correction (n : ℕ) (hn : 1 ≤ n) :
 /-- Fifty terms and the third correction pin π to within `1.35 × 10⁻¹²`. -/
 theorem fifty_terms_pi : |π - 4 * (S 50 + F3 50)| < 135 / 10 ^ 14 := fifty_terms
 
-/-- Forty terms and the third correction reproduce the circumference in Mādhava's verse,
-`2827433388233` for diameter `9 × 10¹¹`, when the final fraction is dropped (as
-V. N. Krishnachandran's table shows; arXiv:2405.11144). -/
+/-- Forty terms and the third correction, with the final fraction dropped, give the circumference
+in Mādhava's verse, `2827433388233` for diameter `9 × 10¹¹`. This is one cell of a search, not an
+explanation: as the number of terms grows the computed value passes through …233 (Krishnachandran,
+arXiv:2405.11144, Table 3, finds it at 38 to 46 terms depending on how fractions are handled), and
+he concludes the series does not account for Mādhava's number. -/
 theorem forty_terms_give_madhavas_number : ⌊circumference40⌋ = 2827433388233 :=
   forty_terms_floor
 
@@ -182,20 +188,23 @@ theorem lla_nine (d : Fin 10) :
       ofIASTWithLla d "gānēṣu viraḷā narāḥ" = some 20924603) ↔ (d : Nat) = 9 :=
   lla_is_nine d
 
-/-! ## 5. The two "wrong" coefficients -/
+/-! ## 5. Two coefficients below their nearest value, against the exact radius -/
 
 /-- The sine verse's last coefficient is `44‴`, but `R(π/2)¹¹/11!` is between `44½‴` and
 `45‴`… -/
 theorem vidvan_is_low : sineCoeffs.getD 4 0 = 44 ∧ 1 / 2 < coef 11 - 44 ∧ coef 11 - 44 < 1 :=
   vidvan_low
 
-/-- …and the cosine verse's `872′3″5‴` is likewise one third below `R(π/2)⁴/4!`. -/
+/-- …and the cosine verse's `872′3″5‴` is likewise below `R(π/2)⁴/4!` with the exact radius,
+though only just (`…05.514‴`); on Mādhava's own radius it is the nearest third
+(`c4_from_madhava_radius`). -/
 theorem cosine_four_is_low :
     cosineCoeffs.getD 1 0 = 3139385 ∧ 1 / 2 < coef 4 - 3139385 ∧ coef 4 - 3139385 < 1 :=
   cosine_four_low
 
-/-- Yet with exactly these coefficients the rules return `R` and `0` at 90°, while with the
-nearest thirds each would miss by one third. -/
+/-- With exactly the verse's coefficients the rules return `R` and `0` at 90°, while with the
+nearest thirds (exact radius) each misses by one third. Whether that is why the verse has them is
+a reading, not a theorem (see `Yukti.Madhava.tail_folded` for another explanation of `44‴`). -/
 theorem quadrant_exact :
     sineRule 5400 = (radius : ℚ) / 3600 ∧ cosineRule 5400 = 0 ∧
       sineRuleWith sineCoeffsNearest 5400 = (radius : ℚ) / 3600 - 1 / 3600 ∧
@@ -248,9 +257,10 @@ theorem paramesvara_foundations (Q : Paramesvara.CyclicQuad) :
 
 /-! ## 8. Arcsine in the *Tantrasaṅgraha* (Krishnachandran, arXiv:2411.08296) -/
 
-/-- Read by machine, the *Laghuvivṛti*'s lookup-table verse differs from Krishnachandran's
-printed table in exactly three entries (k = 7, 18, 23), each one second higher; all three words
-begin with *dh*, which kaṭapayādi counts as 9. -/
+/-- Read by machine, the *Laghuvivṛti*'s lookup-table verse encodes values one second higher than
+the table printed in Ramasubramanian and Sriram's edition (2011, Table 2.2) and reproduced by
+Krishnachandran, in exactly three entries (k = 7, 18, 23); all three words begin with *dh*, which
+kaṭapayādi counts as 9. -/
 theorem arcsin_table_three_readings :
     (List.range 24).filter (fun i => Arcsin.verseValues.getD i 0 != arcsinPrinted.getD i 0) =
         [6, 17, 22] ∧
@@ -287,16 +297,16 @@ theorem sine_table_meter :
       [9, 11, 23] :=
   Chandas.sine_table_variants
 
-/-- The cosine-coefficient quarter as the source gives it breaks *śārdūlavikrīḍita* at exactly
-one syllable; restoring a dropped visarga (*strīpiśunaḥ*) makes it scan, with the same digits. -/
-theorem cosine_verse_lost_ending :
-    (Prosody.scan stenaPada).map (fun sc => Chandas.mismatches Chandas.sardula sc.weights) =
-        some [5] ∧
-      (Prosody.scan Chandas.stenaRestored).map
-          (fun sc => Chandas.matchesAnceps Chandas.sardula sc.weights) = some true ∧
-      Katapayadi.digitsOfIAST .last Chandas.stenaRestored =
-        Katapayadi.digitsOfIAST .last stenaPada :=
-  Chandas.stena_dropped_ending
+/-- Both coefficient verses, as printed in K. V. Sarma's edition, are correct quarters of
+*śārdūlavikrīḍita*; the bare code words that Wikipedia lists are not verse and do not scan. -/
+theorem coefficient_verses_scan :
+    (Prosody.scan vidvanPada).map (fun sc => Chandas.matchesAnceps Chandas.sardula sc.weights) =
+        some true ∧
+      (Prosody.scan stenaPada).map (fun sc => Chandas.matchesAnceps Chandas.sardula sc.weights) =
+        some true ∧
+      (Prosody.scan Chandas.sineStems).map (fun sc => Chandas.mismatches Chandas.sardula sc.weights) =
+        some [5, 11] :=
+  ⟨Chandas.vidvan_scans, Chandas.stena_scans, Chandas.stems_are_not_verse.1⟩
 
 /-- R sin 15° could be made the nearest third by changing exactly one syllable, the first, to
 *ca*, *ta* or *ṣa*, and in no other single-syllable way. -/
@@ -322,7 +332,8 @@ theorem malayalam_spellings :
   malayalam_chillu_spellings
 
 /-- *āyurārogyasaukhyam*, the last words of the *Nārāyaṇīyam*, is Kali day 1 712 210:
-28 November 1586 in the Julian calendar. -/
+28 November 1586 in the Julian calendar counting the first Kali day as day 0 (27 November counting
+it as day 1, `Yukti.Verses.whish_date`). -/
 theorem narayaniyam :
     ofIAST narayaniyamIAST = some 1712210 ∧ kaliToJulian 1712210 = (1586, 11, 28) :=
   ⟨narayaniyam_day.1, narayaniyam_date⟩

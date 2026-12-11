@@ -25,7 +25,7 @@ rows.forEach((r) => {
   const key = `arcsin_line_${p2(r.k)}`;
   aWhat[key] = `${r.v}, the sine of the arc that exceeds it by ${r.k}″`;
   const e = (r.err >= 0 ? "+" : "−") + Math.abs(r.err).toFixed(2);
-  const printed = r.diff ? ` The printed table (Krishnachandran 2024, given there as in the 2011 edition) has ${r.pr}, one second less${Math.abs(r.perr) >= 0.5 ? ", which is not the nearest" : ""}.` : "";
+  const printed = r.diff ? ` The printed table (Ramasubramanian and Sriram 2011, reproduced by Krishnachandran 2024) has ${r.pr}, one second less${Math.abs(r.perr) >= 0.5 ? ", which is not the nearest" : ""}.` : "";
   aAcc[key] = Math.abs(r.err) < 0.5
     ? { text: `the exact value to the nearest second (verse − exact = ${e}″).${printed}`, thm: "table_nearest" }
     : { text: `${e}″ from the exact value: just over half a second, under 1.2″.${printed}`, thm: "table_low", red: true };
@@ -35,13 +35,13 @@ rows.forEach((r) => {
   <header class="band"><div class="wrap">
     <span class="kicker"><span class="ml">തന്ത്രസംഗ്രഹം · ലഘുവിവൃതി</span> · the arc from its sine</span>
     <h1>The verse and the printed table differ</h1>
-    <p class="lede">Given a sine (<Nm k="jya" />), find the arc: the problem behind the Moon's true position. V. N. Krishnachandran (2024) collects four ways the Kerala school did it, all in <Nm k="nilakantha" />'s <Nm k="tantrasangraha" /> and <Nm k="sankara" />'s commentaries. Lean checks each, and the machine reading of one verse disagrees with the modern printing of it.</p>
+    <p class="lede">Given a sine (<Nm k="jya" />), find the arc: the problem behind the Moon's true position. V. N. Krishnachandran (2024) collects four ways the Kerala school did it, all in <Nm k="nilakantha" />'s <Nm k="tantrasangraha" /> and <Nm k="sankara" />'s commentaries. Lean checks each, and the machine reading of one verse disagrees with the printed decoding of it.</p>
   </div></header>
   <section class="band" style="padding-top:0"><div class="wrap two">
     <div>
       <h2>The lookup table</h2>
-      <p>The <Nm k="laghuvivrti" /> gives, in two kaṭapayādi verses, the sines of the arcs that exceed their sine by 1, 2, …, 24 seconds. Read by machine, in IAST and Malayalam, the verse's words encode values that differ from the table printed in Krishnachandran's paper in exactly three entries, each <b>one second higher</b>. All three words begin with <i>dh</i> (<span class="ml">ധ</span>), which kaṭapayādi counts as 9; the printed values correspond to 8. The paper gives its table as in Ramasubramanian and Sriram's 2011 edition of the <i>Tantrasaṅgraha</i> (pp. 94–95). We have not seen that edition or a manuscript, so we cannot say where the lower values first appear.</p>
-      <p>At entries 7 and 18 the verse's value is the correctly rounded one and the printed value is not. At entry 23 the verse (300′ 19″) is closer than the printed 300′ 18″, but the nearest second is 300′ 20″. Against the exact relation (arc minus sine equals k seconds), 21 of the 24 verse values are the exact sine to the nearest second. And the table is far better than the cubic rule s − m = m³/(6r²) usually given to explain it, which is more than 20″ off at k = 24.</p>
+      <p>The <Nm k="laghuvivrti" /> gives, in two kaṭapayādi verses, the sines of the arcs that exceed their sine by 1, 2, …, 24 seconds. Read by machine, in IAST and Malayalam, the verse's words encode values that differ from the printed table in exactly three entries, each <b>one second higher</b>. The printed table is the one in Ramasubramanian and Sriram's edition and translation of the <i>Tantrasaṅgraha</i> (2011, Table 2.2, p. 94, "as given in Laghu-vivṛti"), which Krishnachandran's paper reproduces. All three words begin with <i>dh</i> (<span class="ml">ധ</span>), which kaṭapayādi counts as 9; the printed values correspond to 8. We have not seen a manuscript, so we cannot say whether the lower values go back further than 2011.</p>
+      <p>At entries 7 and 18 the verse's value is the correctly rounded one and the printed value is not. At entry 23 the verse (300′ 19″) is closer than the printed 300′ 18″, but the nearest second is 300′ 20″. Against the exact relation (arc minus sine equals k seconds), 21 of the 24 verse values are the exact sine to the nearest second. The cube-root rule offered to explain the table, (kR²/10)^⅓, gives the <i>arc</i> to within 3″ at k = 24, as the 2011 edition computes it; read as giving the sine instead, as the 2024 paper writes it, it is more than 20″ off. The verse's sines are within 1.2″ throughout.</p>
       <p><b>One editorial choice is ours.</b> The paper prints the last two entries as <i>dhūpo'gnīnā</i> | <i>mbutilavanagaḥ</i>. Read that way they give 19 and 304363, which cannot be sines of this table. We divide one syllable later, <i>dhūpo'gnīnāmbu</i> | <i>tilavanagaḥ</i>, which gives 300′ 19″ and 304′ 36″. Lean proves both readings.</p>
       <p class="mute" style="font-size:15px">The nearest-second theorems are stated for the exact arc, which they take as given.</p>
     </div>
@@ -74,6 +74,6 @@ rows.forEach((r) => {
     </div>
   </div></section>
   <section class="band"><div class="wrap">
-    <Theorems names={["arcsin_verse_meter", "arcsin_emendations", "ts214_scans", "ts217_scans", "table_verse_malayalam", "rows_are_verse", "printed_differs", "dh_words", "word_division", "table_nearest", "table_low", "printed_low", "cubic_rule_off", "variyar_example_one", "variyar_example_two", "variyar_coefficients", "a001764", "variyar_closed_form", "large_arc_identity", "large_arc_error", "large_arc_example", "large_arc_example_accurate", "small_arc_rule", "inverse_small_arc", "tampuran_example"]} />
+    <Theorems names={["arcsin_verse_meter", "arcsin_emendations", "ts214_scans", "ts217_scans", "table_verse_malayalam", "rows_are_verse", "printed_differs", "dh_words", "word_division", "cubic_is_arc", "table_nearest", "table_low", "printed_low", "cubic_rule_off", "variyar_example_one", "variyar_example_two", "variyar_coefficients", "a001764", "variyar_closed_form", "large_arc_identity", "large_arc_error", "large_arc_example", "large_arc_example_accurate", "small_arc_rule", "inverse_small_arc", "tampuran_example"]} />
   </div></section>
 </Base>

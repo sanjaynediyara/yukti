@@ -41,7 +41,7 @@ size of the error. For the three corrections the defects are exact rational func
 Each extra correction buys two more powers of `n`. With fifty terms and `F₃`, `π` is fixed to
 within `1.35 × 10⁻¹²` (`Yukti.Madhava.fifty_terms`).
 
-Finally, a reconstruction that needs no `π` at all: forty terms of the series with the third
+Finally, a computation that needs no `π` at all: forty terms of the series with the third
 correction, scaled to a circle of diameter `9 × 10¹¹` and with the final fraction dropped, give
 **exactly** Mādhava's circumference `2 827 433 388 233` (`Yukti.Madhava.forty_terms_floor`).
 This was observed by V. N. Krishnachandran (arXiv:2405.11144, 2024, Table 3); here it is
@@ -323,10 +323,13 @@ theorem SQ_cast (n : ℕ) : ((SQ n : ℚ) : ℝ) = S n := by
 theorem F3Q_cast (n : ℕ) : ((F3Q n : ℚ) : ℝ) = F3 n := by
   unfold F3Q F3; push_cast; rfl
 
-/-- **Forty terms reproduce Mādhava's number.** Forty terms of the series with the third
-correction, for a circle of diameter `9 × 10¹¹`, give `2 827 433 388 233.88…`; dropping the
-fraction gives exactly the circumference in Mādhava's verse, `2 827 433 388 233`.
-(Observed by V. N. Krishnachandran, arXiv:2405.11144, 2024, Table 3.) -/
+/-- **Forty terms, fraction dropped, give Mādhava's number.** Forty terms of the series with the
+third correction, for a circle of diameter `9 × 10¹¹`, give `2 827 433 388 233.88…`; dropping the
+fraction gives the circumference in Mādhava's verse, `2 827 433 388 233`. This is not evidence of
+how he computed it: as the number of terms grows the value passes through …233 on its way down,
+and some term count hits it under each way of handling fractions. The value appears in
+V. N. Krishnachandran, arXiv:2405.11144 (2024), Table 3, who concludes that the series does not
+explain Mādhava's number and that its origin remains open. -/
 theorem forty_terms_floor : ⌊circumference40⌋ = 2827433388233 := by
   rw [Int.floor_eq_iff]
   norm_num [circumference40, SQ, F3Q, Finset.sum_range_succ]

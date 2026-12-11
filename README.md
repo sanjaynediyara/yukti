@@ -17,23 +17,29 @@ against the true value, and proves Mādhava's series by Jyeṣṭhadeva's own ar
 
 | | |
 |---|---|
-| Lean | <!--n:lines-->6,458<!--/n--> lines in <!--n:files-->26<!--/n--> files; <!--n:theorems-->428<!--/n--> theorems and lemmas (including the restatements in `Findings.lean` and one theorem per verse line); 0 `sorry`; standard axioms only (<!--n:audited-->654<!--/n--> checked) |
+| Lean | <!--n:lines-->6,630<!--/n--> lines in <!--n:files-->26<!--/n--> files; <!--n:theorems-->434<!--/n--> theorems and lemmas (including the restatements in `Findings.lean` and one theorem per verse line); 0 `sorry`; standard axioms only (<!--n:audited-->660<!--/n--> checked) |
 | Verses read by machine | Mādhava's sine table (24 lines × 3 scripts), 11 coefficient words, the *Laghuvivṛti*'s arcsine table (24 entries), 3 values of π, 1 chronogram, 14 rāga names |
-| Second engine | the website's JavaScript decoder agrees with Lean on <!--n:readings-->12,040<!--/n--> readings: <!--n:numbers-->2,382<!--/n--> that give a number and <!--n:refused-->9,658<!--/n--> that both refuse (wrong script, or deliberately spoiled text); and on <!--n:pastes-->2,010<!--/n--> pastes with verse punctuation where the script has to be detected |
+| Second engine | the website's JavaScript decoder agrees with Lean on <!--n:readings-->12,160<!--/n--> readings: <!--n:numbers-->2,395<!--/n--> that give a number and <!--n:refused-->9,765<!--/n--> that both refuse (wrong script, or deliberately spoiled text); and on <!--n:pastes-->2,030<!--/n--> pastes with verse punctuation where the script has to be detected |
 
 Every claim below is restated and proved in [`Yukti/Findings.lean`](Yukti/Findings.lean).
 
 Yukti is inspired by, and modelled on, [Leanvidhan](https://github.com/Kuberwastaken/leanvidhan)
 by Kuber Mehta, which does the same for India's Constitution. See [Credits](#credits).
 
-## What we found
+## Results
+
+Some of these are new; several are other scholars' findings, proved here, and are credited where
+they appear.
 
 ### Jyeṣṭhadeva's proof holds, with one gap filled
 
 The *Yuktibhāṣā* proves `π/4 = 1 − 1/3 + 1/5 − ⋯` by dividing the side of a square into `n`
 parts, joining each mark to the centre, estimating each small arc by similar triangles,
-expanding `1/(1+x²)`, and summing powers (*saṅkalita*). Lean follows it step for step
-([`Circle.lean`](Yukti/Yuktibhasa/Circle.lean), [`Sankalita.lean`](Yukti/Yuktibhasa/Sankalita.lean))
+expanding `1/(1+x²)`, and summing powers (*saṅkalita*). Lean follows its outline step by step
+([`Circle.lean`](Yukti/Yuktibhasa/Circle.lean), [`Sankalita.lean`](Yukti/Yuktibhasa/Sankalita.lean)),
+proving each step rigorously. Two steps go by modern routes rather than the text's: each small
+arc via the sine subtraction formula (the text uses similar triangles), and the sums of powers by
+a telescoping bound (the text builds each sum from the one below). It
 and does not use Mathlib's own proof of the series: [`tools/Depends.lean`](tools/Depends.lean),
 run by the audit, walks all <!--n:deps_pi-->28,552<!--/n--> declarations the proof depends on and fails
 if `Real.tendsto_sum_pi_div_four`, `Real.hasSum_arctan` or any integral is among them. What it
@@ -84,8 +90,9 @@ corrections `δ` is exactly
 
 So fifty terms and the third correction pin π to within `1.35 × 10⁻¹²` (`fifty_terms`).
 
-V. N. Krishnachandran (arXiv:2405.11134) calls `−δ` the *sthaulya*, the measure of
-inaccuracy, and his paper adds three things that Lean now proves
+The Kerala texts call this quantity the *sthaulya*, the "grossness" of a correction, and work it
+out exactly for the first two corrections (the terms of the fast series below). V. N.
+Krishnachandran (arXiv:2405.11134) adds three things that Lean now proves
 ([`Sthaulya.lean`](Yukti/Madhava/Sthaulya.lean)): a sharper bound, the error being more than
 half the defect and, a step later, less than half of it; the fact that Mādhava's three
 corrections are the first three convergents of the continued fraction
@@ -94,11 +101,12 @@ convergents, with which twenty terms pin π to `10⁻¹³`. The corrections also
 into fast ones, as the Kerala texts did: the *Yuktidīpikā*'s fifth-power series
 `π/4 = 4/(1⁵+4·1) − 4/(3⁵+4·3) + 4/(5⁵+4·5) − ⋯` (ch. II, vv. 287–288), verse 292's
 `π/4 = 1/2 + 1/(2²−1) − 1/(4²−1) + ⋯`, and the two series for `π/8` the *Yuktibhāṣā* quotes are
-all proved. And
-forty terms with the third correction reproduce the circumference in Mādhava's verse,
-`2 827 433 388 233` for a diameter of `9 × 10¹¹`, when the final fraction is dropped
-(`forty_terms_floor`), as V. N. Krishnachandran's table found (arXiv:2405.11144). Rounding the
-total instead gives `…234`, and so does dropping the fraction from each term before adding.
+all proved. Forty terms with the third correction and the final fraction dropped give the
+circumference in Mādhava's verse, `2 827 433 388 233` for a diameter of `9 × 10¹¹`
+(`forty_terms_floor`). That is not an explanation of his number: as terms are added the value
+passes through `…233` on its way down, at 38 to 46 terms depending on how fractions are handled,
+and Krishnachandran, in whose Table 3 these values appear (arXiv:2405.11144), concludes that the
+series does not account for it.
 
 ### Three values of π: one off by two, one exact to eighteen digits
 
@@ -120,7 +128,11 @@ exactly `314 159 265 358 979 324`. Lean redoes the computation in whole numbers:
 terms sum to `354 623 317 218 212 158`, the 16 subtracted to `40 464 051 859 232 834`, every
 later term is zero, and the difference is the *Sadratnamālā*'s number (`sadratna_by_truncation`).
 
-### Mādhava's sine table: 23 of 24 values exact to the nearest third
+### Mādhava's sine table: 23 of 24 values exact to the nearest third, proved
+
+That the table is correctly rounded except at 15° is already known (the Wikipedia article the
+verses are taken from notes it); what is added is a proof of all 24 comparisons.
+
 
 The six verses *śreṣṭhaṃ nāma variṣṭhānāṃ …* give R·sin at every 3¾°, to thirds of arc
 (1/216 000 of a degree). Read by machine in all three scripts they give the table
@@ -135,14 +147,18 @@ Two lines of the table contain `ḷa` (ള). Lean shows that of the ten digits i
 only 9 makes both lines read as printed (`lla_is_nine`): its place after `ha` in the Malayalam
 alphabet. (This project's decoder first had it as 3, a variant of `la`; the table refused.)
 
-### Two coefficients that look wrong are what make the rules exact
+### Two coefficients below their nearest value, one of them only just
 
 Mādhava's rules for the sine and cosine of any arc use eleven numbers, given in two verses
-(*vidvān tunnabalaḥ …* and *stena strīpiśuna …*). Nine are the nearest third to the true value.
-Two are one third low: `44‴` for a true `44.54‴`, and `872′3″5‴` for `872′3″5.51‴`. Yet with
-exactly these numbers the sine rule gives `R` at 90° and the cosine rule gives `0`; with the
-nearest thirds each would miss by one ([`Coefficients.lean`](Yukti/Madhava/Coefficients.lean)).
-That the adjustment was deliberate is our reading; the arithmetic is proved. The sine rule is
+(*vidvāṃs tunnabalaḥ …* and *stenaḥ strīpiśunaḥ …*, as in K. V. Sarma's 1977 edition). Against
+the exact radius `10800/π`, nine are the nearest third and two are below it: `44‴` for a true
+`44.54‴`, and `872′3″5‴` for `872′3″5.514‴`. The second is a near-tie: on Mādhava's own rounded
+radius, or computed from the verse's own previous coefficient, `…5‴` is the nearest third
+(`c4_from_madhava_radius`, `c4_from_verse_c2`). With the verse's numbers the sine rule gives `R`
+at 90° and the cosine rule `0`; with the nearest thirds each misses by one
+([`Coefficients.lean`](Yukti/Madhava/Coefficients.lean)). Whether `44` was chosen for that is a
+reading, not a result: it is also what one gets by folding the series' neglected tail into the
+last coefficient (`43.84‴`, `tail_folded`), and both true values sit close to a rounding point. The sine rule is
 within three thirds of the true sine across the whole quadrant (`sineRule_accurate`).
 
 ### The metre checks the transcription; corrections are proposed, never applied
@@ -151,10 +167,11 @@ Sanskrit verse has strict patterns of heavy and light syllables, so a miscopied 
 breaks the metre. Lean scans every verse ([`Prosody.lean`](Yukti/Script/Prosody.lean),
 [`Chandas.lean`](Yukti/Chandas.lean)): all 24 quarter-lines of Mādhava's sine table are
 *anuṣṭubh* (21 regular, two *ma-vipulā* and one *ra-vipulā*, each with its word break where the
-variant needs it), his π verse is *drutavilambita*, *Tantrasaṅgraha* 2.17 is *rathoddhatā*. The
-metre also catches two slips in our sources: the cosine-coefficient quarter as Wikipedia gives it
-fails at exactly one syllable, fixed by restoring a dropped visarga that carries no digit; and the
-last half-line of the arcsine verse has 31 morae where *gīti* needs 30.
+variant needs it), his π verse is *drutavilambita*, *Tantrasaṅgraha* 2.17 is *rathoddhatā*, and
+both coefficient verses, as printed in Sarma's edition, are *śārdūlavikrīḍita*. (A bare list of
+their code words, as Wikipedia gives it, does not scan: the case endings matter.) The metre flags
+one place to check in our source: the last half-line of the arcsine verse has 31 morae where
+*gīti* needs 30.
 
 We never change a verse. Where a value is off, Lean finds the smallest change that would fix it
 and proves no smaller one exists ([`Emend.lean`](Yukti/Verses/Emend.lean)), shown beside the text
@@ -180,18 +197,18 @@ from its sine. Lean checks them ([`Arcsin.lean`](Yukti/Tantrasangraha/Arcsin.lea
 
 - **The lookup table** of Śaṅkara Vāriyar's *Laghuvivṛti* (ലഘുവിവൃതി): 24 sines, in kaṭapayādi
   verse, of the arcs that exceed their sine by 1, 2, …, 24 seconds. Read by machine, in IAST and
-  Malayalam, the verse's own words encode values one second higher than the table printed in
-  Krishnachandran's paper at three entries (7, 18, 23). All three words begin with *dh*, which is
-  9; the printed values correspond to 8. The paper gives the table as in Ramasubramanian and
-  Sriram's 2011 edition (pp. 94–95), which we have not seen, so we cannot say where the lower
-  values first appear. At entries 7 and 18 the verse's value is the correctly rounded one. At
+  Malayalam, the verse's own words encode values one second higher than the printed table at
+  three entries (7, 18, 23). The printed table is Ramasubramanian and Sriram's (*Tantrasaṅgraha*,
+  2011, Table 2.2), reproduced in Krishnachandran's paper. All three words begin with *dh*, which
+  is 9; the printed values correspond to 8. We have not seen a manuscript, so we cannot say
+  whether the lower values go back further than 2011. At entries 7 and 18 the verse's value is the correctly rounded one. At
   entry 23 the verse (300′19″) is closer than the printed 300′18″, but the nearest second is
   300′20″. One editorial choice is ours: we divide the end of the verse as *dhūpo'gnīnāmbu* |
   *tilavanagaḥ*, where the paper prints *dhūpo'gnīnā* | *mbutilavanagaḥ*; only the first division
   decodes to values of the right size, and Lean proves that. For 21 of the 24 entries the verse
-  gives the exact value to the nearest second, a good deal better than the cubic rule
-  `s − m = m³/(6r²)` that explains it (off by more than 20″ at k = 24). (Stated for the exact
-  arc, which the theorems take as given.)
+  gives the exact value to the nearest second. The cube-root rule offered as the table's
+  rationale gives the *arc* to within 3″ (`cubic_is_arc`); read as giving the sine, it is over
+  20″ off (`cubic_rule_off`). (Stated for the exact arc, which the theorems take as given.)
 - **Śaṅkara Vāriyar's iteration** reproduces both of Krishnachandran's worked examples to the
   third, and its stable coefficients are the ternary-tree numbers 1, 1, 3, 12, 55, 273, 1428,
   7752 (OEIS A001764), with his closed form `(2/√(3t)) sin(⅓ arcsin(3√(3t) x/2))` a root of
@@ -221,10 +238,12 @@ diagonal from the four sides (`p²(ab+cd) = (ac+bd)(ad+bc)`), and Brahmagupta's 
 - **Mādhava's arctangent in his own terms**: the arc as a series in sine and cosine.
 - **Old and new Malayalam spelling read alike**: a chillu written as one character, as consonant
   + candrakkala + joiner, or with a plain candrakkala gives the same number.
-- **The *Nārāyaṇīyam***: *āyurārogyasaukhyam* is Kali day 1 712 210, 28 November 1586 (Julian).
+- **The *Nārāyaṇīyam***: *āyurārogyasaukhyam* is Kali day 1 712 210: 28 November 1586 (Julian)
+  counting the first Kali day as day 0, Sunday 27 November counting it as day 1, the date Whish
+  wrote on his palm-leaf copy.
 - **Melakarta names** do not follow one rule: *Cakravākam* (16), *Divyamaṇi* (48),
   *Viśvambharī* (54) and *Citrāmbarī* (66) take the *first* consonant of a conjunct, *Sūryakāntam*
-  (17) the last, and *Siṃhendramadhyamam* (57) reads 87 either way.
+  (17) the last, and *Siṃhendramadhyamam* (57) needs its anusvāra sounded as `m` (*simha*).
 
 ## How it works
 
@@ -245,10 +264,10 @@ bracket each sine between partial sums of its series and use Mathlib's bounds
 **Two engines.** The website reads verses with a JavaScript decoder ([`website/src/lib/decoder.js`](website/src/lib/decoder.js)).
 [`tools/agree.mjs`](tools/agree.mjs) runs it and the Lean decoder on every verse and on three
 spoiled copies of each, in five scripts and both conjunct rules, and requires the same answer:
-<!--n:readings-->12,040<!--/n--> readings, 0 disagreements. Most of those are refusals that
-must match (a verse offered in the wrong script, or spoiled); <!--n:numbers-->2,382<!--/n--> give a number. It then
+<!--n:readings-->12,160<!--/n--> readings, 0 disagreements. Most of those are refusals that
+must match (a verse offered in the wrong script, or spoiled); <!--n:numbers-->2,395<!--/n--> give a number. It then
 pastes each verse with ordinary punctuation (`।`, `॥`, a full stop) and lets the decoder detect
-the script, as a visitor would: <!--n:pastes-->2,010<!--/n--> checks.
+the script, as a visitor would: <!--n:pastes-->2,030<!--/n--> checks.
 
 ## Use the Lean
 
@@ -350,6 +369,9 @@ push. Corrections, manuscript readings and ideas are welcome as
 - **V. N. Krishnachandran**'s papers (arXiv:2405.11144, 2405.11134, 2408.12096, 2411.08296) supplied the
   *sthaulya*, the higher corrections, the Kerala series and how Śaṅkaravarman's value was
   computed.
+- **K. Ramasubramanian and M. S. Sriram**'s *Tantrasaṅgraha* (2011) and **K. V. Sarma**'s 1977
+  edition with the *Yuktidīpikā* and *Laghuvivṛti* are the printed sources for the arcsine table
+  and the coefficient verses.
 - **K. V. Sarma, K. Ramasubramanian, M. D. Srinivas and M. S. Sriram**'s edition of the
   *Yuktibhāṣā*, and **R. C. Gupta**'s work on Parameśvara, are what make the old arguments
   readable today.

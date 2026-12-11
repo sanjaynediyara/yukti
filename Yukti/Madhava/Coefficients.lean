@@ -24,18 +24,26 @@ The decoded values are `Yukti.Madhava.sineCoeffs` and `Yukti.Madhava.cosineCoeff
 ## What is proved here
 
 * `sineCoeffs_nearest`, `cosineCoeffs_nearest`: **nine of the eleven coefficients are the nearest
-  third** to `R (π/2)ʲ / j!`.
+  third** to `R (π/2)ʲ / j!`, with the exact `R = 10800/π`.
 * `vidvan_low`, `cosine_four_low`: the other two — `c₁₁ = 44‴` (true value `44.54‴`) and
-  `c₄ = 872′03″05‴` (true value `…05.51‴`) — are **one third below** the nearest value.
+  `c₄ = 872′03″05‴` (true value `…05.514‴`) — are **one third below** the nearest value.
+* But `c₄` is a near-tie: its true value passes the rounding point by only `0.014‴`. Computed from
+  Mādhava's own rounded radius `3437′44″48‴` (`c4_from_madhava_radius`), or from the verse's own
+  `c₂` by the rule's step (`c4_from_verse_c2`), the verse's `…05‴` *is* the nearest third. Only
+  `c₁₁ = 44‴` is below the nearest value on every reasonable computation.
 * `sineRule_quadrant`, `cosineRule_quadrant`: with Mādhava's coefficients, the rules give
   **exactly** `R sin 90° = 3437′44″48‴` (his radius) and `R cos 90° = 0`.
 * `sineRule_nearest_quadrant`, `cosineRule_nearest_quadrant`: with the nearest coefficients
   instead (`45‴` and `…05‴ + 1‴`), each rule misses by exactly one third.
 
-So the two coefficients that are not the nearest third are exactly the two whose nearest values
-would spoil the rules at 90°. A reading, not a theorem: Mādhava (or whoever fixed the verses)
-adjusted the last digit of each so that the rules return exact values at the end of the quadrant.
-The arithmetic above is proved; the intent is not something Lean can check.
+So, measured against the exact radius, the two coefficients that are not the nearest third are
+exactly the two whose nearest values would spoil the rules at 90°. One reading is that the last
+digits were adjusted so that the rules come out exact at the end of the quadrant. It is only a
+reading, and there are others: both true values lie unusually close to a rounding point (`44.54`
+and `…05.514`), which is where ordinary computing slips happen; `c₄` is the nearest third anyway
+on Mādhava's own radius; and `44‴` is also what one gets by folding the first neglected terms of
+the series into the last coefficient (`c₁₁ − c₁₃ + c₁₅ = 43.84‴`, `tail_folded`). The
+arithmetic is proved; the intent is not something Lean can check.
 
 * `sineRule_accurate`: for every arc in the quadrant, Mādhava's sine rule with the verse
   coefficients is within **3 thirds of arc** of the true `R sin`.
@@ -134,8 +142,10 @@ theorem cosineCoeffs_nearest : ∀ i < 6, i ≠ 1 →
   push_cast at this
   rw [abs_sub_lt_iff]; constructor <;> linarith [this.1, this.2]
 
-/-- **The cosine coefficient `c₄` is one third low.** The verse gives `872′03″05‴`, but
-`R (π/2)⁴ / 4! = 872′03″05.51‴`, so the nearest third is `…06‴`. -/
+/-- **The cosine coefficient `c₄`, against the exact radius.** The verse gives `872′03″05‴`, but
+with `R = 10800/π` exactly, `R (π/2)⁴ / 4! = 872′03″05.514‴`, so the nearest third is `…06‴`. This
+is a near-tie (`0.014‴` past the rounding point): see `c4_from_madhava_radius` and
+`c4_from_verse_c2`, by which the verse's value is the nearest third. -/
 theorem cosine_four_low :
     cosineCoeffs.getD 1 0 = 3139385 ∧ 1 / 2 < coef 4 - 3139385 ∧ coef 4 - 3139385 < 1 := by
   refine ⟨by decide, ?_⟩
@@ -312,5 +322,72 @@ theorem sineRule_accurate (s : ℚ) (h0 : 0 ≤ s) (h1 : s ≤ 5400) :
   have t13' : 0 ≤ u ^ 13 * coef 13 := mul_nonneg (pow_nonneg hu0 13) (coef_nonneg 13)
   rw [abs_lt] at p3 p5 p7 p9 ⊢
   constructor <;> nlinarith [p3, p5, p7, p9, p11, p11', t13, t13', hlow', hup']
+
+/-! ## How robust the two "low" coefficients are -/
+
+/-- **On Mādhava's own radius, the verse's `c₄` is the nearest third.** With his rounded radius
+`3437′44″48‴` in place of the exact `10800/π`, `R (π/2)⁴ / 4!` is `…05.42‴`, within half a third of
+the verse's `872′03″05‴`. -/
+theorem c4_from_madhava_radius :
+    |(radius : ℝ) * (π / 2) ^ 4 / 24 - 3139385| < 1 / 2 := by
+  have hlo := piLo_lt_pi
+  have hhi := pi_lt_piHi
+  have hpos : (0:ℝ) < piLo := by norm_num [piLo]
+  have h1 : (piLo : ℝ) ^ 4 < π ^ 4 := by gcongr
+  have h2 : π ^ 4 < (piHi : ℝ) ^ 4 := by
+    have := Real.pi_pos
+    gcongr
+  simp only [piLo, piHi] at h1 h2
+  push_cast at h1 h2
+  rw [abs_sub_lt_iff]
+  simp only [radius]
+  push_cast
+  constructor <;> nlinarith [h1, h2]
+
+/-- **From the verse's own `c₂`, the verse's `c₄` is the nearest third.** The rule builds each
+coefficient from the one before: multiply by `(π/2)²` and divide by `4² − 4 = 12`. Applied to the
+verse's rounded `c₂ = 4241′09″00‴`, that gives `…05.45‴`, within half a third of the verse's
+`872′03″05‴`. (Observed by a reviewer of this library.) -/
+theorem c4_from_verse_c2 :
+    |(15268140 : ℝ) * (π / 2) ^ 2 / 12 - 3139385| < 1 / 2 := by
+  have hlo := piLo_lt_pi
+  have hhi := pi_lt_piHi
+  have hpos : (0:ℝ) < piLo := by norm_num [piLo]
+  have h1 : (piLo : ℝ) ^ 2 < π ^ 2 := by gcongr
+  have h2 : π ^ 2 < (piHi : ℝ) ^ 2 := by
+    have := Real.pi_pos
+    gcongr
+  simp only [piLo, piHi] at h1 h2
+  push_cast at h1 h2
+  rw [abs_sub_lt_iff]
+  constructor <;> nlinarith [h1, h2]
+
+/-- **`44‴` is also the last coefficient with the tail folded in.** The sine rule stops at the
+term in `s¹¹`. Folding the first two neglected terms into the last coefficient gives
+`c₁₁ − c₁₃ + c₁₅ = 43.84‴`, whose nearest third is the verse's `44‴`: another explanation of the
+verse's value, besides deliberate adjustment for 90° and an ordinary slip. -/
+theorem tail_folded :
+    |coef 11 - coef 13 + coef 15 - 44| < 1 / 2 := by
+  have hlo := piLo_lt_pi
+  have hhi := pi_lt_piHi
+  have hp := Real.pi_pos
+  have hpos : (0:ℝ) < piLo := by norm_num [piLo]
+  have a1 : (piLo : ℝ) ^ 10 < π ^ 10 := by gcongr
+  have a2 : π ^ 10 < (piHi : ℝ) ^ 10 := by gcongr
+  have b1 : (piLo : ℝ) ^ 12 < π ^ 12 := by gcongr
+  have b2 : π ^ 12 < (piHi : ℝ) ^ 12 := by gcongr
+  have d1 : (piLo : ℝ) ^ 14 < π ^ 14 := by gcongr
+  have d2 : π ^ 14 < (piHi : ℝ) ^ 14 := by gcongr
+  have e11 : coef 11 = 3600 * 10800 * π ^ 10 / (2 ^ 11 * 39916800) := by
+    simp only [coef, Rth, Nat.factorial]; field_simp; ring
+  have e13 : coef 13 = 3600 * 10800 * π ^ 12 / (2 ^ 13 * 6227020800) := by
+    simp only [coef, Rth, Nat.factorial]; field_simp; ring
+  have e15 : coef 15 = 3600 * 10800 * π ^ 14 / (2 ^ 15 * 1307674368000) := by
+    simp only [coef, Rth, Nat.factorial]; field_simp; ring
+  rw [e11, e13, e15]
+  simp only [piLo, piHi] at a1 a2 b1 b2 d1 d2
+  push_cast at a1 a2 b1 b2 d1 d2
+  rw [abs_sub_lt_iff]
+  constructor <;> nlinarith [a1, a2, b1, b2, d1, d2]
 
 end Yukti.Madhava
