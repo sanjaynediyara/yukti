@@ -1,7 +1,9 @@
 // Check that the website's JavaScript decoder (website/src/lib/decoder.js) gives exactly the answers of the
 // Lean decoder (Yukti.Numerals.Katapayadi) on every test string: the real verses in every script,
 // both conjunct rules, and systematically spoiled copies of each (a letter dropped, doubled or
-// swapped for a neighbour), which must agree too, including on failure.
+// swapped for a neighbour), which must agree too, including on failure. Then the path a visitor
+// actually takes: the same strings pasted with ordinary verse punctuation and the script left
+// to be detected, which must give the same answer as naming the script.
 // Run from the repository root:  node tools/agree.mjs
 import { execFileSync } from "node:child_process";
 import { writeFileSync, readFileSync, mkdtempSync } from "node:fs";
@@ -24,6 +26,7 @@ const rnd = (n) => ((seed = (seed * 16807) % 2147483647) % n);
 const cases = [];
 for (const s of base) {
   cases.push(s);
+  if (s.trim()) { cases.push(s + " ।"); cases.push(s + "॥"); }
   const cs = [...s];
   if (cs.length > 2) {
     const i = rnd(cs.length);
@@ -63,7 +66,35 @@ for (const s of cases) for (const sc of scripts) for (const r of ["last", "first
   if (lv === jsv) { ok++; if (lv === "none") failsBoth++; }
   else { bad++; if (bad <= 20) console.log(`DISAGREE ${sc} ${r} ${JSON.stringify(s)}: Lean ${lv}, JS ${jsv}`); }
 }
-console.log(`${cases.length} strings x ${scripts.length} scripts x 2 rules = ${ok + bad} readings`);
-console.log(`agree: ${ok} (of which both refuse: ${failsBoth}); disagree: ${bad}`);
-if (!bad) writeFileSync("website/src/data/agree.json", JSON.stringify({ readings: ok, refused: failsBoth, strings: cases.length }, null, 1) + "\n");
+// The visitor's path: script detected from the pasted text, punctuation and all.
+const BLOCK = { devanagari: 0x0900, telugu: 0x0c00, kannada: 0x0c80, malayalam: 0x0d00 };
+const scriptOf = (s) => {   // an independent statement of what the script is: that of the first letter
+  for (const ch of s) {
+    const u = ch.codePointAt(0);
+    if (u === 0x0964 || u === 0x0965) continue;
+    for (const [k, b] of Object.entries(BLOCK)) if (u >= b && u < b + 0x80) return k;
+    if (/\p{L}/u.test(ch)) return "iast";
+  }
+  return "iast";
+};
+const same = (a, b) => a.ok === b.ok && (!a.ok || a.value === b.value);
+let pastes = 0, pasteBad = 0;
+for (const s of base) {
+  if (!s.trim()) continue;
+  const sc = scriptOf(s), want = D.read(s, sc, "last");
+  for (const p of ["", " ।", "।", " ॥", "॥", " । ", "\n", " |", ".", " ॥ "]) {
+    pastes++;
+    const got = D.read(s + p, "auto", "last");
+    if (D.detect(s + p) !== sc || !same(got, want)) {
+      pasteBad++;
+      if (pasteBad <= 20) console.log(`PASTE ${JSON.stringify(s + p)}: detected ${D.detect(s + p)}, expected ${sc}; ${got.ok ? got.value : "refused"} vs ${want.ok ? want.value : "refused"}`);
+    }
+  }
+}
+bad += pasteBad;
+console.log(`${cases.length} strings x ${scripts.length} scripts x 2 rules = ${ok + bad - pasteBad} readings`);
+console.log(`agree: ${ok} (of which both refuse: ${failsBoth}; give a number: ${ok - failsBoth}); disagree: ${bad - pasteBad}`);
+console.log(`pasted with punctuation, script detected: ${pastes} checks, ${pasteBad} wrong`);
+if (!bad) writeFileSync("website/src/data/agree.json", JSON.stringify({ readings: ok, refused: failsBoth, numbers: ok - failsBoth, strings: cases.length, pastes }, null, 1) + "\n");
+if (bad) process.exit(1);
 process.exit(bad ? 1 : 0);

@@ -19,15 +19,23 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      # No sorry / native_decide / new axioms; every theorem uses only Lean's standard axioms.
+      # No sorry / native_decide / new axioms; every theorem uses only Lean's standard axioms; the
+      # reconstructed proofs do not depend on Mathlib's own proofs of the series.
       - name: Audit
         run: sh tools/audit.sh
-      # The website's JavaScript decoder must give Lean's answer on every test reading.
+      # The website's JavaScript decoder must give Lean's answer on every test reading, and must
+      # detect the script of a verse pasted with its punctuation.
       - name: Two engines agree
         run: node tools/agree.mjs
       # The website is built from data exported from Lean, so it is checked too.
       - name: Export site data from Lean
         run: python3 tools/export_site_data.py
+      # Generated files (Lean sources made by tools/gen_verses.py, the site's data, and the numbers
+      # quoted in the README) must be exactly what the generators produce from this commit.
+      - name: Generated files are in step
+        run: |
+          python3 tools/gen_verses.py
+          git diff --exit-code -- . ':(exclude)website/src/data/meta.json'
       - name: Build the website
         working-directory: website
         run: npm ci && npm run build

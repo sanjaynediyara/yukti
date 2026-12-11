@@ -21,7 +21,10 @@ Arcs and sines are in arcminutes on Mādhava's circle of radius `R = 10800/π` (
   - Read by machine (`table_verse_iast`, `table_verse_malayalam`), the verse gives 24 values; at
     `k = 7, 18, 23` they are one second higher than Krishnachandran's printed table, and each of
     those three words begins with *dh*, which kaṭapayādi counts as 9 (`printed_differs`,
-    `dh_words`). The machine reading is ours.
+    `dh_words`). The paper gives its table as in Ramasubramanian and Sriram's edition of the
+    *Tantrasaṅgraha* (2011, pp. 94–95), which we have not seen; where the lower values first
+    appear is therefore open. The machine reading is ours, and so is the division of the end of
+    the verse into its last two entries (`word_division`).
   - Checked against the exact relation "arc − sine = `k` seconds", 21 of the 24 verse values are
     the exact sine to the nearest second (`table_nearest`); the other three are low by between half
     a second and 1.2″ (`table_low`). At `k = 7` and `18` the verse value is the nearest and the
@@ -81,13 +84,23 @@ theorem rows_are_verse :
       (arcsinRows.flatMap String.toList).filter (· != ' ') := by
   decide +kernel
 
-/-- **Three entries differ from the printed table.** The machine reading differs from
-Krishnachandran's printed Table 1 at exactly three places, `k = 7, 18, 23`, and there the verse
-is one second higher. -/
+/-- **Three entries differ from the printed table.** The machine reading differs from the table
+printed in Krishnachandran's paper (given there as in Ramasubramanian and Sriram's 2011 edition)
+at exactly three places, `k = 7, 18, 23`, and there the verse is one second higher. -/
 theorem printed_differs :
     (List.range 24).filter (fun i => verseValues.getD i 0 != arcsinPrinted.getD i 0) =
         [6, 17, 22] ∧
       ∀ i ∈ [6, 17, 22], verseValues.getD i 0 = arcsinPrinted.getD i 0 + 1 := by
+  decide +kernel
+
+/-- **The division of the last words is ours, and forced.** Krishnachandran's table prints the
+last two entries as *dhūpo'gnīnā* and *mbutilavanagaḥ*. Read as printed these give 19 and 304363,
+which cannot be sines of this table. Dividing one syllable later, *dhūpo'gnīnāmbu* and
+*tilavanagaḥ*, gives 300′19″ and 304′36″, which continue the table. The division used in this
+library is thus an editorial choice of ours, not the paper's. -/
+theorem word_division :
+    ofIAST "dhūpo'gnīnā" = some 19 ∧ ofIAST "mbutilavanagaḥ" = some 304363 ∧
+      ofIAST "dhūpo'gnīnāmbu" = some 30019 ∧ ofIAST "tilavanagaḥ" = some 30436 := by
   decide +kernel
 
 /-- Each of the three words where the readings differ (*dhāmnāṃ*, *dhāvatisarit*, *dhūpo'gnīnāmbu*)

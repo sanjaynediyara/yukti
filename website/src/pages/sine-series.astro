@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import deps from "../data/depends.json";
 import Nm from "../components/Nm.astro";
 import Theorems from "../components/Theorems.astro";
 ---
@@ -7,7 +8,8 @@ import Theorems from "../components/Theorems.astro";
   <header class="band"><div class="wrap">
     <span class="kicker"><span class="ml">യുക്തിഭാഷ</span> · chapter 7 · <span class="ml">ജ്യാനയനം</span> (jyānayana)</span>
     <h1>The sine series, by second differences</h1>
-    <p class="lede"><Nm k="madhava" />'s <b>sin s = s − s³/3! + s⁵/5! − ⋯</b>, three centuries before Newton, derived in the <Nm k="yuktibhasa" /> without derivatives or integrals: only differences of sines, summed twice. Lean proves each step, and the series, without Mathlib's own proof of it.</p>
+    <p class="lede"><Nm k="madhava" />'s <b>sin s = s − s³/3! + s⁵/5! − ⋯</b>, three centuries before Newton, derived in the <Nm k="yuktibhasa" /> from differences of sines, summed twice. Lean proves each step, and the series, without Mathlib's own proof of it or its Taylor bounds: a check on every build walks all {deps.sine.dependencies.toLocaleString("en")} declarations the proof rests on.</p>
+    <p class="mute" style="font-size:15px"><b>What Lean borrows.</b> The proof is not free of calculus. Two helper facts use the derivative of the sine, which the <i>Yuktibhāṣā</i> does not have: sin x ≤ x, and n·sin(s/n) → s as the pieces shrink. The handling of limits is modern too. Taken from Mathlib directly: {deps.sine.takenFromMathlib.map((n: string) => <><code>{n}</code> </>)}</p>
   </div></header>
   <section class="band" style="padding-top:0"><div class="wrap two">
     <div>

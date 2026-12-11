@@ -1,5 +1,7 @@
 {
- "readings": 8020,
- "refused": 6430,
- "strings": 802
+ "readings": 12040,
+ "refused": 9658,
+ "numbers": 2382,
+ "strings": 1204,
+ "pastes": 2010
 }

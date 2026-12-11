@@ -48,7 +48,7 @@ const BASE = { devanagari: 0x0900, telugu: 0x0c00, kannada: 0x0c80, malayalam: 0
 
 function classify(sc, ch) {
   const u = ch.codePointAt(0);
-  if ([0x20, 0x0a, 0x2d, 0x7c, 0x0964, 0x0965, 0x200c, 0x200d].includes(u)) return { a: "skip" };
+  if ([0x20, 0x0a, 0x2d, 0x7c, 0x2e, 0x2c, 0x0964, 0x0965, 0x200c, 0x200d].includes(u)) return { a: "skip" };
   const base = BASE[sc];
   if (u < base || u >= base + 0x80) return null;
   const o = u - base;
@@ -103,12 +103,22 @@ function digitOf(cons, rule) {
 }
 
 // Read a text. script: 'iast' | 'malayalam' | 'devanagari' | 'kannada' | 'telugu' | 'auto'.
+// The script is the one most of the text's letters belong to. Punctuation does not vote: the
+// daṇḍa (।, ॥) is encoded in the Devanagari block but is used with every script, romanised
+// text included, so a verse pasted with its daṇḍa must not be taken for Devanagari.
 function detect(str) {
+  const votes = {};
   for (const ch of str) {
     const u = ch.codePointAt(0);
-    for (const [k, b] of Object.entries(BASE)) if (u >= b && u < b + 0x80) return k;
+    if (u === 0x0964 || u === 0x0965) continue;
+    let k = null;
+    for (const [name, b] of Object.entries(BASE)) if (u >= b && u < b + 0x80) k = name;
+    if (!k && ((u >= 0x41 && u <= 0x5a) || (u >= 0x61 && u <= 0x7a) || (u >= 0xc0 && u <= 0x24f) || (u >= 0x1e00 && u <= 0x1eff))) k = "iast";
+    if (k) votes[k] = (votes[k] || 0) + 1;
   }
-  return "iast";
+  let best = "iast", n = 0;
+  for (const [k, v] of Object.entries(votes)) if (v > n) { best = k; n = v; }
+  return best;
 }
 
 function read(str, script = "auto", rule = "last") {
@@ -148,4 +158,4 @@ function bhuta(words) {
 function toMalayalam(dev) {
   return [...dev].map((ch) => { const u = ch.codePointAt(0); return u >= 0x0900 && u <= 0x097f && u !== 0x0964 && u !== 0x0965 ? String.fromCodePoint(u + 0x400) : ch; }).join("");
 }
-export { read, iast, brahmic, syllables, bhuta, BHUTA, C, toMalayalam };
+export { read, detect, iast, brahmic, syllables, bhuta, BHUTA, C, toMalayalam };

@@ -13,6 +13,7 @@ here, say; it does not check the words against manuscripts.
 | *Karaṇapaddhati* π words | `Yukti/Verses/Text.lean` | Wikipedia, [*Katapayadi system*](https://en.wikipedia.org/wiki/Katapayadi_system). |
 | *Sadratnamālā* 4.2 π line | `Yukti/Verses/Text.lean` | Wikipedia, *Katapayadi system*; Krishnachandran (2024). |
 | *Nārāyaṇīyam*, last words | `Yukti/Verses/Text.lean` | Wikipedia, *Katapayadi system*. |
+| The *Laghuvivṛti*'s arcsine table verse (*lavaṇaṃ nindyaṃ kapilā gopī …*) and the printed values compared with it; *Tantrasaṅgraha* 2.14 and 2.17 | `Yukti/Verses/Text.lean`, `Yukti/Tantrasangraha/Arcsin.lean` | V. N. Krishnachandran, [*On the computation of the arcsin function in the Kerala school*](https://arxiv.org/abs/2411.08296), arXiv:2411.08296 (2024), §§4–7 and its table. The paper gives the table "as given in the Laghuvivṛtī commentary" with a reference to K. Ramasubramanian and M. S. Sriram, *Tantrasaṅgraha of Nīlakaṇṭha Somayājī* (2011), pp. 94–95. **We have not seen that edition or any manuscript of this verse**; the division of the verse's last words into entries 23 and 24 is ours (`word_division`). |
 | The kaṭapayādi rule (*nañāvacaś ca śūnyāni …*) | `Yukti/Numerals/Katapayadi.lean` | Śaṅkaravarman, *Sadratnamālā*, as quoted in Wikipedia, *Katapayadi system*. |
 | Melakarta names and numbers | `Yukti/Verses/Chronograms.lean` | Standard Govindācārya numbering, as in Wikipedia, [*Melakarta*](https://en.wikipedia.org/wiki/Melakarta); spellings normalised to Sanskrit IAST here. |
 
@@ -31,7 +32,6 @@ here, say; it does not check the words against manuscripts.
 | Correction terms as convergents of a continued fraction; the *sthaulya* (measure of inaccuracy); the fourth and fifth corrections; the half-*sthaulya* error bounds; the series for π derived from the corrections, with their verses (*Yuktidīpikā* on *Tantrasaṅgraha*, ch. II, vv. 287–288, 290, 292) | V. N. Krishnachandran, [*On Mādhava and his correction terms for the Mādhava-Leibniz series for π*](https://arxiv.org/abs/2405.11134), arXiv:2405.11134 (2024), §§5–8, read in full. |
 | Parameśvara's rule for the circumradius of a cyclic quadrilateral | R. C. Gupta, "Parameshvara's rule for the circumradius of a cyclic quadrilateral", *Historia Mathematica* 4 (1977) 67–74; Wikipedia, [*Parameshvara Nambudiri*](https://en.wikipedia.org/wiki/Parameshvara_Nambudiri) and [*Cyclic quadrilateral*](https://en.wikipedia.org/wiki/Cyclic_quadrilateral). The rule is often credited to L'Huilier (1782). |
 | Where Mādhava lived | Saṅgamagrāma is traditionally identified with Iriññālakkuṭa (Irinjalakuda). V. N. Krishnachandran, [*Saṅgamagrāma Mādhava: An Updated Biography*](https://arxiv.org/abs/2408.12096), arXiv:2408.12096 (2024), argues instead for Kūṭallūr, at the meeting of the Nila and the Kunti rivers. This project takes no side. |
-| Further reading not yet used | Krishnachandran, [*On the computation of the arcsin function in the Kerala school*](https://arxiv.org/abs/2411.08296), arXiv:2411.08296 (2024): four methods from the *Tantrasaṅgraha*, a candidate for a future module. |
 
 ## Numbers computed here, not taken from anywhere
 

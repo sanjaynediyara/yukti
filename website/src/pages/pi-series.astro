@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import deps from "../data/depends.json";
 import Nm from "../components/Nm.astro";
 import Theorems from "../components/Theorems.astro";
 ---
@@ -7,7 +8,8 @@ import Theorems from "../components/Theorems.astro";
   <header class="band"><div class="wrap">
     <span class="kicker"><span class="ml">യുക്തിഭാഷ</span> · chapter 6 · <span class="ml">പരിധി-വ്യാസം</span> (paridhi-vyāsa)</span>
     <h1>Jyeṣṭhadeva's proof of the π series holds</h1>
-    <p class="lede">Around 1530, in Malayalam, <Nm k="jyesthadeva" /> proved <Nm k="madhava" />'s series <b>π/4 = 1 − 1/3 + 1/5 − ⋯</b> with nothing but a square, a circle and sums of powers. Lean follows him step by step, and does not use Mathlib's own proof of the series: a walk of all 28 552 declarations the proof rests on finds neither.</p>
+    <p class="lede">Around 1530, in Malayalam, <Nm k="jyesthadeva" /> proved <Nm k="madhava" />'s series <b>π/4 = 1 − 1/3 + 1/5 − ⋯</b> with a square, a circle and sums of powers. Lean follows him step by step and does not use Mathlib's own proof of the series: a check on every build walks all {deps.pi.dependencies.toLocaleString("en")} declarations the proof rests on and fails if Mathlib's Leibniz series, its arctangent series or any integral is among them.</p>
+    <p class="mute" style="font-size:15px"><b>What Lean borrows.</b> The proof is not free of modern mathematics. The arc is measured with Mathlib's arctangent, and a few facts about it (for instance arctan x ≤ x and sin x ≤ x) are Mathlib's, proved there by calculus where the <i>Yuktibhāṣā</i> argues from the figure. The handling of limits is modern too. Taken from Mathlib directly: {deps.pi.takenFromMathlib.map((n: string) => <><code>{n}</code> </>)}</p>
   </div></header>
   <section class="band" style="padding-top:0"><div class="wrap two">
     <div>

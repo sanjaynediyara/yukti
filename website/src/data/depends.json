@@ -1,0 +1,74 @@
+{
+ "pi": {
+  "absent": [
+   "Real.tendsto_sum_pi_div_four",
+   "Real.hasSum_arctan",
+   "Real.hasSum_sin",
+   "Real.hasSum_cos",
+   "Complex.hasSum_sin",
+   "Complex.hasSum_cos",
+   "intervalIntegral",
+   "MeasureTheory.integral"
+  ],
+  "dependencies": 28552,
+  "ownDeclarations": 35,
+  "takenFromMathlib": [
+   "Real.abs_sub_sin_le",
+   "Real.arctan",
+   "Real.arctan_add",
+   "Real.arctan_le_self",
+   "Real.arctan_mono",
+   "Real.arctan_neg",
+   "Real.arctan_one",
+   "Real.arctan_zero",
+   "Real.cos",
+   "Real.cos_arctan",
+   "Real.pi",
+   "Real.sin",
+   "Real.sin_arctan",
+   "Real.sin_le",
+   "Real.sin_sub"
+  ],
+  "theorem": "Yukti.Yuktibhasa.madhava_leibniz_jyesthadeva"
+ },
+ "sine": {
+  "absent": [
+   "Real.tendsto_sum_pi_div_four",
+   "Real.hasSum_arctan",
+   "Real.hasSum_sin",
+   "Real.hasSum_cos",
+   "Complex.hasSum_sin",
+   "Complex.hasSum_cos",
+   "intervalIntegral",
+   "MeasureTheory.integral",
+   "Real.sin_bound",
+   "Real.cos_bound",
+   "Complex.sin_bound",
+   "Complex.cos_bound"
+  ],
+  "dependencies": 28325,
+  "ownDeclarations": 46,
+  "takenFromMathlib": [
+   "HasDerivAt",
+   "HasDerivAt.deriv",
+   "HasDerivAt.differentiableAt",
+   "HasDerivAt.sub",
+   "Real.cos",
+   "Real.cos_le_one",
+   "Real.cos_two_mul",
+   "Real.hasDerivAt_sin",
+   "Real.sin",
+   "Real.sin_add",
+   "Real.sin_neg",
+   "Real.sin_sq_add_cos_sq",
+   "Real.sin_sub",
+   "Real.sin_zero",
+   "Real.summable_pow_div_factorial",
+   "Real.tendsto_sin_div_nhdsNE_zero",
+   "deriv",
+   "hasDerivAt_id'",
+   "monotone_of_deriv_nonneg"
+  ],
+  "theorem": "Yukti.Yuktibhasa.madhava_sine_yuktibhasa"
+ }
+}

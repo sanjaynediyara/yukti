@@ -66,6 +66,9 @@ const grid = [["1", "ka", "ṭa", "pa", "ya"], ["2", "kha", "ṭha", "pha", "ra"
     const fn = r.script === "iast" ? "ofIAST" : r.script === "malayalam" ? "ofMalayalam" : r.script === "devanagari" ? "ofDevanagari" : `ofScript .${r.script}`;
     $("klean").textContent = rule === "last" ? `example : ${fn} "${s}" = some ${v} := by decide +kernel` : "-- first-consonant rule: see melakarta .first";
   }
+  // A link can carry the text to read: /decoder/?q=dhāmnāṃ trinetra
+  const q = new URLSearchParams(location.search).get("q");
+  if (q) ($("kin") as HTMLInputElement).value = q.slice(0, 400);
   $("kin").addEventListener("input", read);
   const setRule = (r: string) => { rule = r; $("rl").setAttribute("aria-pressed", String(r === "last")); $("rf").setAttribute("aria-pressed", String(r === "first")); read(); };
   $("rl").addEventListener("click", () => setRule("last"));

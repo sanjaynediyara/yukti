@@ -68,4 +68,30 @@ git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text
 commit = git("rev-parse", "HEAD")
 dirty = bool(git("status", "--porcelain", "--untracked-files=no", "--", "Yukti", "Yukti.lean"))
 (OUT / "meta.json").write_text(json.dumps({"commit": commit, "leanDirty": dirty}, indent=1))
+
+# The README quotes some of these numbers. They are written between markers,
+#   <!--n:KEY-->1,234<!--/n-->
+# and refreshed here, so the README cannot drift from the site (CI fails if it would change).
+def load(name):
+    f = OUT / name
+    return json.loads(f.read_text()) if f.exists() else {}
+agree, audit, depends = load("agree.json"), load("audit.json"), load("depends.json")
+numbers = {
+    "lines": stats["lines"], "files": stats["modules"], "theorems": stats["theorems"],
+    "audited": audit.get("theoremsChecked"),
+    "readings": agree.get("readings"), "refused": agree.get("refused"), "numbers": agree.get("numbers"),
+    "pastes": agree.get("pastes"),
+    "deps_pi": depends.get("pi", {}).get("dependencies"), "deps_sine": depends.get("sine", {}).get("dependencies"),
+}
+readme = ROOT / "README.md"
+rt = readme.read_text()
+def fill(m):
+    v = numbers.get(m.group(1))
+    if v is None:
+        raise SystemExit(f"README marker n:{m.group(1)} has no value: run tools/audit.sh and tools/agree.mjs first")
+    return f"<!--n:{m.group(1)}-->{v:,}<!--/n-->"
+new = re.sub(r"<!--n:(\w+)-->.*?<!--/n-->", fill, rt)
+if new != rt:
+    readme.write_text(new)
+    print("README.md numbers refreshed")
 print("exported:", stats)

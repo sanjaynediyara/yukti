@@ -12,8 +12,10 @@ This file never does. The source text stays exactly as transmitted; what is stat
 the **smallest** change would have to be, so that a reader can judge how the discrepancy arose.
 
 * If a single syllable, swapped for another without disturbing the metre, would give the right
-  value, a copying slip is possible.
-* If no small change can, the discrepancy is more likely in the number the author computed.
+  value, a one-syllable copying slip is a possible explanation.
+* If no such change can, that explanation is ruled out. Nothing more follows: these theorems do
+  not show what an author computed, and copying can go wrong in ways a single syllable or word
+  does not capture.
 * And sometimes the "error" is deliberate: the emendation would break something the author meant
   (see `vidvan_emendation_breaks_rule`).
 
@@ -71,7 +73,8 @@ def fifteen : String := "madhyamaṁ viddhi dōhanam"
 that gives the nearest value is the first, *ma* (5), to a consonant worth 6: *ca*, *ta* or *ṣa*.
 Each such change keeps the metre exactly, but none of *cadhyamaṁ*, *tadhyamaṁ*, *ṣadhyamaṁ* is a
 Sanskrit word, while *madhyamaṁ* ("the middle one") is. So a one-syllable copying slip is an
-unlikely explanation; the 15‴ is more likely the value as computed. -/
+unlikely explanation of the missing third. (That none of the three is a word is a remark, not a
+theorem.) -/
 theorem fifteen_emendation :
     sineRowsIAST.getD 3 "" = fifteen ∧
       digitsOfIAST .last fifteen = some [5, 1, 5, 4, 9, 8, 8, 0] ∧
@@ -101,7 +104,7 @@ theorem arcsin_emendations :
       (digitsOfIAST .last (arcsinRows.getD 22 "")).map (singleChanges · 30020) = some [] := by
   decide +kernel
 
-/-! ## Mādhava's π: no copying slip can explain it -/
+/-! ## Mādhava's π: no change of one word explains it -/
 
 /-- The values of the eleven number-words of Mādhava's π verse. -/
 def madhavaVals : List Nat := [33, 2, 8, 8, 3, 3, 3, 4, 27, 8, 2]
@@ -146,13 +149,15 @@ lemma mapM_set {α β : Type} (f : α → Option β) :
           | none => rw [hfa'] at ih; simp [List.mapM_cons, hfx, ih]
           | some b => rw [hfa'] at ih; simp [List.mapM_cons, hfx, ih]
 
-/-- **Mādhava's circumference: not a copying slip.** The verse's number, 2 827 433 388 233, is two
-above the nearest whole number to the true circumference, 2 827 433 388 231. No change of a single
-word of the verse gives that value, whatever the new word: a word the reader does not know reads
-nothing, and none it knows will do, since the last two digits come from *vibudha* (33) and no word
-in `Bhutasankhya.value` means 31. The discrepancy is in the number Mādhava computed, not in the
-copying, which fits the reconstruction that forty terms of his series with his third correction
-give exactly 2 827 433 388 233 (`Yukti.Madhava.forty_terms_floor`). -/
+/-- **Mādhava's circumference: no change of one word gives the nearest value.** The verse's
+number, 2 827 433 388 233, is two above the nearest whole number to the true circumference,
+2 827 433 388 231. Replacing any one word of the verse by any other string never reads as that
+value: a word outside the dictionary `Bhutasankhya.value` reads as nothing, and no word in it will
+do, since the last two digits come from *vibudha* (33) and the dictionary, which covers 17 values,
+has no word for 31. So the claim is exactly as wide as that dictionary. It rules out a one-word
+copying slip among those words; it does not show what Mādhava computed, nor exclude other
+histories of the text. Separately, forty terms of his series with his third correction reproduce
+the transmitted number exactly (`Yukti.Madhava.forty_terms_floor`). -/
 theorem madhava_no_single_word (i : Nat) (hi : i < 11) (w : String) :
     Bhutasankhya.read (madhavaPiWords.set i w) ≠ some 2827433388231 := by
   have hlen : i < madhavaPiWords.length := by simpa [madhavaPiWords] using hi

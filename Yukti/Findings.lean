@@ -32,7 +32,9 @@ open Yukti.Madhava Yukti.Yuktibhasa Yukti.Verses Yukti.PiVerses Yukti.Katapayadi
 
 /-- Following the *Yuktibhāṣā* (c. 1530) step by step (dividing the side of the square,
 the hypotenuses, the small arcs, the sums of powers), `1 − 1/3 + 1/5 − ⋯` tends to `π/4`.
-Proved without Mathlib's own proof of this series. -/
+Proved without Mathlib's own proof of this series (`tools/Depends.lean` checks that). The arc
+is taken as Mathlib's `arctan`, with `arctan x ≤ x` and `sin x ≤ x`, which Mathlib proves by
+calculus and Jyeṣṭhadeva by similar triangles. -/
 theorem jyesthadeva_series :
     Tendsto (fun m : ℕ => ∑ k ∈ range m, (-1 : ℝ) ^ k / (2 * (k : ℝ) + 1)) atTop (𝓝 (π / 4)) :=
   madhava_leibniz_jyesthadeva
@@ -71,7 +73,9 @@ theorem sine_repeated_summation (h : ℝ) (N : ℕ) :
   repeated_summation h N
 
 /-- …and feeding the approximations back in, again and again, gives Mādhava's series
-`sin s = s − s³/3! + s⁵/5! − ⋯`, proved without Mathlib's own proof of it. -/
+`sin s = s − s³/3! + s⁵/5! − ⋯`, proved without Mathlib's own proof of it or its Taylor bounds
+(`tools/Depends.lean` checks that). Two helper facts, `sin x ≤ x` and `n·sin(s/n) → s`, do use the
+derivative of the sine. -/
 theorem sine_series_yuktibhasa (s : ℝ) :
     HasSum (fun n : ℕ => (-1) ^ n * s ^ (2 * n + 1) / ↑(2 * n + 1)!) (sin s) :=
   madhava_sine_yuktibhasa s
@@ -301,9 +305,10 @@ theorem fifteen_single_change :
       Emend.withDigit 6 = [.c, .t, .ssa] :=
   ⟨Emend.fifteen_emendation.2.2.1, Emend.fifteen_emendation.2.2.2.1⟩
 
-/-- No change of a single word turns Mādhava's circumference into the nearest whole number:
-the discrepancy is in the number he computed, not in the copying. -/
-theorem madhava_not_a_copying_slip (i : ℕ) (hi : i < 11) (w : String) :
+/-- No change of a single word turns Mādhava's circumference into the nearest whole number
+(for the words in our dictionary of word-numerals): a one-word copying slip does not explain the
+two extra units. What Mādhava himself computed is not something this can show. -/
+theorem madhava_no_single_word_fix (i : ℕ) (hi : i < 11) (w : String) :
     Bhutasankhya.read (madhavaPiWords.set i w) ≠ some 2827433388231 :=
   Emend.madhava_no_single_word i hi w
 

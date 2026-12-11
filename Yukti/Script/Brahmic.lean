@@ -64,9 +64,9 @@ def chillu : Nat → Option Consonant
 which makes the whole reading fail. -/
 def classify (sc : Script) (chr : Char) : Option Atom :=
   let u := chr.toNat
-  -- characters shared by all scripts: space, punctuation, dandas, joiners
-  if u == 0x20 || u == 0x0A || u == 0x2D || u == 0x7C || u == 0x0964 || u == 0x0965
-      || u == 0x200C || u == 0x200D then some .skip
+  -- characters shared by all scripts: space, punctuation (- | . ,), dandas, joiners
+  if u == 0x20 || u == 0x0A || u == 0x2D || u == 0x7C || u == 0x2E || u == 0x2C || u == 0x0964
+      || u == 0x0965 || u == 0x200C || u == 0x200D then some .skip
   else if u < sc.base || sc.base + 0x80 ≤ u then none
   else
     let o := u - sc.base

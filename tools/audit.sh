@@ -1,6 +1,8 @@
 #!/bin/sh
-# Audit: no sorry/admit/native_decide/axiom in the sources, and every theorem depends only on
-# Lean's three standard axioms (propext, Classical.choice, Quot.sound).
+# Audit: no sorry/admit/native_decide/axiom in the sources; every theorem depends only on Lean's
+# three standard axioms (propext, Classical.choice, Quot.sound); and the two reconstructed proofs
+# (the series for pi and for the sine) do not depend on Mathlib's own proofs of those series
+# (tools/Depends.lean). Writes the counts to website/src/data/{audit,depends}.json.
 set -e
 cd "$(dirname "$0")/.."
 export PATH="$HOME/.elan/bin:$PATH"
@@ -32,4 +34,11 @@ elab "#audit_yukti" : command => do
   logInfo m!"{n} theorems checked, {bad} use a non-standard axiom"
 #audit_yukti
 LEAN
-lake env lean "$tmp"
+out=$(lake env lean "$tmp") || { echo "$out"; echo "FAIL: axiom audit"; exit 1; }
+echo "$out"
+n=$(echo "$out" | grep -o '[0-9][0-9]* theorems checked, 0 use' | cut -d' ' -f1)
+[ -n "$n" ] || { echo "FAIL: could not read the audit count"; exit 1; }
+printf '{\n "theoremsChecked": %s\n}\n' "$n" > website/src/data/audit.json
+echo "== what the reconstructed proofs depend on"
+dep=$(lake env lean tools/Depends.lean) || { echo "$dep"; echo "FAIL: dependency check"; exit 1; }
+echo "$dep" | tail -1 | python3 -c "import json,sys; d=json.load(sys.stdin); json.dump(d, open('website/src/data/depends.json','w'), indent=1); [print(k+':', v['dependencies'], 'dependencies, none of Mathlib\'s series theorems among them') for k,v in d.items()]"
