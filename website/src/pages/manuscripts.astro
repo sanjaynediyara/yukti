@@ -49,7 +49,7 @@ const items = [
             <td>{w.verse_title}</td>
             <td>{w.label}{w.holder && <><br /><span class="mute">{w.holder}</span></>}</td>
             <td>{w.url ? <a href={w.url}>{w.where}</a> : w.where}</td>
-            <td>{w.text ? <span class="ml">{w.text}</span> : w.values_shown}</td>
+            <td>{w.text ? <span class="ml">{w.text}</span> : w.values_shown}{w.notes && <><br /><span class="mute" style="font-size:14px">{w.notes}</span></>}</td>
             <td>{w.proof ? <a href={w.proof.url}>agrees with our text</a> : "not numeric"}</td>
             <td>{w.read_by}{w.checked_by ? `; checked by ${w.checked_by}` : <><br /><span class="red">not yet checked</span></>}</td>
           </tr>
