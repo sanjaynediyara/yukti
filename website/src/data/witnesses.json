@@ -9,9 +9,9 @@
   "where": "image 102 of 104, lower leaf, lines 6–7",
   "text": "…സ്ഫീതം ലീലാവതാരൈരിദമിഹ കുരുതാമായുരാരോഗ്യസൌഖ്യം ॥ … നാരായണീയം സമാപ്തം ॥",
   "numeric": "ആയുരാരോഗ്യസൌഖ്യം",
-  "read_by": "Claude, from the image (draft)",
+  "read_by": "Claude, from the image (draft; checked syllable by syllable by a second Claude pass: digit-bearing യു, ഗ്യ, സൌ unsure)",
   "checked_by": null,
-  "notes": "Collected by C. M. Whish before 1833. On the cover board (image 103) Whish wrote that the completion of the work is dated 27th November 1586 O.S.: the same day count read with the first day of the Kali age as day 1.",
+  "notes": "The leaf writes the date words joined to the word before them (കുരുതാമായുരാരോഗ്യസൌഖ്യം); the number word is split off at ആ, which is part of the reading. Collected by C. M. Whish before 1833. On the cover board (image 103) Whish wrote that the completion of the work is dated 27th November 1586 O.S.: the same day count read with the first day of the Kali age as day 1.",
   "verse_title": "Nārāyaṇīyam 100.11, the date words",
   "theorem": "whish140_narayaniyam_agrees"
  },

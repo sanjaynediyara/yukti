@@ -1,11 +1,27 @@
 {
   "about": "Independent copies (witnesses) of the verses this project reads. Edit this file to add or correct a reading; tools/gen_verses.py turns every numeric reading into a Lean theorem (Yukti/Verses/Witnesses.lean). Manuscript images belong to their holders: link to them, never copy them. 'read_by' says who read the text from the image; 'checked_by' stays null until a second person has checked it against the image.",
   "verses": {
-    "narayaniyam": { "title": "Nārāyaṇīyam 100.11, the date words", "ours": "narayaniyamMalayalam", "value": 1712210 },
-    "vidvan": { "title": "Mādhava's sine coefficients (vidvān …)", "ours": "sineCoeffWords" },
-    "ts214": { "title": "Tantrasaṅgraha 2.14", "ours": "ts214Padas" },
-    "ts217": { "title": "Tantrasaṅgraha 2.17", "ours": "ts217Padas" },
-    "stena": { "title": "Mādhava's cosine coefficients (stena …)", "ours": "cosineCoeffWords" }
+    "narayaniyam": {
+      "title": "Nārāyaṇīyam 100.11, the date words",
+      "ours": "narayaniyamMalayalam",
+      "value": 1712210
+    },
+    "vidvan": {
+      "title": "Mādhava's sine coefficients (vidvān …)",
+      "ours": "sineCoeffWords"
+    },
+    "ts214": {
+      "title": "Tantrasaṅgraha 2.14",
+      "ours": "ts214Padas"
+    },
+    "ts217": {
+      "title": "Tantrasaṅgraha 2.17",
+      "ours": "ts217Padas"
+    },
+    "stena": {
+      "title": "Mādhava's cosine coefficients (stena …)",
+      "ours": "cosineCoeffWords"
+    }
   },
   "witnesses": [
     {
@@ -18,9 +34,9 @@
       "where": "image 102 of 104, lower leaf, lines 6–7",
       "text": "…സ്ഫീതം ലീലാവതാരൈരിദമിഹ കുരുതാമായുരാരോഗ്യസൌഖ്യം ॥ … നാരായണീയം സമാപ്തം ॥",
       "numeric": "ആയുരാരോഗ്യസൌഖ്യം",
-      "read_by": "Claude, from the image (draft)",
+      "read_by": "Claude, from the image (draft; checked syllable by syllable by a second Claude pass: digit-bearing യു, ഗ്യ, സൌ unsure)",
       "checked_by": null,
-      "notes": "Collected by C. M. Whish before 1833. On the cover board (image 103) Whish wrote that the completion of the work is dated 27th November 1586 O.S.: the same day count read with the first day of the Kali age as day 1."
+      "notes": "The leaf writes the date words joined to the word before them (കുരുതാമായുരാരോഗ്യസൌഖ്യം); the number word is split off at ആ, which is part of the reading. Collected by C. M. Whish before 1833. On the cover board (image 103) Whish wrote that the completion of the work is dated 27th November 1586 O.S.: the same day count read with the first day of the Kali age as day 1."
     },
     {
       "id": "sarma2008",
@@ -30,7 +46,13 @@
       "holder": null,
       "url": null,
       "where": "explanatory notes to chapter 7, p. 233 (and p. 105 for the first two words)",
-      "values": [44, 3306, 160541, 2735747, 22203940],
+      "values": [
+        44,
+        3306,
+        160541,
+        2735747,
+        22203940
+      ],
       "values_shown": "44‴, 33″ 06‴, 16′ 05″ 41‴, 273′ 57″ 47‴, 2220′ 39″ 40‴",
       "read_by": "Claude, from the printed text",
       "checked_by": null,

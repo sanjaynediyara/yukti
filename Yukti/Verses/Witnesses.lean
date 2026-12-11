@@ -17,7 +17,7 @@ namespace Yukti.Verses.Witnesses
 
 open Yukti.Katapayadi Yukti.Verses
 
-/-- Whish 140 (RAS 142), palm leaf, Malayalam script, image 102 of 104, lower leaf, lines 6–7: the number words as written (read by Claude, from the image (draft); not yet checked by a second reader). -/
+/-- Whish 140 (RAS 142), palm leaf, Malayalam script, image 102 of 104, lower leaf, lines 6–7: the number words as written (read by Claude, from the image (draft; checked syllable by syllable by a second Claude pass: digit-bearing യു, ഗ്യ, സൌ unsure); not yet checked by a second reader). -/
 def whish140_narayaniyam : String := "ആയുരാരോഗ്യസൌഖ്യം"
 
 /-- The Nārāyaṇīyam 100.11, the date words in Whish 140 (RAS 142), palm leaf, Malayalam script reads `1712210`, the same number as our text. -/

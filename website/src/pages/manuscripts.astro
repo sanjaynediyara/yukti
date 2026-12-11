@@ -10,11 +10,11 @@ const proof = (name: string | null) => {
 };
 const rows = W.map((w: any) => ({ ...w, proof: proof(w.theorem) }));
 const items = [
-  { id: "raswhish140-142", what: "Nārāyaṇīyam (copy 1)", pages: 104, status: "date verse found and read (draft)" },
-  { id: "raswhish140-142_0", what: "Nārāyaṇīyam (copy 2)", pages: 103, status: "searching for the date verse" },
-  { id: "raswhishNA-131", what: "Tantrasaṅgraha with a Malayalam commentary", pages: 209, status: "searching for verses 2.14 and 2.17" },
-  { id: "raswhishNA-124", what: "Yuktibhāṣā", pages: 102, status: "searching for the coefficient words vidvān …, stena …" },
-  { id: "raswhishNA-138", what: "Yuktibhāṣā", pages: 155, status: "searching for the coefficient words" },
+  { id: "raswhish140-142", what: "Nārāyaṇīyam (copy 1)", pages: 104, status: "Date verse found and read (draft); every digit-bearing syllable agrees with our text." },
+  { id: "raswhish140-142_0", what: "Nārāyaṇīyam (copy 2)", pages: 103, status: "The verse is probably on image 99, which is too faded in the archive's PDF to read; it needs the full-quality image or a reader with the leaf." },
+  { id: "raswhishNA-131", what: "\"Tantrasaṅgraha with its commentary\" (Whish's label)", pages: 207, status: "The leaves sampled are continuous Malayalam prose in the order of topics of the Yuktibhāṣā; no Tantrasaṅgraha verses found yet." },
+  { id: "raswhishNA-124", what: "Yuktibhāṣā", pages: 100, status: "The Yuktibhāṣā names the coefficient sequences (vidvān, tunnabalaḥ …; stena …) without quoting the verse. The passage is probably near images 66–75; not yet found." },
+  { id: "raswhishNA-138", what: "Yuktibhāṣā", pages: 153, status: "Leaves are numbered in the margin; the passage is probably near images 100–115, which are underexposed. Not yet found." },
 ];
 ---
 <Base title="Manuscripts" description="Checking the verses against palm-leaf manuscripts: each independent copy is a witness, and Lean reads the numbers in its own words.">
@@ -60,7 +60,7 @@ const items = [
 
   <section class="band"><div class="wrap">
     <h2>Manuscripts being searched</h2>
-    <p>Finding a verse in a manuscript means paging through it leaf by leaf: the commentaries run hundreds of leaves, with the Sanskrit verses buried in Malayalam prose.</p>
+    <p>Finding a verse in a manuscript means paging through it leaf by leaf: the commentaries run to hundreds of leaves, with the Sanskrit buried in Malayalam prose, and many pages of the archive's PDFs are compressed so heavily that the writing breaks up when enlarged. Machine reading gets us to the right leaf at best; the reading itself needs people who read old Malayalam script.</p>
     <div class="scroll"><table>
       <thead><tr><th>Manuscript</th><th>Images</th><th>Looking for</th></tr></thead>
       <tbody>
