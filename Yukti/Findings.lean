@@ -14,13 +14,14 @@ import Yukti.Chandas
 import Yukti.Verses.Emend
 
 /-!
-# What we found, as theorems
+# The findings, as theorems
 
 The findings of the README and the website are restated here with their full statements, each
-proved by the theorem that carries it. Supporting details there, such as the reading of single
-lines and words, the steps of the proofs, intermediate bounds, worked examples, further series,
-the metre of further verses and other proposed emendations, are proved in the files they cite and
-are not all repeated here.
+proved by the theorem that carries it. Several are other scholars' results, credited in the
+docstrings; for those, what this library adds is the proof. Supporting details there, such as
+the reading of single lines and words, the steps of the proofs, intermediate bounds, worked
+examples, further series, the metre of further verses and other proposed emendations, are proved
+in the files they cite and are not all repeated here.
 
 Numbers about the sine are in *thirds of arc* (`1‴ = 1/3600′`); `Rth = 3600 · 10800/π` is the
 radius of Mādhava's circle in thirds, so `Rth · sin θ` is the true R-sine of `θ`.
@@ -92,17 +93,24 @@ theorem sine_series_yuktibhasa (s : ℝ) :
     HasSum (fun n : ℕ => (-1) ^ n * s ^ (2 * n + 1) / ↑(2 * n + 1)!) (sin s) :=
   madhava_sine_yuktibhasa s
 
-/-- For `u ≥ 0` and `m ≥ 1`, after `m` terms the error is at most the next term:
-`|sin u − Tₘ(u)| ≤ u²ᵐ⁺¹/(2m+1)!`. -/
-theorem sine_series_error (m : ℕ) (hm : 1 ≤ m) {u : ℝ} (hu : 0 ≤ u) :
-    |sin u - sinePartial m u| ≤ u ^ (2 * m + 1) / ((2 * m + 1)! : ℝ) :=
-  sine_error m hm hu
+/-- For every real `u` and `m ≥ 1`, after `m` terms the error is at most the size of the next
+term: `|sin u − Tₘ(u)| ≤ |u|²ᵐ⁺¹/(2m+1)!`. -/
+theorem sine_series_error (m : ℕ) (hm : 1 ≤ m) (u : ℝ) :
+    |sin u - sinePartial m u| ≤ |u| ^ (2 * m + 1) / ((2 * m + 1)! : ℝ) :=
+  sine_error_abs m hm u
 
 /-! ## 2. Mādhava's end corrections: exact error terms -/
 
+/-- The partial sums `S n` that the corrections correct (`Yukti.Madhava.Correction`) are the
+partial sums `madhavaSum n` of Jyeṣṭhadeva's proof (`Yukti.Yuktibhasa.Circle`): the two files
+define the same sum. -/
+theorem corrected_sums_are_jyesthadevas (n : ℕ) : S n = madhavaSum n := rfl
+
 /-- With `n` terms and Mādhava's first or second correction, `1/(4n)` or `n/(4n² + 1)`, the error
 in `π/4` is at most `1/(4n(n+1)(2n+1))` or `4/((2n+1)(4n²+1)(4n²+8n+5))`, which shrink like
-`1/n³` and `1/n⁵`. -/
+`1/n³` and `1/n⁵`. These bounds, and the next, are already in the literature (Wikipedia,
+*Madhava's correction term*, citing Sarma et al., *Gaṇita-Yukti-Bhāṣā*, 2008, vol. I,
+pp. 201–207); what is added here is the proof. -/
 theorem first_and_second_corrections (n : ℕ) (hn : 1 ≤ n) :
     |π / 4 - (S n + (-1) ^ n * F1 n)| ≤ 1 / (4 * (n : ℝ) * (n + 1) * (2 * n + 1)) ∧
       |π / 4 - (S n + (-1) ^ n * F2 n)| ≤
@@ -115,7 +123,8 @@ theorem first_and_second_corrections (n : ℕ) (hn : 1 ≤ n) :
   exact ⟨e1 ▸ madhava_F1 hn, e2 ▸ madhava_F2 hn⟩
 
 /-- With `n` terms and the third correction `(n² + 1)/(4n³ + 5n)`, the error in `π/4` is at
-most `9/(n(n+1)(2n+1)(4n²+5)(4n²+8n+9))`, which shrinks like `1/n⁷`. -/
+most `9/(n(n+1)(2n+1)(4n²+5)(4n²+8n+9))`, which shrinks like `1/n⁷` (a bound already in the
+literature, as for `first_and_second_corrections`). -/
 theorem third_correction (n : ℕ) (hn : 1 ≤ n) :
     |π / 4 - (S n + (-1) ^ n * F3 n)| ≤
       9 / ((n : ℝ) * (n + 1) * (2 * n + 1) * (4 * n ^ 2 + 5) * (4 * n ^ 2 + 8 * n + 9)) := by
@@ -131,19 +140,35 @@ theorem fifty_terms_pi : |π - 4 * (S 50 + F3 50)| < 135 / 10 ^ 14 := fifty_term
 /-- Forty terms and the third correction, with the final fraction dropped, give the circumference
 in Mādhava's verse, `2827433388233` for diameter `9 × 10¹¹`. This is one cell of a search, not an
 explanation: as the number of terms grows the computed value passes through …233 (Krishnachandran,
-arXiv:2405.11144, Table 3, finds it at 38 to 46 terms depending on how fractions are handled), and
-he concludes the series does not account for Mādhava's number. -/
+arXiv:2405.11144, Table 3, finds it at 38 to 46 terms depending on how fractions are handled; his
+forty-term entry is in the column headed "final rounding", whose entries are in fact integer
+parts, as here), and he concludes the series does not account for Mādhava's number. -/
 theorem forty_terms_give_madhavas_number : ⌊circumference40⌋ = 2827433388233 :=
   forty_terms_floor
 
 /-- Krishnachandran's second error estimate (arXiv:2405.11134, §7.1, citing Calabrese, 1962): the
 error after the third correction is more than half the defect `|δ3 n|` (the bound in
 `third_correction`), and at the next step less than half of it. As an upper bound this is tighter
-than `third_correction` only from eleven terms on; for fewer terms it is weaker. -/
+than `third_correction` only from eleven terms on; for fewer terms it is weaker
+(`half_bounds_tighter`). -/
 theorem third_correction_half (n : ℕ) (hn : 1 ≤ n) :
     |δ3 n| / 2 < |π / 4 - (S n + (-1) ^ n * F3 n)| ∧
       |π / 4 - (S (n + 1) + (-1) ^ (n + 1) * F3 (n + 1))| < |δ3 n| / 2 :=
   half_bounds_F3 hn
+
+/-- When the half-sthaulya bounds beat the older ones: `½|δ(n)| < |δ(n+1)|` holds exactly from
+`n = 4, 7, 10` on for the first, second and third corrections, and the reverse before. With `n + 1`
+terms the half-sthaulya upper bound `½|δ(n)|` is then below the older `|δ(n+1)|`, and with `n`
+terms the lower bound `½|δ(n)|` is above the older `|δ(n)| − |δ(n+1)|`: so the upper bounds are
+the tighter from 5, 8 and 11 terms on, the lower bounds from 4, 7 and 10. -/
+theorem half_bounds_tighter :
+    ((∀ n : ℕ, 4 ≤ n → |δ1 n| / 2 < |δ1 (n + 1)|) ∧
+        ∀ n : ℕ, 1 ≤ n → n < 4 → |δ1 (n + 1)| < |δ1 n| / 2) ∧
+      ((∀ n : ℕ, 7 ≤ n → |δ2 n| / 2 < |δ2 (n + 1)|) ∧
+        ∀ n : ℕ, 1 ≤ n → n < 7 → |δ2 (n + 1)| < |δ2 n| / 2) ∧
+      ((∀ n : ℕ, 10 ≤ n → |δ3 n| / 2 < |δ3 (n + 1)|) ∧
+        ∀ n : ℕ, 1 ≤ n → n < 10 → |δ3 (n + 1)| < |δ3 n| / 2) :=
+  ⟨half_bound_crossover_F1, half_bound_crossover_F2, half_bound_crossover_F3⟩
 
 /-- Mādhava's three corrections are the first three convergents of the continued fraction
 `1/(4n + 2²/(4n + 4²/(4n + ⋯)))` (the expansion as cited in Krishnachandran, arXiv:2405.11134,
@@ -198,7 +223,7 @@ theorem madhava_ratio :
   ⟨madhava_ratio_close, madhava_eleven_places⟩
 
 /-- …but his circumference is not the nearest whole number: that is `…231`, and his `…233` is
-more than 2.1 and less than 2.2 units high. -/
+more than 2.1 and less than 2.2 units high (as Krishnachandran pointed out, arXiv:2405.11144). -/
 theorem madhava_circumference :
     2827433388230.8 < 9 * 10 ^ 11 * π ∧ 9 * 10 ^ 11 * π < 2827433388230.9 ∧
       round (9 * 10 ^ 11 * π) = 2827433388231 ∧
@@ -252,7 +277,9 @@ theorem sine_table_23_exact : ∀ k < 24, k ≠ 3 →
   sineTable_nearest
 
 /-- …and the remaining one, R sin 15° (the fourth entry), is one third below the nearest value:
-the true value exceeds it by more than `½‴` and less than `1‴`. -/
+the true value exceeds it by more than `½‴` and less than `1‴`. That the table is correctly
+rounded except here is already known (Wikipedia's *Madhava's sine table* notes it); what is added
+is the proof of all 24 comparisons. -/
 theorem sine_table_fifteen :
     1 / 2 < Rth * sin (π / 12) - sineTable.getD 3 0 ∧
       Rth * sin (π / 12) - sineTable.getD 3 0 < 1 :=
@@ -269,7 +296,8 @@ theorem lla_nine (d : Fin 10) :
 /-! ## 5. The coefficient verses, against the exact radius -/
 
 /-- Mādhava's two coefficient verses (*vidvāṃs tunnabalaḥ …* and *stenaḥ strīpiśunaḥ …*, as in
-K. V. Sarma's edition), read by machine, give the five sine and six cosine coefficients, smallest
+K. V. Sarma's edition, read from a transcription of its page images that we have not checked
+against the print), read by machine, give the five sine and six cosine coefficients, smallest
 first. Against the exact radius, nine of the eleven are the nearest third to `R(π/2)ʲ/j!`… -/
 theorem coefficient_verses :
     sineCoeffWords.map (fun s => (ofIAST s).map sexagesimal) = sineCoeffs.reverse.map some ∧
@@ -300,9 +328,11 @@ theorem cosine_four_near_tie :
   ⟨c4_from_madhava_radius, c4_from_verse_c2⟩
 
 /-- With exactly the verse's coefficients the rules return Mādhava's radius `3437′44″48‴` and `0`
-at 90°, while with the nearest thirds (exact radius) each misses by one third. Whether that is why
-the verse has them is a reading, not a theorem (see `vidvan_tail_folded` for another explanation
-of `44‴`). -/
+at 90°, while with the nearest thirds (exact radius) each misses by one third. (That the sine rule
+returns the radius was noted by A. K. Bag, *Indian Journal of History of Science* 11, 1976, p. 56.)
+Whether that is why the verse has them is a reading, not a theorem: a slip near the rounding point
+would also give `44‴`. `vidvan_tail_folded` is the same 90° condition with unrounded numbers, not a
+separate test. -/
 theorem quadrant_exact :
     sineRule 5400 = (radius : ℚ) / 3600 ∧ cosineRule 5400 = 0 ∧
       (∀ i < 5, |(sineCoeffsNearest.getD i 0 : ℝ) - coef (2 * i + 3)| < 1 / 2) ∧
@@ -313,7 +343,10 @@ theorem quadrant_exact :
     sineRule_nearest_quadrant, cosineRule_nearest_quadrant⟩
 
 /-- `44‴` is also what one gets by folding the series' first two neglected terms into the last
-coefficient: `R(π/2)¹¹/11! − R(π/2)¹³/13! + R(π/2)¹⁵/15!` is within half a third of `44`. -/
+coefficient at 90°: `R(π/2)¹¹/11! − R(π/2)¹³/13! + R(π/2)¹⁵/15!` is within half a third of `44`.
+At 90° the rule is an alternating sum of its coefficients, so this is the condition "exact at 90°"
+worked with unrounded numbers: it agrees with `quadrant_exact` and is not a further explanation of
+the verse's value. -/
 theorem vidvan_tail_folded : |coef 11 - coef 13 + coef 15 - 44| < 1 / 2 :=
   tail_folded
 
@@ -422,7 +455,7 @@ theorem arcsin_cubic_rule {mc s : ℝ} (hmc : 0 ≤ mc) (hcube : mc ^ 3 = 24 * A
 /-- Śaṅkara Vāriyar's iteration for the arc, computed to eight coefficients: the `i`-th iterate
 has the first `i + 1` of them right, and from the seventh iterate on all eight are the ternary-tree
 numbers 1, 1, 3, 12, 55, 273, 1428, 7752, that is `(3j)!/(j!(2j+1)!)` (OEIS A001764), the division
-being exact. -/
+being exact. (Krishnachandran found the sequence, arXiv:2411.08296, §5.3; Lean recomputes it.) -/
 theorem variyar_iteration_coefficients :
     Arcsin.a001764List = [1, 1, 3, 12, 55, 273, 1428, 7752] ∧
       (∀ j < 8, Arcsin.a001764List.getD j 0 =
@@ -433,7 +466,8 @@ theorem variyar_iteration_coefficients :
       ∀ i, 7 ≤ i → Arcsin.g i = Arcsin.a001764List :=
   ⟨rfl, Arcsin.a001764, Arcsin.a001764_exact, Arcsin.variyar_coefficients.1, Arcsin.g_settled⟩
 
-/-- Krishnachandran's closed form `(2/√(3t)) sin(⅓ arcsin(3√(3t) x/2))` is a root of
+/-- The closed form `(2/√(3t)) sin(⅓ arcsin(3√(3t) x/2))`, which Krishnachandran quotes (§5.3)
+from T. Copeland's note of 2012 (it is the classical trigonometric root of a cubic), is a root of
 `s = x + t s³`, the equation Vāriyar's iteration iterates. That the iterates converge to it is not
 proved. -/
 theorem variyar_closed_form_root {t x : ℝ} (ht : 0 < t) (hy : |3 * √(3 * t) * x / 2| ≤ 1) :
@@ -496,8 +530,10 @@ theorem tampuran_circumference :
 /-- All 24 quarter-lines of Mādhava's sine table scan as *anuṣṭubh*: 21 in the regular form,
 lines 9 and 11 as *ma-vipulā* and line 23 as *ra-vipulā*, each with its word break where the
 variant needs it. The metre is an independent but partial check on the transcription: it tests
-the number of syllables and the weights the metre constrains, and cannot see one consonant changed
-for another, or one vowel for another of the same length. -/
+the number of syllables, the weights of the 5th to 7th syllables and two conditions on the 2nd to
+4th (`Chandas.anuPada`), so most changes of vowel length in the first four syllables go unseen,
+and it cannot see one consonant changed for another, or one vowel for another of the same
+length. -/
 theorem sine_table_meter :
     Chandas.sineForms =
         [some .pathya, some .pathya, some .pathya, some .pathya, some .pathya, some .pathya,
@@ -508,16 +544,22 @@ theorem sine_table_meter :
         fun (_, k) => k + 1) = [9, 11, 23] :=
   ⟨Chandas.sine_table_scans, Chandas.sine_table_variants⟩
 
-/-- Both coefficient verses, as printed in K. V. Sarma's edition, are correct quarters of
-*śārdūlavikrīḍita*; the bare code words that Wikipedia lists are not verse and do not scan. -/
+/-- The first quarters of both coefficient verses, as printed in K. V. Sarma's edition (read from
+a transcription of its page images that we have not checked against the print), have the syllable
+weights of *śārdūlavikrīḍita*, with a word break at its caesura after the 12th syllable; the bare
+code words that Wikipedia lists are not verse and do not scan. The other quarters are not
+tested. -/
 theorem coefficient_verses_scan :
     (Prosody.scan vidvanPada).map (fun sc => Chandas.matchesAnceps Chandas.sardula sc.weights) =
         some true ∧
       (Prosody.scan stenaPada).map (fun sc => Chandas.matchesAnceps Chandas.sardula sc.weights) =
         some true ∧
+      (Prosody.scan vidvanPada).map (fun sc => sc.wordEnds.contains 12) = some true ∧
+      (Prosody.scan stenaPada).map (fun sc => sc.wordEnds.contains 12) = some true ∧
       (Prosody.scan Chandas.sineStems).map
           (fun sc => Chandas.mismatches Chandas.sardula sc.weights) = some [5, 11] :=
-  ⟨Chandas.vidvan_scans, Chandas.stena_scans, Chandas.stems_are_not_verse.1⟩
+  ⟨Chandas.vidvan_scans, Chandas.stena_scans, Chandas.coefficient_verses_caesura.1,
+    Chandas.coefficient_verses_caesura.2, Chandas.stems_are_not_verse.1⟩
 
 /-- The line for R sin 15°, read as digits, can be made the nearest third (one more than the
 table's entry) by changing exactly one digit: the first, 5 (*ma*), to 6. A syllable gives 6 when
@@ -574,7 +616,9 @@ theorem narayaniyam :
 rule. *Cakravākam* 16, *Divyamaṇi* 48, *Viśvambharī* 54, *Śyāmalāṅgī* 55, *Citrāmbarī* 66 and
 *Jyotisvarūpiṇī* 68 need the *first* consonant of a conjunct (the last gives 26, 18, 44, 51, 26,
 61); *Sūryakāntam* 17 needs the last (the first gives 27); and *Siṃhendramadhyamam* reads 87 by
-either rule, and 57 only with its anusvāra sounded as `m` (*simha*), by the first. -/
+either rule, and 57 once its anusvāra is sounded as `m`: as *simha* by the first rule, or, respelt
+*sihma* as Wikipedia's *Katapayadi system* suggests (after *brāhmaṇa*), by the last.
+*Naṭabhairavī* 20 reads 10 by either rule (`melakarta_by_neither`). -/
 theorem melakarta_names :
     [ "cakravākam", "divyamaṇi", "viśvambharī", "śyāmalāṅgī", "citrāmbarī",
         "jyotisvarūpiṇī"].map (melakarta .first) =
@@ -585,10 +629,14 @@ theorem melakarta_names :
       melakarta .last "sūryakāntam" = some 17 ∧ melakarta .first "sūryakāntam" = some 27 ∧
       melakarta .last "siṃhendramadhyamam" = some 87 ∧
       melakarta .first "siṃhendramadhyamam" = some 87 ∧
-      melakarta .first "simhendramadhyamam" = some 57 := by
+      melakarta .first "simhendramadhyamam" = some 57 ∧
+      melakarta .last "sihmendramadhyamam" = some 57 ∧
+      melakarta .last "naṭabhairavī" = some 10 ∧ melakarta .first "naṭabhairavī" = some 10 := by
   obtain ⟨h1, h2⟩ := melakarta_first_consonant
   obtain ⟨h3, h4, -, -⟩ := melakarta_by_rule
+  obtain ⟨-, -, -, h5, h6, -⟩ := melakarta_by_neither
   simp only [List.map_cons, List.map_nil, List.cons.injEq] at h3 h4
-  exact ⟨h1, h2, h3.2.1, h4.2.1, simhendramadhyamam⟩
+  exact ⟨h1, h2, h3.2.1, h4.2.1, simhendramadhyamam.1, simhendramadhyamam.2.1,
+    simhendramadhyamam.2.2.1, simhendramadhyamam.2.2.2, h5, h6⟩
 
 end Yukti.Findings

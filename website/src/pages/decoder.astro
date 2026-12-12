@@ -8,13 +8,14 @@ const grid = [["1", "ka", "ṭa", "pa", "ya"], ["2", "kha", "ṭha", "pha", "ra"
 ---
 <Base title="Kaṭapayādi decoder" description="Read kaṭapayādi number-verses in Malayalam, Devanagari, Kannada, Telugu or romanised Sanskrit, with the same reader as the Lean proofs.">
   <header class="band"><div class="wrap">
-    <span class="kicker"><span class="ml">കടപയാദി</span> · kaṭapayādi</span>
+    <span class="kicker"><span class="ml" lang="ml">കടപയാദി</span> · kaṭapayādi</span>
     <h1>Read a verse yourself</h1>
     <p class="lede">Type or paste a verse in Malayalam, Devanagari, Kannada, Telugu or romanised Sanskrit. This is the same reader as the Lean, written again in JavaScript; the two agree on all {agree.readings.toLocaleString("en")} test readings: the verses and spoiled copies of them, each given to the readers for all five scripts, under both conjunct rules. Of these, {agree.refused.toLocaleString("en")} are refused by both, nearly all because the text was read as the wrong script.</p>
   </div></header>
   <section class="band leafband"><div class="wrap">
     <div class="panel" style="display:grid;gap:14px">
-      <input type="text" id="kin" value="śrēṣṭhaṁ nāma variṣṭhānāṁ" aria-label="Text to read" autocomplete="off" spellcheck="false" />
+      <input type="text" id="kin" value="śrēṣṭhaṁ nāma variṣṭhānāṁ" aria-label="Text to read" aria-describedby="khelp" autocomplete="off" spellcheck="false" />
+      <p class="mute" id="khelp" style="margin:0;font-size:14.5px">Roman letters are read as IAST or ISO 15919, the scholarly romanisations: long vowels with a bar, ā ī ū (not aa, ee, oo); ś and ṣ, not sh; c for <span class="ml" lang="ml">ച</span> and ch for <span class="ml" lang="ml">ഛ</span>; ṭ ḍ ṇ for <span class="ml" lang="ml">ട ഡ ണ</span>; ḷ for <span class="ml" lang="ml">ള</span>. Capitals are read as small letters. A character the reader does not know stops the reading, and is named.</p>
       <div class="ctl"><span>A conjunct counts by its</span><button id="rl" aria-pressed="true">last consonant</button><button id="rf" aria-pressed="false">first consonant</button><span id="kscript" class="mute"></span></div>
       <div class="chips" id="presets"></div>
       <div class="syl" id="ksyl" aria-live="polite"></div>
@@ -25,16 +26,19 @@ const grid = [["1", "ka", "ṭa", "pa", "ya"], ["2", "kha", "ṭha", "pha", "ra"
   <section class="band"><div class="wrap two">
     <div>
       <h2>The rule</h2>
-      <p>As <Nm k="sankaravarman" /> put it in the <Nm k="sadratnamala" /> (c. 1820): <i>na</i>, <i>ña</i> and the vowels are zero; the consonants count from <i>ka</i>, <i>ṭa</i>, <i>pa</i> and <i>ya</i>; in a conjunct only the last consonant counts; a consonant without a vowel counts for nothing. And the digits are read leftward (<i>aṅkānāṃ vāmato gatiḥ</i>): the first syllable is the units.</p>
-      <p>The rule is not universal. The names of the Carnatic <i>melakarta</i> rāgas carry their number in the first two syllables, and where those hold a conjunct the names go both ways: <i>Ratnāṅgī</i> (2) and <i>Sūryakāntam</i> (17) count its last consonant, but <i>Cakravākam</i> (16), <i>Divyamaṇi</i> (48), <i>Viśvambharī</i> (54), <i>Śyāmalāṅgī</i> (55), <i>Citrāmbarī</i> (66) and <i>Jyotisvarūpiṇī</i> (68) take the <i>first</i>, and <i>Siṃhendramadhyamam</i> (57) needs its anusvāra sounded as m (<i>simha</i>) and the first consonant. The <Nm k="narayaniyam" />'s last words, <span class="ml">ആയുരാരോഗ്യസൗഖ്യം</span> (āyurārogyasaukhyam), are the day it was finished: Kali day 1 712 210. Counting the first day of the Kali age as day 0, that is Monday 28 November 1586 (Julian); counting it as day 1, Sunday 27 November. Kerala keeps the completion on 28 Vṛścikam, a Sunday by one published reckoning, and the palm-leaf copy that Charles Whish collected by 1833 carries a note in ink on its cover board, taken to be his, giving "27th November 1586". <a href="/manuscripts/">See the manuscript.</a></p>
+      <p>As <Nm k="sankaravarman" /> put it in the <Nm k="sadratnamala" /> (c. 1820): <i>na</i>, <i>ña</i> and the vowels are zero; the consonants count from <i>ka</i>, <i>ṭa</i>, <i>pa</i> and <i>ya</i>; in a conjunct only the last consonant counts; a consonant without a vowel counts for nothing. That the digits are read leftward is a separate, common maxim, not part of his verse: <i>aṅkānāṃ vāmato gatiḥ</i>, "numbers go to the left", so the first syllable is the units. This reader drops a consonant without a vowel only at the end of the text; inside it, as in recitation, the consonant joins the next syllable, even across a space, so before a vowel it counts.</p>
+      <p>The rule is not universal. The names of the Carnatic <i>melakarta</i> rāgas carry their number in the first two syllables, and where those hold a conjunct the names go both ways, about evenly. Seven count its <i>last</i> consonant: <i>Ratnāṅgī</i> (2), <i>Sūryakāntam</i> (17), <i>Jhaṅkāradhvani</i> (19), <i>Gāṅgeyabhūṣaṇī</i> (33), <i>Ṣaḍvidhamārgiṇī</i> (46), <i>Dharmavatī</i> (59) and <i>Kāntāmaṇi</i> (61). Six take the <i>first</i>: <i>Cakravākam</i> (16), <i>Divyamaṇi</i> (48), <i>Viśvambharī</i> (54), <i>Śyāmalāṅgī</i> (55), <i>Citrāmbarī</i> (66) and <i>Jyotisvarūpiṇī</i> (68). <i>Ṣaṇmukhapriyā</i> (56) reads the same either way, since <i>ṇ</i> and <i>m</i> are both 5, and <i>Siṃhendramadhyamam</i> (57) needs its anusvāra sounded as m (<i>simha</i>) and the first consonant. The <Nm k="narayaniyam" />'s last words, <span class="ml" lang="sa-Mlym">ആയുരാരോഗ്യസൗഖ്യം</span> (āyurārogyasaukhyam), give the day it was finished as a <i>kalidina</i>, a count of days from the start of the Kali age (Friday 18 February 3102 BCE in the Julian, or old-style, calendar): day 1 712 210. Counting that first day as day 0, the count falls on Monday 28 November 1586 (Julian); counting it as day 1, on Sunday 27 November. Kerala keeps the completion on 28 Vṛścikam, a Sunday by one published reckoning, and the palm-leaf copy that Charles Whish collected by 1833 carries a note in ink on its cover board, taken to be his, giving "27th November 1586". <a href="/manuscripts/">See the manuscript.</a></p>
     </div>
-    <div class="scroll"><table>
-      <thead><tr><th class="n">digit</th><th>ka-row</th><th>ṭa-row</th><th>pa-row</th><th>ya-row</th></tr></thead>
-      <tbody>{grid.map((r) => <tr>{r.map((c, i) => (i === 0 ? <td class="n"><b>{c}</b></td> : <td><i>{c}</i></td>))}</tr>)}</tbody>
-    </table></div>
+    <div>
+      <div class="scroll"><table>
+        <thead><tr><th class="n">digit</th><th>ka-row</th><th>ṭa-row</th><th>pa-row</th><th>ya-row</th></tr></thead>
+        <tbody>{grid.map((r) => <tr>{r.map((c, i) => (i === 0 ? <td class="n"><b>{c}</b></td> : <td><i>{c}</i></td>))}</tr>)}</tbody>
+      </table></div>
+      <p class="mute" style="font-size:14.5px"><i>ḷa</i> (<span class="ml" lang="ml">ള</span>) is 9, as Mādhava's sine table requires. Two Malayalam letters have no settled value: here <i>ṟa</i> (<span class="ml" lang="ml">റ</span>) is read as <i>ra</i> (2), and <i>ḻa</i> (<span class="ml" lang="ml">ഴ</span>) is not read at all. A Kerala table by C. Krishnan Namboodiri (namboothiri.com) puts <i>zha</i> and a second <i>ra</i>, presumably <span class="ml" lang="ml">ഴ</span> and <span class="ml" lang="ml">റ</span>, under 0.</p>
+    </div>
   </div></section>
   <section class="band" style="padding-top:0"><div class="wrap">
-    <Verse id="v-nar" title="The last words of the Nārāyaṇīyam: നാരായണീയം" lines={[{ units: ["narayaniyam_line"], end: "॥" }]} what={{ narayaniyam_line: "Kali day 1 712 210" }} acc={{ narayaniyam_line: { text: "28 November 1586 (Julian) counting the first Kali day as day 0; 27 November counting it as day 1", thm: "narayaniyam_date" } }} />
+    <Verse id="v-nar" title="The last words of the Nārāyaṇīyam: നാരായണീയം" lines={[{ units: ["narayaniyam_line"], end: "॥" }]} what={{ narayaniyam_line: "Kali day 1 712 210: 28 November 1586 (Julian calendar) counting the first day of the Kali age as day 0, 27 November counting it as day 1" }} />
     <Theorems names={["sine_rows_iast", "malayalam_chillu_spellings", "lla_is_nine", "narayaniyam_day", "narayaniyam_date", "whish_date", "narayaniyam_weekdays", "melakarta_by_rule", "melakarta_first_consonant", "simhendramadhyamam"]} />
   </div></section>
 </Base>
@@ -52,17 +56,26 @@ const grid = [["1", "ka", "ṭa", "pa", "ya"], ["2", "kha", "ṭha", "pha", "ra"
   const $ = (id: string) => document.getElementById(id)!;
   const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
   let rule = "last";
-  const presets: [string, string][] = [["7½° (roman letters)", V.iast[1]], ["7½° (Malayalam)", V.mal[1]], ["15°, one third low", V.mal[3]], ["33¾°, with ḷa", V.iast[8]], ["Sadratnamālā π", V.sadratna.iast], ["Karaṇapaddhati π", V.karana.circumference], ["Nārāyaṇīyam", "ആയുരാരോഗ്യസൗഖ്യം"], ["vidvān", "vidvān"], ["cakra·vākam, rāga 16: try both rules", "cakra"], ["Devanagari", V.dev[0]]];
+  const presets: [string, string, string?][] = [["7½° (roman letters)", V.iast[1]], ["7½° (Malayalam)", V.mal[1]], ["15°, one third low", V.mal[3]], ["33¾°, with ḷa", V.iast[8]], ["Sadratnamālā π", V.sadratna.iast], ["Karaṇapaddhati π", V.karana.circumference], ["Nārāyaṇīyam", "ആയുരാരോഗ്യസൗഖ്യം", "a day count, not an angle: Kali day 1 712 210 (see below)"], ["vidvān", "vidvān"], ["cakra·vākam, rāga 16: try both rules", "cakra"], ["Devanagari", V.dev[0]]];
+  // What is read: Unicode NFC, small letters, and any run of spaces (tabs, no-break spaces) as one space.
+  const clean = (s: string) => s.toLowerCase().normalize("NFC").replace(/\s+/g, " ").trim();
   $("presets").innerHTML = presets.map(([l], i) => `<button class="chip" data-p="${i}">${esc(l)}</button>`).join("");
   $("presets").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>(".chip"); if (b) { ($("kin") as HTMLInputElement).value = presets[+b.dataset.p!][1]; read(); } });
   function read() {
-    const s = ($("kin") as HTMLInputElement).value, r: any = D.read(s, "auto", rule);
+    const s = clean(($("kin") as HTMLInputElement).value), r: any = D.read(s, "auto", rule);
+    if (!s) { for (const id of ["kscript", "ksyl", "kval", "ksexa", "klean"]) $(id).textContent = ""; return; }
     $("kscript").textContent = "script: " + r.script;
     $("ksyl").innerHTML = (r.syllables || []).map((x: any) => `<div><span class="t">${esc(x.text || "·")}</span><span class="k">${esc(x.key || "vowel")}</span><span class="d">${x.digit === null ? "?" : x.digit}</span></div>`).join("");
-    if (!r.ok) { $("kval").textContent = s.trim() ? "cannot read" : ""; $("ksexa").textContent = r.error || ""; $("klean").textContent = ""; return; }
+    if (!r.ok) { $("kval").textContent = "cannot read"; $("ksexa").textContent = r.error || ""; $("klean").textContent = ""; return; }
     const v = r.value.toString(), n = Number(r.value);
     $("kval").textContent = v;
-    $("ksexa").textContent = r.digits.length >= 7 && r.digits.length <= 8 ? `as arcminutes, seconds, thirds: ${Math.floor(n / 1e4)}′ ${String(Math.floor(n / 100) % 100).padStart(2, "0")}″ ${String(n % 100).padStart(2, "0")}‴` : `${r.digits.length} syllables`;
+    // Under the sine table's rule (the last consonant), a 7- or 8-syllable reading may be a table
+    // entry in arcminutes, seconds and thirds, but only if its seconds and thirds are below 60;
+    // say so as a possibility, not as what the text is.
+    const nd = r.digits.length, sec = Math.floor(n / 100) % 100, thi = n % 100;
+    const count = `${nd} syllable${nd === 1 ? "" : "s"}`;
+    const known = rule === "last" ? presets.find((p) => clean(p[1]) === s)?.[2] : undefined;
+    $("ksexa").textContent = known ? `${count}; ${known}` : rule === "last" && nd >= 7 && nd <= 8 && sec < 60 && thi < 60 ? `${count}; if this is a sine-table entry: ${Math.floor(n / 1e4)}′ ${String(sec).padStart(2, "0")}″ ${String(thi).padStart(2, "0")}‴` : count;
     const fn = r.script === "iast" ? "ofIAST" : r.script === "malayalam" ? "ofMalayalam" : r.script === "devanagari" ? "ofDevanagari" : `ofScript .${r.script}`;
     $("klean").textContent = rule === "last" ? `example : ${fn} "${s}" = some ${v} := by decide +kernel` : "-- first-consonant rule: see melakarta .first";
   }

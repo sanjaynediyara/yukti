@@ -11,14 +11,15 @@ import Theorems from "../components/Theorems.astro";
   </div></header>
   <section class="band" style="padding-top:0"><div class="wrap two">
     <div>
-      <h2>Drag the corners</h2>
-      <p>The sides change, and the radius computed from them alone does not: it is always the radius of the circle.</p>
+      <h2>Move the corners</h2>
+      <p>Drag a corner, or choose one below the figure and move it with the buttons. The sides change, and the radius computed from them alone does not: it is always the radius of the circle.</p>
       <p>Lean proves the rule for any four points on a circle, taken in order, with the sides measured as distances and the area by the shoelace formula, from the corners' coordinates. The proof is a modern one, not a derivation from the Kerala texts: each side is 2R times the sine of half its arc, and the rule follows from identities between those sines, with <b>Brahmagupta's formula</b> for the area, K² = (s−a)(s−b)(s−c)(s−d), as a step. Alongside it, from the same identities, Lean proves the older results the rule is classically derived from: <b>Ptolemy's theorem</b> pq = ac + bd for the diagonals p and q (dashed), and the rule for each diagonal from the four sides, p²(ab + cd) = (ac + bd)(ad + bc).</p>
       <p>Parameśvara (<span class="ml">പരമേശ്വരൻ</span>) was <Nm k="madhava" />'s student and lived at <Nm k="alattiyur" /> on the north bank of the Nila (<span class="ml">നിള</span>); he kept records of eclipses for half a century, and his son <Nm k="damodara" /> taught <Nm k="nilakantha" />. R. C. Gupta set out his priority for the rule, with Parameśvara's own text of it, in "Parameshvara's rule for the circumradius of a cyclic quadrilateral", <i>Historia Mathematica</i> 4 (1977) 67–74.</p>
     </div>
     <div>
-      <div class="fig" id="quad" style="min-height:340px" role="img" aria-label="A quadrilateral inscribed in a circle; its corners can be dragged around the circle"></div>
-      <div class="nums" id="quadnums"></div>
+      <div class="fig" id="quad" style="min-height:340px" role="img" aria-label="A quadrilateral inscribed in a circle; its corners can be dragged around the circle, or moved with the buttons below"></div>
+      <div class="ctl"><label for="qcorner">Corner</label><select id="qcorner"><option value="0">between d and a</option><option value="1">between a and b</option><option value="2">between b and c</option><option value="3">between c and d</option></select><button id="qccw" type="button" aria-label="Move the corner anticlockwise">↺</button><button id="qcw" type="button" aria-label="Move the corner clockwise">↻</button></div>
+      <div class="nums" id="quadnums" aria-live="polite"></div>
     </div>
   </div></section>
   <section class="band"><div class="wrap">
@@ -35,15 +36,23 @@ import Theorems from "../components/Theorems.astro";
     $("quadnums")!.innerHTML = `<span>sides a, b, c, d</span><span>${[r.a, r.b, r.c, r.d].map((x) => x.toFixed(3)).join(", ")}</span><span>Parameśvara's R, from the sides</span><span>${r.R.toFixed(9)}</span><span>true radius</span><span>1.000000000</span><span>Ptolemy: pq, and ac + bd</span><span>${(r.p * r.q).toFixed(9)}, ${(r.a * r.c + r.b * r.d).toFixed(9)}</span><span>Brahmagupta's area</span><span>${r.brahma.toFixed(6)}</span><span>area from the corners (shoelace)</span><span>${r.shoelace.toFixed(6)}</span>`;
   });
   const norm = (x: number) => ((x % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+  // Move corner i to angle t, keeping the corners in order and apart.
+  const move = (i: number, t: number) => {
+    const prev = th[(i + 3) % 4], next = th[(i + 1) % 4], span = norm(next - prev), off = norm(t - prev);
+    if (off > 0.08 && off < span - 0.08) { th[i] = norm(t); draw(); }
+  };
   // Only the corners are draggable: a touch that starts anywhere else in the figure scrolls the page.
   box.addEventListener("touchstart", (e) => { if ((e.target as Element).closest("[data-q]")) e.preventDefault(); }, { passive: false });
   box.addEventListener("pointerdown", (e) => { const q = (e.target as Element).closest<SVGElement>("[data-q]"); if (!q) return; drag = +q.dataset.q!; box.setPointerCapture(e.pointerId); e.preventDefault(); });
   box.addEventListener("pointermove", (e) => {
     if (drag < 0) return;
     const rc = box.getBoundingClientRect(), t = Math.atan2(-(e.clientY - rc.top - rc.height / 2), e.clientX - rc.left - rc.width / 2);
-    const prev = th[(drag + 3) % 4], next = th[(drag + 1) % 4], span = norm(next - prev), off = norm(t - prev);
-    if (off > 0.08 && off < span - 0.08) { th[drag] = norm(t); draw(); }
+    move(drag, t);
   });
+  // The same moves from the keyboard: pick a corner, then step it round the circle.
+  const corner = $("qcorner") as HTMLSelectElement;
+  $("qccw")!.addEventListener("click", () => { const i = +corner.value; move(i, th[i] + 0.05); });
+  $("qcw")!.addEventListener("click", () => { const i = +corner.value; move(i, th[i] - 0.05); });
   ["pointerup", "pointercancel"].forEach((ev) => box.addEventListener(ev, () => { drag = -1; }));
 </script>
 <style>

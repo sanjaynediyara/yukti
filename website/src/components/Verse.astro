@@ -43,12 +43,14 @@ for (const l of lines) for (const k of l.units) {
   };
 }
 const T = tail ? (display as unknown as Record<string, Script>)[tail.key] : null;
+// A box with only a tail (no numbered lines) has nothing to click, so it gets no detail panel.
+const clickable = lines.some((l) => l.units.length > 0);
 ---
 <div class="verse-box panel" id={id} data-script="ml">
   <div class="vhead">
     <h3>{title}</h3>
     <div class="vtog" role="group" aria-label="Script">
-      <button data-s="ml" aria-pressed="true">മലയാളം</button><button data-s="dev" aria-pressed="false">देवनागरी</button><button data-s="iast" aria-pressed="false">Roman</button>
+      <button data-s="ml" aria-pressed="true" lang="ml">മലയാളം</button><button data-s="dev" aria-pressed="false" lang="sa">देवनागरी</button><button data-s="iast" aria-pressed="false">Roman</button>
     </div>
   </div>
   {meter && <p class="vmeter">{meter}</p>}
@@ -72,29 +74,31 @@ const T = tail ? (display as unknown as Record<string, Script>)[tail.key] : null
       </div>
     )}
   </div>
-  <div class="vdetail" aria-live="polite"><p class="mute">Click a line to see how it reads, what it means, and its proof.</p></div>
+  {clickable && <div class="vdetail" aria-live="polite"><p class="mute">Click a line to see how it reads, what it means, and its proof.</p></div>}
   <script type="application/json" class="vdata" set:html={JSON.stringify(info)} />
 </div>
 
 <script>
   const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
   const cls = (s: string) => (s === "ml" ? "ml" : s === "dev" ? "dv" : "ia");
+  // The language tag of each script, so that the text keeps it after the script is switched.
+  const lg = (s: string) => (s === "ml" ? "sa-Mlym" : s === "dev" ? "sa-Deva" : "sa-Latn");
   document.querySelectorAll<HTMLElement>(".verse-box").forEach((box) => {
     const data = JSON.parse(box.querySelector(".vdata")!.textContent || "{}");
-    const detail = box.querySelector<HTMLElement>(".vdetail")!;
+    const detail = box.querySelector<HTMLElement>(".vdetail");
     const setScript = (s: string) => {
       box.dataset.script = s;
-      box.querySelectorAll<HTMLElement>("[data-ml]").forEach((e) => { e.innerHTML = `<span class="${cls(s)}">${esc(e.dataset[s] || "")}</span>`; });
+      box.querySelectorAll<HTMLElement>("[data-ml]").forEach((e) => { e.innerHTML = `<span class="${cls(s)}" lang="${lg(s)}">${esc(e.dataset[s] || "")}</span>`; });
       box.querySelectorAll<HTMLElement>(".vtog button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.s === s)));
     };
     box.querySelectorAll<HTMLElement>(".vtog button").forEach((b) => b.addEventListener("click", () => setScript(b.dataset.s!)));
-    box.querySelectorAll<HTMLElement>(".u").forEach((u) => u.addEventListener("click", () => {
+    if (detail) box.querySelectorAll<HTMLElement>(".u").forEach((u) => u.addEventListener("click", () => {
       box.querySelectorAll(".u").forEach((x) => x.classList.toggle("on", x === u));
       const d = data[u.dataset.k!];
-      const syl = d.syl.map(([t, k, g]: [string, string, number]) => `<span class="sy"><span class="t ml">${esc(t || "·")}</span><span class="k">${esc(k || "vowel")}</span><span class="g">${g}</span></span>`).join("");
+      const syl = d.syl.map(([t, k, g]: [string, string, number]) => `<span class="sy"><span class="t ml" lang="sa-Mlym">${esc(t || "·")}</span><span class="k">${esc(k || "vowel")}</span><span class="g">${g}</span></span>`).join("");
       const proof = (p: { name: string; url: string | null }, label: string) => p.url ? `<a href="${p.url}">${label} →</a>` : `<code>${esc(p.name)}</code>`;
       detail.innerHTML = `
-        <div class="vd-head"><span class="ml big-ml">${esc(d.ml)}</span><span class="dv">${esc(d.dev)}</span><i>${esc(d.iast)}</i></div>
+        <div class="vd-head"><span class="ml big-ml" lang="sa-Mlym">${esc(d.ml)}</span><span class="dv" lang="sa-Deva">${esc(d.dev)}</span><i lang="sa-Latn">${esc(d.iast)}</i></div>
         ${d.gloss ? `<p><b>Sense:</b> ${esc(d.gloss)}</p>` : ""}
         <div class="syls">${syl}</div>
         <p>Read right to left: <b class="mono">${esc(d.value)}</b>${d.what ? ` = ${esc(d.what)}` : ""}</p>
@@ -114,9 +118,9 @@ const T = tail ? (display as unknown as Record<string, Script>)[tail.key] : null
   .vtog button{min-height:36px;padding:4px 10px;font-size:14px}
   .vlines{display:grid;gap:6px;font-size:clamp(18px,2.2vw,23px);line-height:1.5}
   .vline{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 4px}
-  .u{all:unset;cursor:pointer;padding:1px 6px;border-radius:6px;border-bottom:2px dotted var(--leaf2)}
+  .u{all:unset;cursor:pointer;padding:1px 6px;border-radius:6px;border-bottom:2px dotted var(--leafline);overflow-wrap:anywhere}
   .u:hover,.u:global(.on){background:var(--leaf);color:var(--leafink)}
-  .u:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+  .u:focus-visible{outline:3px solid var(--leafline);outline-offset:2px}
   .vend{color:var(--mute);padding:0 4px}
   .vgroup{display:grid;gap:0}
   .vscan{font:14px/1.3 "Noto Sans",sans-serif;color:var(--mute);letter-spacing:.06em;padding-left:8px;white-space:pre-wrap}
@@ -124,8 +128,9 @@ const T = tail ? (display as unknown as Record<string, Script>)[tail.key] : null
   .vmeter{margin:-4px 0 10px;font-size:15px;color:var(--mute)}
   .vdetail :global(.vemend){border-left:3px solid var(--red);padding:6px 10px;margin:8px 0;background:var(--bg);font-size:15px}
   .vtail{margin-top:10px;border-top:1px dashed var(--rule);padding-top:8px}
+  .vtail .t{overflow-wrap:anywhere}
   .vtail .mute{font-size:15px}
-  .vdetail{margin-top:14px;border-top:1px solid var(--rule);padding-top:12px;font-size:16px}
+  .vdetail{margin-top:14px;border-top:1px solid var(--rule);padding-top:12px;font-size:16px;overflow-wrap:anywhere}
   .vdetail :global(.vd-head){display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-bottom:6px}
   .vdetail :global(.big-ml){font-size:22px}
   .vdetail :global(.syls){display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}

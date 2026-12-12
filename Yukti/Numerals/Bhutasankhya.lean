@@ -49,7 +49,9 @@ def value : String → Option Nat
   | "vibudha" | "sura" | "deva" => some 33
   | _ => none
 
-/-- The number of decimal digits a word fills (`0` fills one place). -/
+/-- The number of places a word fills: one below 10 (so `0` fills one place), two below 100,
+and three otherwise. This is the number of decimal digits only below 1000; no word in the
+dictionary is worth more than 33, so the cap never matters for a reading here. -/
 def width (v : Nat) : Nat := if v < 10 then 1 else if v < 100 then 2 else 3
 
 /-- Join word-values, first word lowest: `[33, 2]` is `233`. -/

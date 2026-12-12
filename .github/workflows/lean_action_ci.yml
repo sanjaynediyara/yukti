@@ -19,9 +19,13 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      # No sorry / native_decide / new axioms; every theorem uses only Lean's standard axioms; the
-      # reconstructed proofs do not depend on Mathlib's own proofs of the series.
-      - name: Audit
+      # No sorry / native_decide / new axioms; every file under Yukti/ is imported by Yukti.lean;
+      # every theorem uses only Lean's standard axioms; the reconstructed proofs do not depend on
+      # Mathlib's own proofs of the series; and every module is replayed through Lean's kernel by
+      # `leanchecker`. That is the official lean4checker, which since Lean v4.28.0 ships with every
+      # toolchain (its old repository is deprecated and has no tag for this one), so it always
+      # matches lean-toolchain and needs nothing in lakefile.toml or the Lake manifest.
+      - name: Audit, with kernel replay
         run: sh tools/audit.sh
       # The website's JavaScript decoder must give Lean's answer on every test reading, and must
       # detect the script of a verse pasted with its punctuation.

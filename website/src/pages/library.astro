@@ -6,12 +6,14 @@ const everything = allTheorems();
 const all = everything.filter((t) => t.module !== "Yukti.Verses.Lines");
 const perLine = everything.length - all.length;
 const groups = [...new Set(all.map((t) => t.module))].map((m) => ({ m, list: all.filter((t) => t.module === m) }));
+// Searchable text with Latin diacritics removed, so that "sankalita" finds "saṅkalita".
+const fold = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 ---
 <Base title="The library" description="Every documented theorem of the Yukti Lean 4 library, with its statement as Lean prints it.">
   <header class="band"><div class="wrap">
     <h1>The library</h1>
     <p class="lede">All {all.length} documented theorems, exported from Lean when this site was built: each with its explanation and its statement exactly as Lean prints it. <code>Findings.lean</code> restates the main findings; supporting results are in the modules. A further {perLine} theorems, one for each line of each verse, are linked from the verses themselves.</p>
-    <div style="margin-top:16px;max-width:560px"><input type="search" id="q" placeholder="Search names and explanations, e.g. sthaulya, Malayalam, π" aria-label="Search theorems" /></div>
+    <div style="margin-top:16px;max-width:560px"><input type="search" id="q" placeholder="Search names and explanations, e.g. sthaulya, Malayalam, π (accents optional)" aria-label="Search theorems" /></div>
     <p class="mute" id="count" style="margin-top:8px"></p>
   </div></header>
   <section class="band" style="padding-top:0"><div class="wrap">
@@ -20,7 +22,7 @@ const groups = [...new Set(all.map((t) => t.module))].map((m) => ({ m, list: all
         <h2 style="font-size:26px">{filePath(g.m)}</h2>
         <div class="thms">
           {g.list.map((t) => (
-            <div class="thm" id={t.name} data-s={(t.name + " " + t.doc).toLowerCase()}>
+            <div class="thm" id={t.name} data-s={fold(t.name + " " + t.doc)}>
               <span class="nm">{shortName(t.name)}</span><span class="where">line {t.line}</span>
               <div class="doc" set:html={renderDoc(t.doc)} />
               <details><summary>Statement, as Lean prints it</summary><pre>{t.type}</pre></details>
@@ -36,7 +38,7 @@ const groups = [...new Set(all.map((t) => t.module))].map((m) => ({ m, list: all
   const q = document.getElementById("q") as HTMLInputElement, count = document.getElementById("count")!;
   const items = [...document.querySelectorAll<HTMLElement>(".thm")];
   const run = () => {
-    const s = q.value.trim().toLowerCase();
+    const s = q.value.trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     let n = 0;
     items.forEach((e) => { const ok = !s || e.dataset.s!.includes(s); e.hidden = !ok; if (ok) n++; });
     document.querySelectorAll<HTMLElement>(".grp").forEach((g) => { g.hidden = !g.querySelector(".thm:not([hidden])"); });

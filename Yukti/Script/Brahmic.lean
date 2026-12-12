@@ -9,8 +9,9 @@ the alphabet. So one reader serves all four scripts the Kerala school's verses a
 
 How a written syllable becomes sounds:
 
-* a consonant letter followed by the *virāma* (Malayalam *candrakkala* `്`) is a bare
-  consonant, which joins the next one in a cluster;
+* a consonant letter followed by the *virāma* (Malayalam *candrakkala* `്`, or one of the two
+  older Malayalam viramas, the vertical bar U+0D3B and the circle U+0D3C) is a bare consonant,
+  which joins the next one in a cluster;
 * a consonant letter followed by a vowel sign ends the syllable with that vowel;
 * a consonant letter followed by anything else carries the inherent `a`;
 * an independent vowel letter is a vowel.
@@ -74,12 +75,15 @@ def classify (sc : Script) (chr : Char) : Option Atom :=
     let o := u - sc.base
     if 0x15 ≤ o && o ≤ 0x39 then (consonantRow[o - 0x15]?).map Atom.cons
     else if (0x05 ≤ o && o ≤ 0x14) || o == 0x60 || o == 0x61 then some .vowelLetter
-    else if o == 0x4D then some .virama
+    -- the virāma; in Malayalam also the older vertical-bar and circular viramas (U+0D3B,
+    -- U+0D3C), which Unicode classes as vowel killers
+    else if o == 0x4D || (sc == .malayalam && (o == 0x3B || o == 0x3C)) then some .virama
     else if sc == .malayalam && o == 0x4E then some (.bare r)   -- dot reph `ൎ`
     else if sc == .malayalam && (chillu o).isSome then (chillu o).map Atom.bare
     else if (0x3E ≤ o && o ≤ 0x4C) || (0x55 ≤ o && o ≤ 0x57) || o == 0x62 || o == 0x63 then
       some .vowelSign
-    -- candrabindu, anusvāra, visarga, nukta, avagraha, native digits: no sound here
+    -- candrabindu, anusvāra, visarga, nukta (offset 0x3C in Devanagari, Telugu and Kannada; in
+    -- Malayalam it is the circular virama, above), avagraha, native digits: no sound here
     else if o ≤ 0x03 || o == 0x3C || o == 0x3D || (0x66 ≤ o && o ≤ 0x6F) then some .skip
     else none
 
@@ -99,6 +103,12 @@ def atomsToToks : List Atom → List Tok
 spaces, anusvāra) are removed first, so they never separate a consonant from its vowel sign. -/
 def brahmic (sc : Script) (s : String) : Option (List Tok) :=
   (s.toList.mapM (classify sc)).map fun atoms => atomsToToks (atoms.filter (· != .skip))
+
+/-- Malayalam's older viramas, the vertical bar (U+0D3B) and the circle (U+0D3C), read like the
+*candrakkala*; in Devanagari the same offset, 0x3C, is the nukta and has no sound. -/
+example : brahmic .malayalam "ശ\u0D3Cരേഷ\u0D3Bഠം" = brahmic .malayalam "ശ്രേഷ്ഠം" ∧
+    brahmic .devanagari "क\u093C" = brahmic .devanagari "क" := by
+  decide +kernel
 
 /-! ## Chillu letters read as the consonant with *virāma* -/
 

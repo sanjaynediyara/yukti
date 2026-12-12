@@ -11,8 +11,13 @@ The rule, as Śaṅkaravarman states it in the *Sadratnamālā* (c. 1820):
 
 "`na`, `ña` and the vowels are zero; the numbers are `ka`, `ṭa`, `pa`, `ya` and those after
 them. In a conjunct, the last consonant is the number; a consonant without a vowel is not
-counted." And the digits are read leftward: *aṅkānāṃ vāmato gatiḥ*, so the first syllable is
-the units digit.
+counted." That the digits are read leftward is a separate, common maxim, not part of his verse:
+*aṅkānāṃ vāmato gatiḥ*, "numbers go to the left" (quoted in Wikipedia, *Katapayadi system*), so
+the first syllable is the units digit.
+
+Here a consonant without a vowel is left uncounted only at the end of the text. Inside a text,
+as in recitation, it joins the next vowel even across a space: in `vidvān asti` the `n` and the
+following `a` make the syllable `na`.
 
 | digit | ka-row | ṭa-row | pa-row | ya-row |
 |---|---|---|---|---|
@@ -71,7 +76,8 @@ inductive Rule where
   deriving DecidableEq, Repr
 
 /-- Split sounds into syllables: each syllable is the cluster of consonants before a vowel.
-Consonants after the last vowel are dropped: a consonant without a vowel is not counted. -/
+Spaces have already been dropped, so a consonant without a vowel at the end of a word joins the
+first vowel of the next word. Only consonants after the last vowel of the text are dropped. -/
 def syllablesAux : List Consonant → List Tok → List (List Consonant)
   | _, [] => []
   | acc, .cons x :: rest => syllablesAux (acc ++ [x]) rest
@@ -140,6 +146,10 @@ def sexagesimal (x : Nat) : Nat := (x / 10000) * 3600 + (x / 100 % 100) * 60 + x
 /-! ## The examples on the page -/
 
 example : ofIAST "āyurārogyasaukhyam" = some 1712210 := by decide +kernel
+
+/-- A bare consonant joins the next word's first vowel: `vidvān asti` reads as
+`vi dvā na sti`, four syllables, and its final `n` is dropped only at the end of the text. -/
+example : ofIAST "vidvān asti" = some 6044 ∧ ofIAST "vidvān" = some 44 := by decide +kernel
 
 end Katapayadi
 

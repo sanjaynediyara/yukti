@@ -44,9 +44,9 @@ runs as follows. This file follows its outline and says where it departs from it
    negligible once `n` is very large, Lean keeps an inequality for every `n` and only then lets
    `n` grow. Because the correction in step 3 is *subtracted*, an upper bound for the sines
    gives a lower bound, and a lower bound an upper one. Starting from `sin u ≤ u`, this proves
-   the pattern Mādhava's series is known for: for `u ≥ 0`, the partial sums with an odd number
-   of terms lie above the sine, those with an even number below (`madhava_sine_bracket`, from
-   `sineBracket`).
+   a property of the series that the text does not state: for `u ≥ 0`, the partial sums with an
+   odd number of terms lie above the sine, those with an even number below
+   (`madhava_sine_bracket`, from `sineBracket`).
 6. **Conclusion.** So, for `u ≥ 0`, the error after `m ≥ 1` terms is at most the next term,
    `|sin u − (u − u³/3! + ⋯)| ≤ u^(2m+1)/(2m+1)!` (`sine_error`), which tends to `0`; since
    both sides are odd in `u`, the series sums to the sine for every real `s`
@@ -382,7 +382,7 @@ theorem sineBracket_succ {m : ℕ} (hm : SineBracket m) : SineBracket (m + 1) :=
   rw [mul_sub]
   linarith
 
-/-- The pattern holds for every number of terms `m ≥ 1`. -/
+/-- The bracket holds for every number of terms `m ≥ 1`. -/
 theorem sineBracket (m : ℕ) (hm : 1 ≤ m) : SineBracket m := by
   induction m with
   | zero => omega
@@ -391,8 +391,10 @@ theorem sineBracket (m : ℕ) (hm : 1 ≤ m) : SineBracket m := by
     · exact sineBracket_one
     · exact sineBracket_succ (ih h)
 
-/-- **Mādhava's pattern.** For `u ≥ 0`, the partial sums of `u − u³/3! + u⁵/5! − ⋯` with an
-even number of terms lie below `sin u`, and those with an odd number of terms above it. -/
+/-- **The partial sums bracket the sine.** For `u ≥ 0`, the partial sums of
+`u − u³/3! + u⁵/5! − ⋯` with an even number of terms lie below `sin u`, and those with an odd
+number of terms above it. (A property of the series proved here; the *Yuktibhāṣā* does not state
+it.) -/
 theorem madhava_sine_bracket (i : ℕ) {u : ℝ} (hu : 0 ≤ u) :
     sinePartial (2 * i + 2) u ≤ sin u ∧ sin u ≤ sinePartial (2 * i + 1) u := by
   have h1 := sineBracket (2 * i + 2) (by omega) u hu
@@ -433,6 +435,18 @@ lemma sinePartial_neg (m : ℕ) (u : ℝ) : sinePartial m (-u) = -sinePartial m 
   simp only [sinePartial, ← Finset.sum_neg_distrib]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [Odd.neg_pow (odd_two_mul_add_one j)]; ring
+
+/-- The same bound for every real `u`: `|sin u − (u − u³/3! + ⋯)| ≤ |u|^(2m+1)/(2m+1)!`, since
+both the sine and its partial sums are odd. -/
+theorem sine_error_abs (m : ℕ) (hm : 1 ≤ m) (u : ℝ) :
+    |sin u - sinePartial m u| ≤ |u| ^ (2 * m + 1) / ((2 * m + 1)! : ℝ) := by
+  rcases le_total 0 u with hu | hu
+  · rw [abs_of_nonneg hu]
+    exact sine_error m hm hu
+  · have h := sine_error m hm (neg_nonneg.mpr hu)
+    rw [sinePartial_neg, sin_neg,
+      show -sin u - -sinePartial m u = -(sin u - sinePartial m u) by ring, abs_neg] at h
+    rwa [abs_of_nonpos hu]
 
 lemma tendsto_sinePartial_nonneg {u : ℝ} (hu : 0 ≤ u) :
     Tendsto (fun m => sinePartial m u) atTop (𝓝 (sin u)) := by

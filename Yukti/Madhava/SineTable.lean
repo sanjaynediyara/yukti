@@ -15,9 +15,9 @@ Each quarter-verse hides one number in the *kaṭapayādi* code: eight syllables
 give arcminutes, arcseconds and thirds (`1‴ = 1/60″`). The numbers are *R-sines*: `R · sin θ`
 for a circle whose circumference is `21600′`, so `R = 10800/π ≈ 3437′44″48‴`. The verses survive in
 Nīlakaṇṭha Somayājī's *Āryabhaṭīyabhāṣya* and Śaṅkara Vāriyar's *Laghuvivṛti* (on
-*Tantrasaṅgraha* 2; Trivandrum Sanskrit Series 188, p. 19); Mādhava's own work is lost. The
-decoded numbers are `Yukti.Madhava.sineTable`, in thirds; `Yukti.Verses.SineTable` proves the
-verses decode to them.
+*Tantrasaṅgraha* 2; Trivandrum Sanskrit Series 188, p. 19). The work of Mādhava's that contained
+them has not been found, though a few of his other works survive. The decoded numbers are
+`Yukti.Madhava.sineTable`, in thirds; `Yukti.Verses.SineTable` proves the verses decode to them.
 
 ## What is proved here
 

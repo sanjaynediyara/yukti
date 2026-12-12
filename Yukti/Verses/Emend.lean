@@ -121,8 +121,9 @@ def arcsinSixthProposed : String := "śreṣṭhakaḷatramamāśādhātrī dhū
 Krishnachandran (arXiv:2411.08296v1, §6.2), the sixth half-line, *śreṣṭhakaḷatramamāśādhātrī
 dhūpo'gnīnāmbutilavanagaḥ*, has a long `ī` in *agnīnām* and 31 morae, one more than *gīti*
 allows (`Yukti.Chandas.arcsin_verse_meter`). Read with *agninā* (short `i`), that is
-*…dhūpo'gnināmbutilavanagaḥ*, the half-line is a correct *gīti* half of 30 morae, with a syllable
-ending at the 12th mora as in the other five; and the entry *dhūpo'gnināmbu* still reads `30019`
+*…dhūpo'gnināmbutilavanagaḥ*, the half-line is a correct *gīti* half of 30 morae by the test of
+`Yukti.Chandas.gitiHalf`, with a syllable ending at the 12th mora as in the other five (though,
+like the third to fifth, with no space there); and the entry *dhūpo'gnināmbu* still reads `30019`
 (300′19″), since a vowel carries no digit. This is a proposal only: the printed text has the long
 `ī`, we have not compared the verse with any manuscript or edition, and `arcsinVerse` is left as
 printed. -/
@@ -233,9 +234,13 @@ whose last consonant is worth 5 (*ṅ*, *ṇ*, *m* or *ś*). None of *ṅidvān*
 *śidvān* is a Sanskrit word, while *vidvān* ("learned") is, so a copying slip is unlikely here too
 (a remark, not a theorem). And with 45 (and the other coefficients as in the verse) Mādhava's sine
 rule no longer returns the radius at 90°: it misses by a third, while with 44 it is exact. So the
-"error" may be deliberate; it may also be the tail of the series folded in
-(`Yukti.Madhava.tail_folded`), or an ordinary slip near a rounding point. Which, Lean cannot say;
-that is why an emendation is shown beside a verse and never applied to it. -/
+"error" may be deliberate, or an ordinary slip near a rounding point (the true value is `44.54‴`).
+Folding the neglected tail of the series into the last coefficient at 90°
+(`Yukti.Madhava.tail_folded`, `43.84‴`) is that same 90° condition worked with unrounded
+numbers, not a further explanation; folded in for the best fit over the whole quadrant instead,
+the tail would also give 44 (about `43.90‴` by least squares in the arc, computed numerically, not
+proved). Which it is, Lean cannot say; that is why an emendation is shown beside a verse and never
+applied to it. -/
 theorem vidvan_emendation_breaks_rule :
     ofIAST "vidvān" = some 44 ∧ digitsOfIAST .last "vidvān" = some [4, 4] ∧
       singleChanges [4, 4] 45 = [(0, 5)] ∧ withDigit 5 = [.nga, .nna, .m, .sha] ∧

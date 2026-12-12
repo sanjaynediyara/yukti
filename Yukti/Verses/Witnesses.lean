@@ -19,16 +19,16 @@ namespace Yukti.Verses.Witnesses
 
 open Yukti.Katapayadi Yukti.Verses
 
-/-- Whish 140 (RAS 142), palm leaf, Malayalam script, image 102 of 104, lower leaf, lines 6–7: the number words as transcribed, split from kurutām, the word before them, which the leaf runs into them (read by Claude, from the image (draft; checked syllable by syllable by a second Claude pass: digit-bearing യു, ഗ്യ, സൌ unsure); not yet checked by a second reader). -/
-def whish140_narayaniyam : String := "ആയുരാരോഗ്യസൌഖ്യം"
+/-- Whish MS 142 (RAS South Indian Sanskrit MS 140), palm leaf, Malayalam script, image 102 of 104, lower leaf, lines 6–7: the number words as transcribed, split from kurutām, the word before them, which the leaf runs into them (read by Claude, from the image (draft; checked syllable by syllable by a second Claude pass: digit-bearing യു, ഗ്യ, സൌ unsure); not yet checked by a second reader). -/
+def whish142_narayaniyam : String := "ആയുരാരോഗ്യസൌഖ്യം"
 
-/-- Whish 140 (RAS 142), palm leaf, Malayalam script: the draft transcription of the Nārāyaṇīyam 100.11, the date words reads `1712210`, the same number as our text. The reading is not yet checked against the original by a second reader. -/
-theorem whish140_narayaniyam_agrees : ofMalayalam whish140_narayaniyam = some 1712210 ∧
-    ofMalayalam whish140_narayaniyam = ofMalayalam narayaniyamMalayalam := by
+/-- Whish MS 142 (RAS South Indian Sanskrit MS 140), palm leaf, Malayalam script: the draft transcription of the Nārāyaṇīyam 100.11, the date words reads `1712210`, the same number as our text. The reading is not yet checked against the original by a second reader. -/
+theorem whish142_narayaniyam_agrees : ofMalayalam whish142_narayaniyam = some 1712210 ∧
+    ofMalayalam whish142_narayaniyam = ofMalayalam narayaniyamMalayalam := by
   decide +kernel
 
 /-- The same transcription read without that split, as മായുരാരോഗ്യസൌഖ്യം, gives `1712215`: where the number word begins is part of the reading, not something the copy shows. -/
-theorem whish140_narayaniyam_unsplit : ofMalayalam "മായുരാരോഗ്യസൌഖ്യം" = some 1712215 := by
+theorem whish142_narayaniyam_unsplit : ofMalayalam "മായുരാരോഗ്യസൌഖ്യം" = some 1712215 := by
   decide +kernel
 
 /-- K. V. Sarma, K. Ramasubramanian, M. D. Srinivas, M. S. Sriram, Gaṇita-Yukti-Bhāṣā, vol. 1 (2008), explanatory notes to chapter 7, p. 233 (and p. 105 for the first two words), prints the values 44‴, 33″ 06‴, 16′ 05″ 41‴, 273′ 57″ 47‴, 2220′ 39″ 40‴ (read by Claude, from the printed text; not yet checked by a second reader). -/

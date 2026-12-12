@@ -1,27 +1,35 @@
 ---
 // Mādhava's verse for the circumference, on a palm leaf; its words become digits read leftward.
-const W: [string, string, number][] = [
-  ["vibudha", "gods", 33], ["netra", "eyes", 2], ["gaja", "elephants", 8], ["ahi", "serpents", 8],
-  ["hutāśana", "fires", 3], ["tri", "three", 3], ["guṇa", "qualities", 3], ["veda", "Vedas", 4],
-  ["bha", "stars", 27], ["vāraṇa", "elephants", 8], ["bāhu", "arms", 2],
+// lang="ml" gives every label in Malayalam, for the Malayalam page.
+interface Props { lang?: "en" | "ml" }
+const { lang = "en" } = Astro.props;
+const ml = lang === "ml";
+// [word in IAST, word in Malayalam script, sense, sense in Malayalam, number]
+const W: [string, string, string, string, number][] = [
+  ["vibudha", "വിബുധ", "gods", "ദേവന്മാർ", 33], ["netra", "നേത്ര", "eyes", "കണ്ണുകൾ", 2], ["gaja", "ഗജ", "elephants", "ആനകൾ", 8], ["ahi", "അഹി", "serpents", "സർപ്പങ്ങൾ", 8],
+  ["hutāśana", "ഹുതാശന", "fires", "അഗ്നികൾ", 3], ["tri", "ത്രി", "three", "മൂന്ന്", 3], ["guṇa", "ഗുണ", "qualities", "ഗുണങ്ങൾ", 3], ["veda", "വേദ", "Vedas", "വേദങ്ങൾ", 4],
+  ["bha", "ഭ", "stars", "നക്ഷത്രങ്ങൾ", 27], ["vāraṇa", "വാരണ", "elephants", "ആനകൾ", 8], ["bāhu", "ബാഹു", "arms", "കൈകൾ", 2],
 ];
+const T = ml
+  ? { figure: "ചുറ്റളവിനുള്ള മാധവന്റെ ശ്ലോകം, ഓരോ വാക്കിന്റെയും സംഖ്യയോടൊപ്പം", caption: "“വ്യാസം ഒമ്പതു നിഖർവമായാൽ ചുറ്റളവ് ഇത്രയാണെന്ന് അറിവുള്ളവർ പറഞ്ഞു.” ക്രിയാക്രമകരിയിൽ മാധവന്റേതായി ഉദ്ധരിച്ചത്.", read: "വലത്തുനിന്ന് ഇടത്തോട്ടു വായിച്ച്" }
+  : { figure: "Mādhava's verse for the circumference, with each word's number", caption: "\"For a diameter of nine nikharva, the wise give this as the circumference.\" Mādhava, quoted in the Kriyākramakarī", read: "read right to left" };
 ---
 <div class="leafbox">
-  <div class="leaf" role="figure" aria-label="Mādhava's verse for the circumference, with each word's number">
+  <div class="leaf" role="figure" aria-label={T.figure}>
     <i class="hole h1"></i><i class="hole h2"></i>
-    <div class="verse">വിബുധനേത്രഗജാഹിഹുതാശനത്രിഗുണവേദഭവാരണബാഹവഃ<br />നവനിഖർവമിതേ വൃതിവിസ്തരേ പരിധിമാനമിദം ജഗദുർബുധാഃ
-      <small>"For a diameter of nine nikharva, the wise give this as the circumference." Mādhava, quoted in the Kriyākramakarī</small></div>
-    <div class="words">
-      {W.map(([s, g, v], i) => (
-        <button class="w" style={`--i:${i}`} data-i={i} aria-label={`${s}, ${g}, ${v}`}>
-          <span class="s">{s}</span><span class="g">{g}</span><span class="v">{v}</span>
+    <div class="verse"><span lang="sa-Mlym">വിബുധനേത്രഗജാഹിഹുതാശനത്രിഗുണവേദഭവാരണബാഹവഃ<br />നവനിഖർവമിതേ വൃതിവിസ്തരേ പരിധിമാനമിദം ജഗദുർബുധാഃ</span>
+      <small class:list={[{ mlcap: ml }]}>{T.caption}</small></div>
+    <div class:list={["words", { mlw: ml }]}>
+      {W.map(([s, m, g, gm, v], i) => (
+        <button class="w" style={`--i:${i}`} data-i={i} aria-label={`${ml ? m : s}, ${ml ? gm : g}, ${v}`}>
+          {ml ? <span class="s" lang="sa-Mlym">{m}</span> : <span class="s" lang="sa-Latn">{s}</span>}<span class="g">{ml ? gm : g}</span><span class="v">{v}</span>
         </button>
       ))}
     </div>
   </div>
   <div class="readout">
-    <div class="digits" aria-label="2827433388233">{[...W.keys()].reverse().map((i) => <span data-i={i}>{W[i][2]}</span>)}</div>
-    <div class="eq">read right to left, ÷ <b>9 × 10¹¹</b> = <b>3.1415926535<span class="red">922</span>…</b> · π = <b>3.14159265358979…</b></div>
+    <div class="digits" aria-label="2827433388233">{[...W.keys()].reverse().map((i) => <span data-i={i}>{W[i][4]}</span>)}</div>
+    <div class="eq">{T.read}, ÷ <b>9 × 10¹¹</b> = <b>3.1415926535<span class="red">922</span>…</b> · π = <b>3.14159265358979…</b></div>
   </div>
 </div>
 <script>
@@ -39,6 +47,10 @@ const W: [string, string, number][] = [
   .w .s{font:italic 15px/1.2 "Tiro Devanagari Sanskrit",serif;display:block}
   .w .g{font-size:12.5px;display:block;opacity:.8}
   .w .v{font:700 20px/1.3 "JetBrains Mono",monospace;display:block}
+  .words.mlw .s{font:700 15px/1.4 "Noto Serif Malayalam",serif}
+  .words.mlw .g{font:12px/1.4 "Noto Sans Malayalam",sans-serif}
+  .words.mlw .s,.words.mlw .g{overflow-wrap:anywhere}
+  .verse small.mlcap{font:400 clamp(14px,1.5vw,17px)/1.6 "Noto Sans Malayalam",sans-serif}
   .readout{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-top:18px}
   .digits{font:600 clamp(24px,3.6vw,44px)/1.2 "JetBrains Mono",monospace}
   .digits span{border-radius:4px;transition:background .2s}

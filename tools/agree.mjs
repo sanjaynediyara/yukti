@@ -26,7 +26,12 @@ const extra = ["ഹിമാദ്രിര്‍വേദഭാവനഃ", "ഹ
   // Nārāyaṇīyam words, two variant sine lines and the proposed arcsine half-line
   "ഹിമാദ്രിൎവേദഭാവനഃ", "ഛന്നഭോഗാശയാമ്ബികാ", "രാത്രൌ ദര്പണമഭ്രാങ്ഗം", "നാഗസ്തുങ്ഗനഖോ ബലീ",
   "മായുരാരോഗ്യസൌഖ്യം", "śaśī rātrau himāhārō", "chāyālayō gajō nīlō",
-  "śreṣṭhakaḷatramamāśādhātrī dhūpo'gnināmbutilavanagaḥ"];
+  "śreṣṭhakaḷatramamāśādhātrī dhūpo'gnināmbutilavanagaḥ",
+  // decomposed (NFD) text, which both readers take as given: a combining macron is accepted, any
+  // other combining mark refused (the page normalises to NFC first); Malayalam's older vertical-bar
+  // and circular viramas; a Devanagari nukta; capitals, which both refuse (the page lower-cases)
+  "e\u0304ka", "s\u0301rī", "s\u0301re\u0304s\u0323t\u0323ham\u0307 na\u0304ma",
+  "ശ\u0D3Cരേഷ\u0D3Bഠം നാമ വരിഷ്ഠാനാം", "ക\u0D3Cക", "क\u093Cलम", "Cakravākam", "Śrī"];
 const base = [...new Set([...strings, ...extra])];
 
 // Spoil each string three ways, deterministically.

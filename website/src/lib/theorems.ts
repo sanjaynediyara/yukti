@@ -18,14 +18,16 @@ export function allTheorems(): Thm[] {
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 /** Docstrings are Markdown-lite: `code`, **bold**, *italic*. Bold may contain italics, and italics
- * may run over a line break (not a blank line). */
+ * may run over a line break (not a blank line). A blank line starts a new paragraph; every
+ * paragraph, the first and last included, comes out as a whole <p>…</p>. */
 export function renderDoc(md: string): string {
-  return esc(md)
+  const html = esc(md.trim())
     .replace(/`([^`]+)`/g, "<code>$1</code>")
     .replace(/\*\*((?:[^*]|\*[^*\n]+\*)+)\*\*/g, "<b>$1</b>")
     .replace(/\*([^*\n]+(?:\n(?![ \t]*\n)[^*\n]+)*)\*/g, "<i>$1</i>")
     .replace(/\n\s*\n/g, "</p><p>")
     .replace(/\n/g, " ");
+  return `<p>${html}</p>`;
 }
 
 export const shortName = (n: string) => n.replace(/^Yukti\./, "");

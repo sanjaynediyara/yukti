@@ -50,9 +50,12 @@ Arcs and sines are in arcminutes on Mādhava's circle of radius `R = 10800/π` (
   from the seventh iterate on their first eight coefficients are `1, 1, 3, 12, 55, 273, 1428, 7752`,
   the ternary-tree numbers `(3j)!/(j!(2j+1)!)` (OEIS A001764), as Krishnachandran found
   (`variyar_coefficients`, `g_settled`, `a001764`, `a001764_exact`); every coefficient he lists is
-  right (`variyar_paper_coefficients`, `variyar_s2`). His closed form
-  `(2/√(3t)) sin(⅓ arcsin(3√(3t) x/2))` is a root of `s = x + t s³`, the equation the iteration
-  iterates (`variyar_closed_form`); that the iterates converge to this root is not proved here.
+  right (`variyar_paper_coefficients`, `variyar_s2`). The closed form he quotes for the series,
+  `(2/√(3t)) sin(⅓ arcsin(3√(3t) x/2))`, citing T. Copeland's online note (2012), is the
+  classical trigonometric root of the cubic `t s³ − s + x = 0`; for `x > 0` it is `x G(t x²)`,
+  with `G` the generating function of A001764 in the form the OEIS gives (K. A. Penson, 2001).
+  It is a root of `s = x + t s³`, the equation the iteration iterates (`variyar_closed_form`);
+  that the iterates converge to this root is not proved here.
 * **Nīlakaṇṭha's rule for large sines** (*Tantrasaṅgraha* 2.14; §7). Between two nearby arcs,
   `s₂ − s₁ ≈ 2R (jyā s₂ − jyā s₁)/(kojyā s₂ + kojyā s₁)`. Exactly, the right side is
   `2R tan((s₂ − s₁)/2R)` (`large_arc_identity`); for a step of `225′` the excess is between 289
@@ -251,8 +254,9 @@ theorem variyar_s2 {α : Type*} [CommRing α] (x t : α) :
       x + t * x ^ 3 + 3 * t ^ 2 * x ^ 5 + 3 * t ^ 3 * x ^ 7 + t ^ 4 * x ^ 9 := by
   ring
 
-/-- **The closed form** (Krishnachandran §5.3): `s = (2/√(3t)) · sin(⅓ · arcsin(3√(3t) x/2))`
-solves `s = x + t s³`, the equation Vāriyar's iteration is iterating. -/
+/-- **The closed form** (quoted by Krishnachandran, §5.3, from T. Copeland, 2012):
+`s = (2/√(3t)) · sin(⅓ · arcsin(3√(3t) x/2))` solves `s = x + t s³`, the equation Vāriyar's
+iteration is iterating. -/
 theorem variyar_closed_form {t x : ℝ} (ht : 0 < t) (hy : |3 * √(3 * t) * x / 2| ≤ 1) :
     2 / √(3 * t) * sin (arcsin (3 * √(3 * t) * x / 2) / 3) =
       x + t * (2 / √(3 * t) * sin (arcsin (3 * √(3 * t) * x / 2) / 3)) ^ 3 := by

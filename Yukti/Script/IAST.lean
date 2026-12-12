@@ -9,12 +9,21 @@ consonants and vowels. It accepts both common romanisations:
 * IAST: `e o ṃ ṛ`;
 * ISO 15919, as used by Wikipedia for Mādhava's verses: `ē ō ṁ r̥`.
 
+Where the two differ over the *l*-sounds, the reader follows ISO 15919, as the verses here are
+printed: `ḷ` is the consonant ळ/ള (`lla`, worth 9) and `ḻ` is ഴ (`zha`, which has no kaṭapayādi
+value). So IAST's vocalic `ḷ` (ऌ, as in *kḷpta*) is read as a consonant, which loses a syllable
+and gives a different number; and IAST's `ḻ` for ळ is read as ഴ, so a number reading of it fails.
+Write ळ/ള as `ḷ`.
+
 Aspirates (`kh`, `ṭh`, `bh`, …) and diphthongs (`ai`, `au`) are single sounds. Anusvāra,
 visarga, spaces and punctuation are dropped. Any character not listed here makes the
 reading fail (`none`), so a typo cannot silently become a different number.
 
-Text is expected in Unicode NFC (precomposed letters). Lone combining macrons and accents
-are ignored, so `ē` written as `e` + U+0304 still reads as a vowel.
+Text is expected in Unicode NFC (precomposed letters). Besides the ring of ISO 15919's `r̥`,
+which has no precomposed form, the one combining mark accepted is the macron (U+0304), which
+only lengthens a vowel: `ē` written as `e` + U+0304 still reads as a vowel. Any other decomposed
+diacritic makes the reading fail; `ś` written as `s` + U+0301, for instance, is refused rather
+than read as `s`. (The website's decoder normalises what is typed to NFC before reading it.)
 -/
 
 namespace Yukti.Script
@@ -37,9 +46,9 @@ def iastChar : Char → Option (Option Tok)
   | 'v' => some (some (.cons v)) | 'ś' => some (some (.cons sha)) | 'ṣ' => some (some (.cons ssa))
   | 's' => some (some (.cons s)) | 'h' => some (some (.cons h))
   | 'ḷ' => some (some (.cons lla)) | 'ḻ' => some (some (.cons zha)) | 'ṟ' => some (some (.cons rra))
-  -- no sound: anusvāra, visarga, separators, combining macron and accents
+  -- no sound: anusvāra, visarga, separators, the combining macron (U+0304)
   | 'ṃ' | 'ṁ' | 'ḥ' | ' ' | '-' | '|' | '.' | ',' | '\n' | '\'' | '’' | '।' | '॥'
-  | '̄' | '́' | '̀' => some none
+  | '\u0304' => some none
   | _ => none
 
 /-- Read romanised Sanskrit into tokens. Two-character sounds are matched first. -/
@@ -70,5 +79,11 @@ def iastList : List Char → Option (List Tok)
 
 /-- Read a romanised string. -/
 def iast (s : String) : Option (List Tok) := iastList s.toList
+
+/-- A decomposed macron is accepted: `e` + U+0304 reads as `ē`. -/
+example : iast "e\u0304ka" = iast "ēka" := by decide +kernel
+
+/-- Any other decomposed diacritic is refused: `ś` written as `s` + U+0301 is not read as `s`. -/
+example : iast "s\u0301rī" = none ∧ iast "śrī" ≠ none := by decide +kernel
 
 end Yukti.Script

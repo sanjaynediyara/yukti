@@ -27,9 +27,10 @@ is about the same quantity as `Yukti.Madhava.Correction`, read in his terms.
    terms the new upper bound is `½|δ(n−1)|`, against `|δ(n)|` in `Yukti.Madhava.madhava_F3`
    and its siblings: it is the smaller one from `n = 5, 8, 11` on for `F₁, F₂, F₃`, and nears
    half of `|δ(n)|` only as `n` grows. The new lower bound `½|δ(n)|` beats `|δ(n)| − |δ(n+1)|`
-   from `n = 4, 7, 10` on. For fewer terms the older bounds are tighter. The proof needs the
-   defects to be strictly *convex* (or concave), which is proved below for Mādhava's three
-   corrections.
+   from `n = 4, 7, 10` on. For fewer terms the older bounds are tighter. Both comparisons come
+   down to `½|δ(n)| < |δ(n+1)|`, which is proved to hold exactly from `n = 4, 7, 10` on
+   (`half_bound_crossover_F1`, `_F2`, `_F3`). The proof of the bounds needs the defects to be
+   strictly *convex* (or concave), which is proved below for Mādhava's three corrections.
 2. **Continued fraction (his §7.2).** Mādhava's corrections are the first three convergents of
    `1/(x + 2²/(x + 4²/(x + 6²/(x + ⋯))))` at `x = 4n` (`F1_eq_K`, `F2_eq_K`, `F3_eq_K`).
 3. **Fourth and fifth corrections (his §7.3).** The next two convergents, `F₄` and `F₅`, are
@@ -244,6 +245,63 @@ theorem half_bounds_F3 {n : ℕ} (hn : 1 ≤ n) :
       |π / 4 - (S (n + 1) + (-1) ^ (n + 1) * F3 (n + 1))| < |δ3 n| / 2 :=
   half_bounds_neg F3_tendsto (fun _ hm => defect3 hm) (fun _ hm => δ3_mono hm)
     (fun _ hm => δ3_conv hm) n hn
+
+/-! ### When the half-sthaulya bounds are the tighter ones
+
+Both comparisons with the bounds of `Yukti.Madhava.Correction` turn on one inequality,
+`½|δ(n)| < |δ(n+1)|`. When it holds, with `n + 1` terms the new upper bound `½|δ(n)|` is below the
+older `|δ(n+1)|`, and with `n` terms the new lower bound `½|δ(n)|` is above the older
+`|δ(n)| − |δ(n+1)|`. For each correction it holds from some `n` on and fails before. -/
+
+/-- **First correction:** `½|δ₁(n)| < |δ₁(n+1)|` exactly for `n ≥ 4`; for `n = 1, 2, 3` the
+reverse holds. So the half-sthaulya upper bound is the tighter from five terms on, the lower
+bound from four. -/
+theorem half_bound_crossover_F1 :
+    (∀ n : ℕ, 4 ≤ n → |δ1 n| / 2 < |δ1 (n + 1)|) ∧
+      ∀ n : ℕ, 1 ≤ n → n < 4 → |δ1 (n + 1)| < |δ1 n| / 2 := by
+  refine ⟨fun n hn => ?_, fun n h1 h2 => ?_⟩
+  · rw [abs_of_nonpos (δ1_nonpos n), abs_of_nonpos (δ1_nonpos (n + 1))]
+    unfold δ1; push_cast
+    simp only [neg_div, neg_neg]
+    rw [div_div, div_lt_div_iff₀ (by positivity) (by positivity)]
+    obtain ⟨m, rfl⟩ : ∃ m : ℕ, n = m + 4 := ⟨n - 4, by omega⟩
+    push_cast
+    have : (0 : ℝ) ≤ m := m.cast_nonneg
+    rw [← sub_pos]; ring_nf; positivity
+  · interval_cases n <;> norm_num [δ1, abs_div]
+
+/-- **Second correction:** `½|δ₂(n)| < |δ₂(n+1)|` exactly for `n ≥ 7`; for `n = 1, …, 6` the
+reverse holds. So the half-sthaulya upper bound is the tighter from eight terms on, the lower
+bound from seven. -/
+theorem half_bound_crossover_F2 :
+    (∀ n : ℕ, 7 ≤ n → |δ2 n| / 2 < |δ2 (n + 1)|) ∧
+      ∀ n : ℕ, 1 ≤ n → n < 7 → |δ2 (n + 1)| < |δ2 n| / 2 := by
+  refine ⟨fun n hn => ?_, fun n h1 h2 => ?_⟩
+  · rw [abs_of_nonneg (δ2_nonneg n), abs_of_nonneg (δ2_nonneg (n + 1))]
+    unfold δ2; push_cast
+    rw [div_div, div_lt_div_iff₀ (by positivity) (by positivity)]
+    obtain ⟨m, rfl⟩ : ∃ m : ℕ, n = m + 7 := ⟨n - 7, by omega⟩
+    push_cast
+    have : (0 : ℝ) ≤ m := m.cast_nonneg
+    rw [← sub_pos]; ring_nf; positivity
+  · interval_cases n <;> norm_num [δ2, abs_div]
+
+/-- **Third correction:** `½|δ₃(n)| < |δ₃(n+1)|` exactly for `n ≥ 10`; for `n = 1, …, 9` the
+reverse holds. So the half-sthaulya upper bound is the tighter from eleven terms on, the lower
+bound from ten. -/
+theorem half_bound_crossover_F3 :
+    (∀ n : ℕ, 10 ≤ n → |δ3 n| / 2 < |δ3 (n + 1)|) ∧
+      ∀ n : ℕ, 1 ≤ n → n < 10 → |δ3 (n + 1)| < |δ3 n| / 2 := by
+  refine ⟨fun n hn => ?_, fun n h1 h2 => ?_⟩
+  · rw [abs_of_nonpos (δ3_nonpos n), abs_of_nonpos (δ3_nonpos (n + 1))]
+    unfold δ3; push_cast
+    simp only [neg_div, neg_neg]
+    rw [div_div, div_lt_div_iff₀ (by positivity) (by positivity)]
+    obtain ⟨m, rfl⟩ : ∃ m : ℕ, n = m + 10 := ⟨n - 10, by omega⟩
+    push_cast
+    have : (0 : ℝ) ≤ m := m.cast_nonneg
+    rw [← sub_pos]; ring_nf; positivity
+  · interval_cases n <;> norm_num [δ3, abs_div]
 
 /-! ## 2. The corrections as convergents of a continued fraction -/
 

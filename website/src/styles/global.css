@@ -4,14 +4,19 @@
    COLOUR white ground (soot at night), soot ink, palm-leaf gold fields, kumkum red for what is off
    TYPE Tiro Devanagari Sanskrit display + Noto Sans text + Noto Serif Malayalam + JetBrains Mono
    LAYOUT modest title, then the figure; text beside figures; stacks to one column on phones */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15110c);--ink:light-dark(#1b1610,#f2e9d8);--mute:light-dark(#5d5244,#b9ab93);--leaf:light-dark(#e2b356,#c99436);--leaf2:light-dark(#c99232,#a7782a);--leafink:#2a1d0c;--red:light-dark(#c3271c,#ff6a55);--rule:light-dark(#e8dfcf,#3a3024);--panel:light-dark(#faf5ea,#1f1912);--band:light-dark(#f6ecd6,#1d170f)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15110c);--ink:light-dark(#1b1610,#f2e9d8);--mute:light-dark(#5d5244,#b9ab93);--leaf:light-dark(#e2b356,#c99436);--leaf2:light-dark(#c99232,#a7782a);--leafink:#2a1d0c;--red:light-dark(#c3271c,#ff6a55);--rule:light-dark(#e8dfcf,#3a3024);--panel:light-dark(#faf5ea,#1f1912);--band:light-dark(#f6ecd6,#1d170f);
+  /* gold dark enough for lines, labels and focus rings: 5:1 or more on every light background, 6.4:1 or more on the dark ones */
+  --leafline:light-dark(#8a5a12,#c99436);
+  /* height of the sticky menu; Base.astro measures the real one */
+  --navh:100px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+/* keep a linked heading or theorem clear of the sticky menu */
+html{scroll-padding-top:calc(var(--navh) + 10px);overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Noto Sans",system-ui,sans-serif;overflow-x:clip;overflow-wrap:break-word}
 a{color:inherit;text-decoration-color:var(--leaf2);text-underline-offset:3px}
 .band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-h1,h2,h3{font-family:"Tiro Devanagari Sanskrit",Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1,h2,h3{font-family:"Tiro Devanagari Sanskrit",Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0;overflow-wrap:anywhere}
 h1{font-size:clamp(40px,6vw,72px)}
 h2{font-size:clamp(28px,3.4vw,40px);margin:0 0 14px}
 h3{font-size:23px;margin:0 0 6px}
@@ -62,21 +67,28 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .thm{border-left:3px solid var(--leaf);padding:6px 0 6px 14px}
 .thm .nm{font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:600;overflow-wrap:anywhere}
 .thm .where{font-size:13px;color:var(--mute);margin-left:8px}
-.thm .doc{font-size:15px;margin:4px 0}
+.thm .doc{font-size:15px;margin:4px 0;overflow-wrap:anywhere}
+.thm .doc p{margin:0 0 6px;max-width:none}.thm .doc p:last-child{margin-bottom:0}
 .thm details summary{cursor:pointer;font-size:13.5px;color:var(--mute);min-height:28px}
 .thm pre{font-size:13px;margin-top:6px}
 button,.chip{font:15px "Noto Sans",sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer}
 button:hover,.chip:hover{border-color:var(--leaf2)}
 button[aria-pressed=true]{background:var(--leaf);color:var(--leafink);border-color:var(--leaf2)}
-button:focus-visible,.chip:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+button:focus-visible,.chip:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--leafline);outline-offset:2px}
+/* on the gold leaf itself the ring is drawn in the leaf's ink */
+.leaf :focus-visible{outline-color:var(--leafink)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:38px;padding:6px 12px;font-size:14px}
-input[type=text],input[type=search]{width:100%;font:17px/1.4 "Noto Sans","Noto Serif Malayalam",sans-serif;padding:11px 14px;border:1.5px solid var(--leaf2);border-radius:10px;background:var(--bg);color:var(--ink)}
+input[type=text],input[type=search]{width:100%;font:17px/1.4 "Noto Sans","Noto Serif Malayalam",sans-serif;padding:11px 14px;border:1.5px solid var(--leafline);border-radius:10px;background:var(--bg);color:var(--ink)}
 .leafband{background:var(--band)}
 footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14.5px}
 footer a{color:var(--mute)}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.leaf{border-radius:22px;padding:20px 22px}.leaf .hole{display:none}table{font-size:13px}th,td{padding:6px 4px}nav.top a.l{font-size:14px}}
+@media(max-width:600px){.leaf{border-radius:22px;padding:20px 22px}.leaf .hole{display:none}table{font-size:13px}th,td{padding:6px 4px}nav.top a.l{font-size:14px}
+  .nums span:nth-child(even){white-space:normal;overflow-wrap:anywhere}}
+/* On a phone, or a phone turned sideways, the menu wraps to several rows: it stays at the top of
+   the page instead of following the reader down it. */
+@media(max-width:600px),(max-height:500px){nav.top{position:static}:root{--navh:0px}}
 .eq{font-size:17px;color:var(--mute)}
 .nw{white-space:nowrap}
 .thm .src{display:inline-block;font-size:13.5px;margin-top:4px;color:var(--mute)}

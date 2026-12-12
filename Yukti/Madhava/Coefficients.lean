@@ -47,9 +47,13 @@ from the list of nearest thirds in one entry, and that change is what makes its 
 One reading is that the last digits were adjusted so that the rules come out exact at the end of
 the quadrant. It is only a reading, and there are others: both true values lie unusually close to
 a rounding point (`44.54` and `…05.514`), which is where ordinary computing slips happen; `c₄` is
-the nearest third anyway on Mādhava's own radius; and `44‴` is also what one gets by folding the
-first neglected terms of the series into the last coefficient (`c₁₁ − c₁₃ + c₁₅ = 43.84‴`,
-`tail_folded`). The arithmetic is proved; the intent is not something Lean can check.
+the nearest third anyway on Mādhava's own radius. Folding the first neglected terms of the series
+into the last coefficient at 90° gives `c₁₁ − c₁₃ + c₁₅ = 43.84‴`, whose nearest third is `44‴`
+(`tail_folded`); but that is the same 90° condition worked with unrounded numbers, so it is not a
+separate test of the reading. Folded in for the best fit over the whole quadrant instead, the tail
+would also give `44‴` (about `43.90‴` by least squares in the arc; computed numerically, not
+proved). The value `44` does not tell these apart. The arithmetic is proved; the intent is not
+something Lean can check.
 
 * `sineRule_accurate`: for every arc in the quadrant, Mādhava's sine rule with the verse
   coefficients is within **3 thirds of arc** of the true `R sin`. This is what the proof's error
@@ -377,10 +381,12 @@ theorem c4_from_verse_c2 :
   rw [abs_sub_lt_iff]
   constructor <;> nlinarith [h1, h2]
 
-/-- **`44‴` is also the last coefficient with the tail folded in.** The sine rule stops at the
-term in `s¹¹`. Folding the first two neglected terms into the last coefficient gives
-`c₁₁ − c₁₃ + c₁₅ = 43.84‴`, whose nearest third is the verse's `44‴`: another explanation of the
-verse's value, besides deliberate adjustment for 90° and an ordinary slip. -/
+/-- **`44‴` is also the last coefficient with the tail folded in at 90°.** The sine rule stops at
+the term in `s¹¹`. Folding the first two neglected terms into the last coefficient at the end of
+the quadrant gives `c₁₁ − c₁₃ + c₁₅ = 43.84‴`, whose nearest third is the verse's `44‴`. This is
+the condition "exact at 90°" worked with unrounded numbers (at 90° the rule is an alternating sum
+of its coefficients, and the whole alternating tail is what the last one must absorb), so it agrees
+with `sineRule_quadrant` rather than offering a separate explanation of the verse's value. -/
 theorem tail_folded :
     |coef 11 - coef 13 + coef 15 - 44| < 1 / 2 := by
   have hlo := piLo_lt_pi

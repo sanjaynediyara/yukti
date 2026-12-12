@@ -2,6 +2,8 @@
 // This is a second implementation of Yukti/Script/*.lean and Yukti/Numerals/*.lean, used by the
 // website. tools/agree.mjs checks that it gives Lean's answer on every test string.
 // An ES module: imported by the website's pages and by tools/agree.mjs.
+// Like the Lean reader, it reads the text exactly as given and expects Unicode NFC; the decoder
+// page normalises what is typed (NFC, small letters, plain spaces) before reading it.
 // Consonants in alphabet order, with their IAST spelling and kaṭapayādi digit.
 const C = {
   k: ["k", 1], kh: ["kh", 2], g: ["g", 3], gh: ["gh", 4], nga: ["ṅ", 5],
@@ -19,11 +21,14 @@ const IAST1 = {
 };
 const ASP = { k: "kh", g: "gh", c: "ch", j: "jh", "ṭ": "ttha", "ḍ": "ddha", t: "th", d: "dh", p: "ph", b: "bh" };
 const VOW = new Set(["a", "ā", "i", "ī", "u", "ū", "e", "ē", "o", "ō", "ṛ", "ṝ"]);
-const SILENT = new Set(["ṃ", "ṁ", "ḥ", " ", "-", "|", ".", ",", "\n", "'", "’", "।", "॥", "̄", "́", "̀"]);
+// No sound. The one combining mark is the macron (U+0304), which only lengthens a vowel; any other
+// decomposed diacritic (ś written as s + U+0301, say) is refused, as in Lean.
+const SILENT = new Set(["ṃ", "ṁ", "ḥ", " ", "-", "|", ".", ",", "\n", "'", "’", "।", "॥", "\u0304"]);
 
 // Tokens carry the source text they came from, for display: {t:'c', c:'k', s:'k'} or {t:'v', s:'a'}.
-function iast(str) {
-  const x = [...str.normalize("NFC")];
+// The scan gives {toks} or, at the first character it does not know, {bad, at}.
+function iastScan(str) {
+  const x = [...str];
   const out = [];
   for (let i = 0; i < x.length; ) {
     const a = x[i], b = x[i + 1], c = x[i + 2];
@@ -36,10 +41,11 @@ function iast(str) {
     if (VOW.has(a)) { out.push({ t: "v", s: a }); i++; continue; }
     if (IAST1[a]) { out.push({ t: "c", c: IAST1[a], s: a }); i++; continue; }
     if (SILENT.has(a)) { out.push({ t: "x", s: a }); i++; continue; }
-    return null;
+    return { bad: a, at: i };
   }
-  return out;
+  return { toks: out };
 }
+function iast(str) { return iastScan(str).toks || null; }
 
 const ROW = ["k", "kh", "g", "gh", "nga", "c", "ch", "j", "jh", "nya", "tta", "ttha", "dda", "ddha", "nna",
   "t", "th", "d", "dh", "n", "n", "p", "ph", "b", "bh", "m", "y", "r", "rra", "l", "lla", "zha", "v", "sha", "ssa", "s", "h"];
@@ -54,21 +60,25 @@ function classify(sc, ch) {
   const o = u - base;
   if (o >= 0x15 && o <= 0x39) return { a: "cons", c: ROW[o - 0x15] };
   if ((o >= 0x05 && o <= 0x14) || o === 0x60 || o === 0x61) return { a: "vl" };
-  if (o === 0x4d) return { a: "virama" };
+  // the virāma; in Malayalam also the older vertical-bar and circular viramas (U+0D3B, U+0D3C)
+  if (o === 0x4d || (sc === "malayalam" && (o === 0x3b || o === 0x3c))) return { a: "virama" };
   if (sc === "malayalam" && o === 0x4e) return { a: "bare", c: "r" };
   if (sc === "malayalam" && CHILLU[o]) return { a: "bare", c: CHILLU[o] };
   if ((o >= 0x3e && o <= 0x4c) || (o >= 0x55 && o <= 0x57) || o === 0x62 || o === 0x63) return { a: "sign" };
+  // candrabindu, anusvāra, visarga, nukta (0x3c outside Malayalam), avagraha, native digits
   if (o <= 0x03 || o === 0x3c || o === 0x3d || (o >= 0x66 && o <= 0x6f)) return { a: "skip" };
   return null;
 }
 
-function brahmic(sc, str) {
+function brahmicScan(sc, str) {
   const atoms = [];
+  let at = 0;
   for (const ch of str) {
     const a = classify(sc, ch);
-    if (!a) return null;
+    if (!a) return { bad: ch, at };
     a.s = ch;
     if (a.a !== "skip") atoms.push(a);
+    at++;
   }
   const out = [];
   for (let i = 0; i < atoms.length; i++) {
@@ -80,8 +90,9 @@ function brahmic(sc, str) {
     } else if (a.a === "bare") out.push({ t: "c", c: a.c, s: a.s });
     else if (a.a === "vl") out.push({ t: "v", s: a.s });
   }
-  return out;
+  return { toks: out };
 }
+function brahmic(sc, str) { return brahmicScan(sc, str).toks || null; }
 
 // Syllables: the consonant cluster before each vowel. Trailing consonants are dropped.
 function syllables(toks) {
@@ -123,8 +134,12 @@ function detect(str) {
 
 function read(str, script = "auto", rule = "last") {
   const sc = script === "auto" ? detect(str) : script;
-  const toks = sc === "iast" ? iast(str) : brahmic(sc, str);
-  if (!toks) return { ok: false, script: sc, error: "unknown character" };
+  const scan = sc === "iast" ? iastScan(str) : brahmicScan(sc, str);
+  if (!scan.toks) {
+    const u = scan.bad.codePointAt(0).toString(16).toUpperCase().padStart(4, "0");
+    return { ok: false, script: sc, error: `unknown character “${scan.bad}” (U+${u}) at position ${scan.at + 1}` };
+  }
+  const toks = scan.toks;
   const syl = syllables(toks).map((s) => ({ ...s, key: s.cons.length ? C[rule === "first" ? s.cons[0] : s.cons[s.cons.length - 1]][0] : "", digit: digitOf(s.cons, rule) }));
   if (syl.some((s) => s.digit === null)) return { ok: false, script: sc, syllables: syl, error: "letter with no value (ḻa)" };
   // aṅkānāṃ vāmato gatiḥ: first syllable is the units digit.

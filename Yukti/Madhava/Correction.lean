@@ -48,10 +48,13 @@ within `1.35 × 10⁻¹²` (`Yukti.Madhava.fifty_terms`).
 Finally, a computation that needs no `π` at all: forty terms of the series with the third
 correction, scaled to a circle of diameter `9 × 10¹¹` and with the final fraction dropped, give
 **exactly** Mādhava's circumference `2 827 433 388 233` (`Yukti.Madhava.forty_terms_floor`).
-The value appears in V. N. Krishnachandran's Table 3 (arXiv:2405.11144, 2024); here it is
-checked exactly. It is one cell of a search, not an explanation: as terms are added the value
-passes through `…233`, and with the fraction rounded instead of dropped it is forty-two terms
-that give it (`Yukti.Madhava.forty_two_terms_round`).
+The value appears in V. N. Krishnachandran's Table 3 (arXiv:2405.11144, 2024), in the column
+headed "final rounding"; here it is checked exactly. That column in fact lists the integer parts
+(at forty terms the exact value is `…233.89`, at forty-two `…232.999`, and it gives `…233` and
+`…232`), so "fraction dropped" here is what his column computes, not a different rule. It is one
+cell of a search, not an explanation: as terms are added the value passes through `…233`, and
+with the fraction rounded to the nearest unit it is forty-two terms that give it
+(`Yukti.Madhava.forty_two_terms_round`).
 -/
 
 open Real Finset Filter Topology
@@ -337,8 +340,10 @@ third correction, for a circle of diameter `9 × 10¹¹`, give `2 827 433 388 23
 fraction gives the circumference in Mādhava's verse, `2 827 433 388 233`. This is not evidence of
 how he computed it: as the number of terms grows the value passes through …233 on its way down,
 and some term count hits it under each way of handling fractions. The value appears in
-V. N. Krishnachandran, arXiv:2405.11144 (2024), Table 3, who concludes that the series does not
-explain Mādhava's number and that its origin remains open. -/
+V. N. Krishnachandran, arXiv:2405.11144 (2024), Table 3, in the column headed "final rounding",
+whose entries are in fact the integer parts (this one, and `…232` for the `…232.999` of forty-two
+terms); he concludes that the series does not explain Mādhava's number and that its origin
+remains open. -/
 theorem forty_terms_floor : ⌊circumference40⌋ = 2827433388233 := by
   rw [Int.floor_eq_iff]
   norm_num [circumference40, SQ, F3Q, Finset.sum_range_succ]

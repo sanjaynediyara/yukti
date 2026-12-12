@@ -5,9 +5,11 @@ import Mathlib
 
 Vaṭaśśēri Parameśvaran Nampūtiri (c. 1380–1460 by Wikipedia's *Parameshvara Nambudiri*; other
 sources give c. 1360–1455), of Ālattiyūr (ആലത്തിയൂർ) on the northern bank of the Nila
-(Bharathappuzha), was a student of Mādhava; his son Dāmodara taught Nīlakaṇṭha. He was the first
-to give the radius of the circle through the four corners of a cyclic quadrilateral with sides
-`a, b, c, d`:
+(Bharathappuzha), was a student of Mādhava; his son Dāmodara taught Nīlakaṇṭha. He gave the radius
+of the circle through the four corners of a cyclic quadrilateral from its four sides `a, b, c, d`
+alone. (Brahmagupta, *Brāhmasphuṭasiddhānta* XII.27, had already given that circle's diameter,
+but through a triangle on three of the corners, as the product of two of its sides divided by the
+altitude on the third, which needs a diagonal.) Parameśvara's rule is
 
   `R = ¼ √( (ab + cd)(ac + bd)(ad + bc) / ((s − a)(s − b)(s − c)(s − d)) )`,  `s = (a+b+c+d)/2`.
 
